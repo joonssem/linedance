@@ -57,49 +57,42 @@ window.LINEDANCE_UNIT = {
     source: "2022 개정 초등학교 5~6학년군 체육 표현 영역 학습 개념 재구성"
   },
 
-  // 2. 모둠 활동 - 교사가 미리 입력해 두는 우리 반 모둠 목록
-  // (학생들은 아이패드에서 자기 모둠을 선택해 체크리스트와 연습 메모를 기기에 저장합니다)
+  // 2. 모둠 활동 - 우리 반 5개 모둠 구성 (4 / 4 / 5 / 4 / 4명, 총 21명)
+  // (모둠 구성 확정 후 members 배열에 학생 이름을 입력하세요)
   groups: [
     {
       id: "group-1",
-      name: "1모둠 (리듬 스타)",
-      zone: "체육관 앞쪽 왼쪽 구역",
-      members: ["김민준", "이서연", "박도윤", "최지우"],
+      name: "1모둠 (4명)",
+      zone: "체육관 구역 1 (추후 지정)",
+      members: ["모둠원 1 (구성 예정)", "모둠원 2", "모둠원 3", "모둠원 4"],
       defaultSong: "미정 (모둠 토의 후 입력)"
     },
     {
       id: "group-2",
-      name: "2모둠 (스텝 마스터)",
-      zone: "체육관 앞쪽 오른쪽 구역",
-      members: ["정하준", "강서윤", "조시우", "윤지호"],
+      name: "2모둠 (4명)",
+      zone: "체육관 구역 2 (추후 지정)",
+      members: ["모둠원 1 (구성 예정)", "모둠원 2", "모둠원 3", "모둠원 4"],
       defaultSong: "미정 (모둠 토의 후 입력)"
     },
     {
       id: "group-3",
-      name: "3모둠 (해피 댄서즈)",
-      zone: "체육관 중앙 왼쪽 구역",
-      members: ["장예준", "임하은", "한주원", "오수아"],
+      name: "3모둠 (5명)",
+      zone: "체육관 구역 3 (추후 지정)",
+      members: ["모둠원 1 (구성 예정)", "모둠원 2", "모둠원 3", "모둠원 4", "모둠원 5"],
       defaultSong: "미정 (모둠 토의 후 입력)"
     },
     {
       id: "group-4",
-      name: "4모둠 (에너지 팡팡)",
-      zone: "체육관 중앙 오른쪽 구역",
-      members: ["서유준", "신채원", "권은우", "황다인"],
+      name: "4모둠 (4명)",
+      zone: "체육관 구역 4 (추후 지정)",
+      members: ["모둠원 1 (구성 예정)", "모둠원 2", "모둠원 3", "모둠원 4"],
       defaultSong: "미정 (모둠 토의 후 입력)"
     },
     {
       id: "group-5",
-      name: "5모둠 (라인 히어로)",
-      zone: "체육관 뒤쪽 왼쪽 구역",
-      members: ["안지훈", "송아린", "전건우", "홍서아"],
-      defaultSong: "미정 (모둠 토의 후 입력)"
-    },
-    {
-      id: "group-6",
-      name: "6모둠 (점프 업)",
-      zone: "체육관 뒤쪽 오른쪽 구역",
-      members: ["유선우", "고윤서", "문지안", "양하율"],
+      name: "5모둠 (4명)",
+      zone: "체육관 구역 5 (추후 지정)",
+      members: ["모둠원 1 (구성 예정)", "모둠원 2", "모둠원 3", "모둠원 4"],
       defaultSong: "미정 (모둠 토의 후 입력)"
     }
   ],
@@ -138,15 +131,14 @@ window.LINEDANCE_UNIT = {
     "음악에 맞춰 처음부터 끝까지 멈추지 않고 연습했어요."
   ],
 
-  // 3. 발표 & 평가 데이터
+  // 3. 발표 & 평가 데이터 (5개 모둠 기준)
   presentation: {
     order: [
-      { order: 1, groupName: "1모둠 (리듬 스타)", song: "발표 전 확정", formation: "일렬 → V자" },
-      { order: 2, groupName: "2모둠 (스텝 마스터)", song: "발표 전 확정", formation: "2열 교차" },
-      { order: 3, groupName: "3모둠 (해피 댄서즈)", song: "발표 전 확정", formation: "일렬 → 원형" },
-      { order: 4, groupName: "4모둠 (에너지 팡팡)", song: "발표 전 확정", formation: "V자 → 일렬" },
-      { order: 5, groupName: "5모둠 (라인 히어로)", song: "발표 전 확정", formation: "지그재그" },
-      { order: 6, groupName: "6모둠 (점프 업)", song: "발표 전 확정", formation: "자유 대형" }
+      { order: 1, groupName: "1모둠 (4명)", song: "발표 전 확정", formation: "일렬 → V자" },
+      { order: 2, groupName: "2모둠 (4명)", song: "발표 전 확정", formation: "2열 교차" },
+      { order: 3, groupName: "3모둠 (5명)", song: "발표 전 확정", formation: "V자 (센터 1명)" },
+      { order: 4, groupName: "4모둠 (4명)", song: "발표 전 확정", formation: "일렬 → 지그재그" },
+      { order: 5, groupName: "5모둠 (4명)", song: "발표 전 확정", formation: "자유 대형" }
     ],
     formations: [
       {
