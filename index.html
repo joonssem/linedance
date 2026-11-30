@@ -299,46 +299,80 @@
           </div>
         </div>
 
-        <!-- 내 아이패드 개인 연습 기록장 -->
+        <!-- 체육 시간 마무리: 내 아이패드 연습 기록 & 모둠 평가 -> 구글 폼 제출 -->
         <div class="subsection-head">
-          <h3><span class="material-symbols-rounded">edit_note</span> 내 아이패드 개인 연습 기록장</h3>
+          <h3><span class="material-symbols-rounded">edit_note</span> 체육 시간 마무리 · 내 연습 기록 &amp; 모둠 평가</h3>
         </div>
         <div class="card mint-tint personal-log-card">
           <div class="card-header-row">
             <div>
-              <h3>오늘 내가 연습한 라인댄스 기록</h3>
-              <p class="muted-text">오늘 배운 기본 동작 중 잘된 점, 어려운 동작, 모둠 발표 아이디어를 자유롭게 적어 보세요. (내 아이패드에 자동 저장)</p>
+              <h3>매 차시 연습 기록하기 → 구글 폼으로 제출</h3>
+              <p class="muted-text">수업 마무리 5분! 내 아이패드에 오늘 연습과 모둠 활동을 먼저 정리한 뒤, 복사해서 구글 폼 설문에 제출해요.</p>
             </div>
             <span class="save-badge" id="personal-save-status">
-              <span class="material-symbols-rounded">tablet_mac</span> 아이패드 저장됨
+              <span class="material-symbols-rounded">tablet_mac</span> 아이패드 자동 저장
             </span>
           </div>
 
-          <div class="personal-log-grid">
+          <div class="personal-log-grid three-col">
             <div class="form-field">
-              <label for="personal-name-input">내 출석번호 (선택)</label>
+              <label for="personal-session-input">오늘 차시</label>
+              <select id="personal-session-input" class="select-input">
+                <option value="1차시">1차시 (기본 동작)</option>
+                <option value="2차시">2차시 (기본 스텝)</option>
+                <option value="3차시">3차시 (모둠 구성·계획)</option>
+                <option value="4차시">4차시 (모둠 연습 1)</option>
+                <option value="5차시">5차시 (모둠 연습 2)</option>
+                <option value="6차시">6차시 (최종 리허설)</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="personal-name-input">내 출석번호</label>
               <input id="personal-name-input" type="text" placeholder="예: 7번" />
             </div>
             <div class="form-field">
               <label for="personal-practice-input">오늘 연습한 동작 / 노래</label>
-              <input id="personal-practice-input" type="text" placeholder="예: 스파크 댄스 기본 동작, 마카레나, YMCA" />
+              <input id="personal-practice-input" type="text" placeholder="예: 스파크 댄스, 마카레나, YMCA" />
             </div>
           </div>
 
+          <!-- 매 차시 자기·모둠 참여 점검 -->
           <div class="form-field">
-            <label for="personal-reflection-input">잘된 점 · 어려웠던 점 · 우리 모둠 아이디어</label>
-            <textarea id="personal-reflection-input" rows="3" placeholder="예: 마카레나는 느린 버전으로 연습하니 잘 맞았어요! 다음에는 YMCA 동작을 더 크게 해보고 싶어요."></textarea>
+            <label>오늘의 연습 &amp; 모둠 활동 스스로 점검하기</label>
+            <div id="practice-eval-items" class="peer-eval-list"></div>
+          </div>
+
+          <div class="form-field">
+            <label for="personal-reflection-input">잘된 점 · 고칠 점 · 모둠원에게 전하고 싶은 말</label>
+            <textarea id="personal-reflection-input" rows="3" placeholder="예: 오늘은 그레이프바인 박자가 잘 맞았어요! 다음 시간엔 우리 모둠 모두 시작 신호에 바로 모이면 좋겠어요."></textarea>
           </div>
 
           <div class="card-actions">
-            <button id="btn-copy-personal" class="pill-btn primary" type="button">
-              <span class="material-symbols-rounded">content_copy</span>
-              <span>내 기록 복사</span>
+            <button id="btn-archive-personal" class="pill-btn primary" type="button">
+              <span class="material-symbols-rounded">bookmark_add</span>
+              <span>오늘 기록 쌓아두기</span>
             </button>
+            <button id="btn-copy-personal" class="pill-btn ghost" type="button">
+              <span class="material-symbols-rounded">content_copy</span>
+              <span>오늘 기록 복사</span>
+            </button>
+            <a id="btn-practice-form" class="pill-btn accent" href="#" target="_blank" rel="noopener noreferrer">
+              <span class="material-symbols-rounded">send</span>
+              <span>체육 마무리 구글 폼 제출</span>
+            </a>
             <button id="btn-reset-personal" class="pill-btn ghost" type="button">
               <span class="material-symbols-rounded">delete_outline</span>
-              <span>내 기록 지우기</span>
+              <span>입력 지우기</span>
             </button>
+          </div>
+
+          <!-- 아이패드에 쌓인 지난 연습 기록 -->
+          <div class="history-wrap">
+            <div class="history-head">
+              <strong><span class="material-symbols-rounded">history</span> 내 아이패드에 쌓인 지난 연습 기록</strong>
+              <span id="history-count" class="muted-text">0건 저장됨</span>
+            </div>
+            <div id="personal-history-list" class="history-list"></div>
           </div>
         </div>
 
@@ -400,42 +434,68 @@
           <div id="rubric-list" class="rubric-list"></div>
         </div>
 
-        <!-- 다른 모둠 평가하기 (예시) -->
+        <!-- 최종 발표회 평가: 관찰 모둠(2개) + 우리 모둠·자기 평가 -> 구글 폼 제출 -->
         <div class="card peer-eval-card">
           <div class="card-header-row">
             <div>
               <h3>
                 <span class="material-symbols-rounded">how_to_vote</span>
-                다른 모둠 평가·응원하기 <span class="example-pill">예시</span>
+                최종 발표 평가 기록장 <span class="example-pill">관찰 2개 모둠 + 우리 모둠·자기 평가</span>
               </h3>
-              <p class="muted-text">발표하는 모둠을 선택해 항목별로 평가하고 응원 메시지를 남겨 보세요. (작성한 내용은 내 아이패드에 자동 저장됩니다)</p>
+              <p class="muted-text">내 아이패드에 관찰 모둠 2개와 우리 모둠·나의 평가를 먼저 기록한 뒤, 정리된 내용을 바탕으로 구글 폼 설문에 제출해요.</p>
             </div>
             <span class="save-badge" id="eval-save-status">
-              <span class="material-symbols-rounded">tablet_mac</span> 아이패드 저장됨
+              <span class="material-symbols-rounded">tablet_mac</span> 아이패드 자동 저장
             </span>
           </div>
 
-          <div id="eval-group-selector" class="group-selector" role="group" aria-label="평가할 모둠 선택"></div>
-
-          <div id="peer-eval-items" class="peer-eval-list"></div>
-
-          <div class="form-field" style="margin-top: 16px;">
-            <label for="eval-comment-input">이 모둠에게 전하는 한 줄 응원 메시지</label>
-            <input id="eval-comment-input" type="text" placeholder="예: 박자가 딱 맞고 표정이 밝아서 정말 신났어요!" />
+          <!-- Step 1: 내 모둠 선택 -> 배정된 관찰 모둠 2개 자동 안내 -->
+          <div class="eval-step-box">
+            <span class="eval-step-label">STEP 1. 내 모둠을 선택하면 내가 관찰할 2개 모둠을 알려줘요!</span>
+            <div id="my-eval-group-selector" class="group-selector" role="group" aria-label="내 모둠 선택"></div>
+            <div id="assigned-observe-banner" class="assigned-banner"></div>
           </div>
 
+          <!-- Step 2: 관찰 모둠 2개 평가하기 -->
+          <div class="eval-step-box">
+            <span class="eval-step-label">STEP 2. 배정된 관찰 모둠(2개) 평가 &amp; 응원하기</span>
+            <div id="eval-group-selector" class="group-selector" role="group" aria-label="평가할 모둠 선택"></div>
+            <div id="peer-eval-items" class="peer-eval-list"></div>
+            <div class="form-field" style="margin-top: 14px; margin-bottom: 0;">
+              <label for="eval-comment-input">관찰 모둠에게 전하는 한 줄 응원 메시지</label>
+              <input id="eval-comment-input" type="text" placeholder="예: 박자가 딱 맞고 V자 대형으로 바뀔 때 정말 멋졌어요!" />
+            </div>
+          </div>
+
+          <!-- Step 3: 우리 모둠 & 나 스스로의 평가 -->
+          <div class="eval-step-box">
+            <span class="eval-step-label">STEP 3. 우리 모둠 발표 &amp; 나 스스로의 평가 남기기</span>
+            <div id="self-eval-items" class="peer-eval-list"></div>
+            <div class="personal-log-grid" style="margin-top: 14px;">
+              <div class="form-field" style="margin-bottom: 0;">
+                <label for="eval-our-group-note">우리 모둠이 잘한 점 · 아쉬운 점</label>
+                <textarea id="eval-our-group-note" rows="2" placeholder="예: 연습 때보다 표정이 밝았고 끝까지 박자를 잘 맞췄어요."></textarea>
+              </div>
+              <div class="form-field" style="margin-bottom: 0;">
+                <label for="eval-self-note">라인댄스 프로젝트를 마치며 느낀 점</label>
+                <textarea id="eval-self-note" rows="2" placeholder="예: 처음엔 스텝이 헷갈렸지만 친구들과 연습하며 자신감이 생겼어요!"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 4: 전체 복사 & 구글 폼 최종 제출 -->
           <div class="card-actions">
-            <button id="btn-copy-eval" class="pill-btn accent" type="button">
-              <span class="material-symbols-rounded">content_copy</span>
-              <span>이 모둠 평가 복사</span>
-            </button>
             <button id="btn-copy-all-eval" class="pill-btn primary" type="button">
-              <span class="material-symbols-rounded">fact_check</span>
-              <span>전체 모둠 평가 한 번에 복사</span>
+              <span class="material-symbols-rounded">content_copy</span>
+              <span>관찰 2개 모둠 + 내 평가 한 번에 복사</span>
             </button>
+            <a id="btn-final-form" class="pill-btn accent" href="#" target="_blank" rel="noopener noreferrer">
+              <span class="material-symbols-rounded">send</span>
+              <span>최종 발표 평가 구글 폼 제출</span>
+            </a>
             <button id="btn-reset-eval" class="pill-btn ghost" type="button">
               <span class="material-symbols-rounded">restart_alt</span>
-              <span>이 모둠 평가 초기화</span>
+              <span>선택 모둠 평가 초기화</span>
             </button>
           </div>
         </div>

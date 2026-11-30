@@ -210,7 +210,27 @@ window.LINEDANCE_UNIT = {
       { id: "creativity", label: "대형·창작 아이디어", desc: "대형 변화나 모둠만의 창작 동작이 멋졌나요?" },
       { id: "attitude", label: "자신감과 표정", desc: "밝은 표정과 당당한 태도로 즐겁게 발표했나요?" }
     ],
-    // 외부 평가 설문(구글 폼/패들렛 등) 링크가 있으면 아래에 입력하세요. 비워두면 버튼이 안내 상태로 표시됩니다.
-    feedbackFormUrl: ""
+    // 최종 발표 시 각 모둠이 관찰할 2개 모둠 배정 (5개 모둠 공정 순환 배정 예시)
+    observationPairs: {
+      "group-1": ["group-2", "group-3"],
+      "group-2": ["group-3", "group-4"],
+      "group-3": ["group-4", "group-5"],
+      "group-4": ["group-5", "group-1"],
+      "group-5": ["group-1", "group-2"]
+    }
+  },
+
+  // 4. 매 차시 연습 마무리 점검 항목 (자기 발전 & 모둠 내 참여 점검)
+  practiceEvalItems: [
+    { id: "myFocus", label: "나의 연습 집중도", desc: "오늘 수업 시간 동안 끝까지 성실하게 연습했나요?" },
+    { id: "groupCoop", label: "모둠 내 협동·참여", desc: "우리 모둠원 모두가 나태해지지 않고 서로 도우며 참여했나요?" },
+    { id: "goalCheck", label: "오늘 목표 달성", desc: "오늘 정한 동작이나 박자 맞추기 목표에 가까워졌나요?" }
+  ],
+
+  // 5. [교사 설정] 구글 Forms 설문 링크
+  // 구글 폼을 만든 뒤 아래 주소("")에 붙여넣으면 제출 버튼이 바로 연결됩니다.
+  forms: {
+    practiceReflectionUrl: "", // 체육 시간 마무리: 연습 기록 & 모둠 평가 구글 폼
+    finalPresentationUrl: ""   // 최종 발표회: 관찰 2개 모둠 & 우리 모둠·자기 평가 구글 폼
   }
 };

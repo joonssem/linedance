@@ -741,56 +741,198 @@
     }
   }
 
-  // ================= 내 아이패드 개인 연습 기록장 =================
+  // ================= 체육 시간 마무리: 내 아이패드 연습 기록 & 모둠 평가 =================
   function initPersonalLog() {
-    const STORAGE_KEY = "linedance_v1_personal_log";
+    const DRAFT_KEY = "linedance_v1_personal_log";
+    const HISTORY_KEY = "linedance_v1_personal_history";
+    const sessionInput = document.getElementById("personal-session-input");
     const nameInput = document.getElementById("personal-name-input");
     const practiceInput = document.getElementById("personal-practice-input");
     const reflectionInput = document.getElementById("personal-reflection-input");
+    const evalContainer = document.getElementById("practice-eval-items");
+    const archiveBtn = document.getElementById("btn-archive-personal");
     const copyBtn = document.getElementById("btn-copy-personal");
+    const formBtn = document.getElementById("btn-practice-form");
     const resetBtn = document.getElementById("btn-reset-personal");
-    if (!nameInput || !practiceInput || !reflectionInput) return;
+    const historyList = document.getElementById("personal-history-list");
+    const historyCount = document.getElementById("history-count");
+    if (!nameInput || !practiceInput || !reflectionInput || !evalContainer) return;
 
-    function loadPersonal() {
+    const evalItems = unit.practiceEvalItems || [];
+    const PRACTICE_LABELS = {
+      1: "★ 아쉬워요",
+      2: "★★ 보통이에요",
+      3: "★★★ 최고예요"
+    };
+
+    let draftScores = {};
+
+    function loadDraft() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(DRAFT_KEY);
         if (raw) {
           const data = JSON.parse(raw);
+          if (sessionInput && data.session) sessionInput.value = data.session;
           nameInput.value = data.name || "";
           practiceInput.value = data.practice || "";
           reflectionInput.value = data.reflection || "";
+          draftScores = data.scores || {};
         }
       } catch (_) {}
+      renderPracticeEval();
     }
 
-    function savePersonal() {
+    function saveDraft() {
       try {
         localStorage.setItem(
-          STORAGE_KEY,
+          DRAFT_KEY,
           JSON.stringify({
+            session: sessionInput ? sessionInput.value : "1차시",
             name: nameInput.value,
             practice: practiceInput.value,
-            reflection: reflectionInput.value
+            reflection: reflectionInput.value,
+            scores: draftScores
           })
         );
       } catch (_) {}
     }
 
-    [nameInput, practiceInput, reflectionInput].forEach((el) => {
-      el.addEventListener("input", savePersonal);
+    function renderPracticeEval() {
+      evalContainer.innerHTML = evalItems
+        .map((item) => {
+          const current = Number(draftScores[item.id] || 0);
+          return `
+            <div class="eval-row">
+              <div class="eval-info">
+                <strong>${escapeHtml(item.label)}</strong>
+                <span>${escapeHtml(item.desc)}</span>
+              </div>
+              <div class="rating-buttons" role="group" aria-label="${escapeHtml(item.label)}">
+                ${[1, 2, 3]
+                  .map(
+                    (s) => `
+                  <button class="rating-btn ${current === s ? "active" : ""}" type="button" data-pe-id="${escapeHtml(item.id)}" data-pe-score="${s}">
+                    ${PRACTICE_LABELS[s]}
+                  </button>
+                `
+                  )
+                  .join("")}
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      evalContainer.querySelectorAll(".rating-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          draftScores[btn.dataset.peId] = Number(btn.dataset.peScore);
+          saveDraft();
+          renderPracticeEval();
+        });
+      });
+    }
+
+    function loadHistory() {
+      try {
+        const raw = localStorage.getItem(HISTORY_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (_) {}
+      return [];
+    }
+
+    function saveHistory(list) {
+      try {
+        localStorage.setItem(HISTORY_KEY, JSON.stringify(list));
+      } catch (_) {}
+    }
+
+    function renderHistory() {
+      const list = loadHistory();
+      if (historyCount) historyCount.textContent = `${list.length}건 저장됨`;
+      if (!historyList) return;
+
+      if (list.length === 0) {
+        historyList.innerHTML = `<p class="muted-text" style="margin:0;">아직 쌓아둔 기록이 없어요. 수업 마무리 때 [오늘 기록 쌓아두기]를 눌러 발전 과정을 모아 보세요!</p>`;
+        return;
+      }
+
+      historyList.innerHTML = list
+        .map(
+          (entry, idx) => `
+          <div class="history-item">
+            <div class="history-item-top">
+              <strong>${escapeHtml(entry.session)} · ${escapeHtml(entry.practice || "연습 기록")}</strong>
+              <span class="muted-text">${escapeHtml(entry.savedAt)}</span>
+            </div>
+            <p>${escapeHtml(entry.scoreSummary)}</p>
+            ${entry.reflection ? `<p>${escapeHtml(entry.reflection)}</p>` : ""}
+            <div style="margin-top:6px;text-align:right;">
+              <button class="text-btn" type="button" data-del-history="${idx}">삭제</button>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+
+      historyList.querySelectorAll("[data-del-history]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.delHistory);
+          const updated = loadHistory();
+          updated.splice(idx, 1);
+          saveHistory(updated);
+          renderHistory();
+          showToast("선택한 지난 기록을 삭제했어요.");
+        });
+      });
+    }
+
+    function formatTodayText() {
+      const scoreLines = evalItems.map((it) => {
+        const s = draftScores[it.id];
+        return `  · ${it.label}: ${s ? PRACTICE_LABELS[s] : "미선택"}`;
+      });
+      return [
+        `[체육 시간 마무리 연습 기록 - ${sessionInput ? sessionInput.value : "1차시"}]`,
+        `- 출석번호: ${nameInput.value || "(미입력)"}`,
+        `- 오늘 연습한 동작/노래: ${practiceInput.value || "(미입력)"}`,
+        `- 연습 & 모둠 점검:`,
+        ...scoreLines,
+        `- 잘된 점 · 고칠 점 · 모둠원에게 전하는 말:\n${reflectionInput.value || "(작성된 내용 없음)"}`
+      ].join("\n");
+    }
+
+    [sessionInput, nameInput, practiceInput, reflectionInput].forEach((el) => {
+      if (el) el.addEventListener("input", saveDraft);
+      if (el && el.tagName === "SELECT") el.addEventListener("change", saveDraft);
     });
 
-    copyBtn.addEventListener("click", () => {
-      const text = [
-        `[나의 라인댄스 연습 기록]`,
-        `- 이름: ${nameInput.value || "(미입력)"}`,
-        `- 오늘 연습한 동작/노래: ${practiceInput.value || "(미입력)"}`,
-        `- 소감 및 아이디어:\n${reflectionInput.value || "(작성된 내용 없음)"}`
-      ].join("\n");
+    if (archiveBtn) {
+      archiveBtn.addEventListener("click", () => {
+        const list = loadHistory();
+        const now = new Date();
+        const savedAt = `${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+        const scoreSummary = evalItems
+          .map((it) => `${it.label}: ${draftScores[it.id] ? PRACTICE_LABELS[draftScores[it.id]] : "미선택"}`)
+          .join(" / ");
 
+        list.unshift({
+          session: sessionInput ? sessionInput.value : "1차시",
+          practice: practiceInput.value.trim(),
+          reflection: reflectionInput.value.trim(),
+          scoreSummary,
+          savedAt
+        });
+        saveHistory(list);
+        renderHistory();
+        showToast("오늘 연습 기록을 내 아이패드에 쌓아 두었어요!");
+      });
+    }
+
+    copyBtn.addEventListener("click", () => {
+      const text = formatTodayText();
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(
-          () => showToast("내 연습 기록을 복사했어요!"),
+          () => showToast("오늘 기록을 복사했어요! 구글 폼에 붙여넣어 보세요."),
           () => showToast("복사에 실패했어요. 직접 선택해 복사해 주세요.")
         );
       } else {
@@ -798,27 +940,49 @@
       }
     });
 
+    if (formBtn) {
+      const practiceUrl = (unit.forms && unit.forms.practiceReflectionUrl) || "";
+      if (practiceUrl) {
+        formBtn.href = practiceUrl;
+      } else {
+        formBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          showToast("구글 폼 링크가 곧 연결될 예정이에요! 먼저 [오늘 기록 복사]를 눌러 두세요.");
+        });
+      }
+    }
+
     resetBtn.addEventListener("click", () => {
-      if (!window.confirm("내 아이패드에 저장된 개인 연습 기록을 지울까요?")) return;
+      if (!window.confirm("현재 작성 중인 연습 기록 입력칸을 비울까요? (쌓아둔 지난 기록은 유지됩니다)")) return;
       try {
-        localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem(DRAFT_KEY);
       } catch (_) {}
       nameInput.value = "";
       practiceInput.value = "";
       reflectionInput.value = "";
-      showToast("내 연습 기록을 지웠어요.");
+      draftScores = {};
+      renderPracticeEval();
+      showToast("입력칸을 비웠어요.");
     });
 
-    loadPersonal();
+    loadDraft();
+    renderHistory();
   }
 
-  // ================= 다른 모둠 평가·응원하기 (예시) =================
+  // ================= 최종 발표 평가: 관찰 모둠(2개) + 우리 모둠·자기 평가 =================
   function initPeerEvaluation() {
     const groups = unit.groups || [];
     const evalItems = (unit.presentation && unit.presentation.peerEvaluationItems) || [];
+    const observationPairs = (unit.presentation && unit.presentation.observationPairs) || {};
+    const myGroupSelector = document.getElementById("my-eval-group-selector");
+    const assignedBanner = document.getElementById("assigned-observe-banner");
     const selector = document.getElementById("eval-group-selector");
     const listEl = document.getElementById("peer-eval-items");
     const commentInput = document.getElementById("eval-comment-input");
+    const selfListEl = document.getElementById("self-eval-items");
+    const ourGroupNote = document.getElementById("eval-our-group-note");
+    const selfNote = document.getElementById("eval-self-note");
+    const finalFormBtn = document.getElementById("btn-final-form");
     if (!selector || !listEl || !commentInput || groups.length === 0) return;
 
     const RATING_LABELS = {
@@ -827,7 +991,21 @@
       3: "★★★ 최고예요"
     };
 
-    let selectedEvalGroupId = groups[0].id;
+    const SELF_ITEMS = [
+      { id: "ourGroup", label: "우리 모둠 발표 평가", desc: "우리 모둠은 서로 협동하며 연습한 만큼 멋지게 발표했나요?" },
+      { id: "mySelf", label: "나 스스로의 평가", desc: "나는 라인댄스 전 과정에서 끝까지 성실하고 즐겁게 참여했나요?" }
+    ];
+
+    const SELF_KEY = "linedance_v1_final_self_eval";
+    const MY_GROUP_KEY = "linedance_v1_eval_my_group";
+
+    let myGroupId = groups[0].id;
+    try {
+      const savedMy = localStorage.getItem(MY_GROUP_KEY);
+      if (savedMy && groups.some((g) => g.id === savedMy)) myGroupId = savedMy;
+    } catch (_) {}
+
+    let selectedEvalGroupId = (observationPairs[myGroupId] && observationPairs[myGroupId][0]) || groups[0].id;
 
     function getEvalKey(groupId) {
       return `linedance_v1_peer_eval_${groupId}`;
@@ -847,11 +1025,67 @@
       } catch (_) {}
     }
 
-    function renderEvalForGroup() {
-      selector.querySelectorAll(".group-chip").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.evalGroup === selectedEvalGroupId);
+    function loadSelfEval() {
+      try {
+        const raw = localStorage.getItem(SELF_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (_) {}
+      return { scores: {}, ourGroupNote: "", selfNote: "" };
+    }
+
+    function saveSelfEval(data) {
+      try {
+        localStorage.setItem(SELF_KEY, JSON.stringify(data));
+      } catch (_) {}
+    }
+
+    function getAssignedIds() {
+      return observationPairs[myGroupId] || [];
+    }
+
+    function renderMyGroupSelection() {
+      if (!myGroupSelector || !assignedBanner) return;
+      myGroupSelector.querySelectorAll(".group-chip").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.myGroup === myGroupId);
       });
 
+      const assignedIds = getAssignedIds();
+      const assignedNames = assignedIds
+        .map((id) => groups.find((g) => g.id === id))
+        .filter(Boolean)
+        .map((g) => `<span class="assigned-tag">★ ${escapeHtml(g.name)}</span>`)
+        .join("");
+
+      assignedBanner.innerHTML = `
+        <span class="material-symbols-rounded">visibility</span>
+        <span>내가 관찰할 2개 모둠:</span>
+        ${assignedNames || "<span>배정 예정</span>"}
+      `;
+
+      renderEvalGroupChips();
+    }
+
+    function renderEvalGroupChips() {
+      const assignedIds = getAssignedIds();
+      selector.innerHTML = groups
+        .map((g) => {
+          const isTarget = assignedIds.includes(g.id);
+          const isActive = g.id === selectedEvalGroupId;
+          const prefix = isTarget ? "★ " : "";
+          return `<button class="group-chip ${isTarget ? "observe-target" : ""} ${isActive ? "active" : ""}" type="button" data-eval-group="${escapeHtml(g.id)}">${prefix}${escapeHtml(g.name)}</button>`;
+        })
+        .join("");
+
+      selector.querySelectorAll(".group-chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedEvalGroupId = btn.dataset.evalGroup;
+          renderEvalGroupChips();
+          renderEvalForGroup();
+        });
+      });
+    }
+
+    function renderEvalForGroup() {
       const data = loadEval(selectedEvalGroupId);
       commentInput.value = data.comment || "";
 
@@ -893,22 +1127,80 @@
       });
     }
 
-    selector.innerHTML = groups
-      .map((g) => `<button class="group-chip" type="button" data-eval-group="${escapeHtml(g.id)}">${escapeHtml(g.name)}</button>`)
-      .join("");
+    function renderSelfEval() {
+      if (!selfListEl) return;
+      const data = loadSelfEval();
+      if (ourGroupNote) ourGroupNote.value = data.ourGroupNote || "";
+      if (selfNote) selfNote.value = data.selfNote || "";
 
-    selector.querySelectorAll(".group-chip").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        selectedEvalGroupId = btn.dataset.evalGroup;
-        renderEvalForGroup();
+      selfListEl.innerHTML = SELF_ITEMS.map((item) => {
+        const currentScore = Number((data.scores && data.scores[item.id]) || 0);
+        return `
+          <div class="eval-row">
+            <div class="eval-info">
+              <strong>${escapeHtml(item.label)}</strong>
+              <span>${escapeHtml(item.desc)}</span>
+            </div>
+            <div class="rating-buttons" role="group" aria-label="${escapeHtml(item.label)}">
+              ${[1, 2, 3]
+                .map(
+                  (score) => `
+                <button class="rating-btn ${currentScore === score ? "active" : ""}" type="button" data-self-id="${escapeHtml(item.id)}" data-self-score="${score}">
+                  ${RATING_LABELS[score]}
+                </button>
+              `
+                )
+                .join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      selfListEl.querySelectorAll(".rating-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const latest = loadSelfEval();
+          if (!latest.scores) latest.scores = {};
+          latest.scores[btn.dataset.selfId] = Number(btn.dataset.selfScore);
+          saveSelfEval(latest);
+          renderSelfEval();
+        });
       });
-    });
+    }
+
+    if (myGroupSelector) {
+      myGroupSelector.innerHTML = groups
+        .map((g) => `<button class="group-chip" type="button" data-my-group="${escapeHtml(g.id)}">${escapeHtml(g.name)}</button>`)
+        .join("");
+
+      myGroupSelector.querySelectorAll(".group-chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          myGroupId = btn.dataset.myGroup;
+          try {
+            localStorage.setItem(MY_GROUP_KEY, myGroupId);
+          } catch (_) {}
+          const assigned = getAssignedIds();
+          if (assigned.length > 0) selectedEvalGroupId = assigned[0];
+          renderMyGroupSelection();
+          renderEvalForGroup();
+        });
+      });
+    }
 
     commentInput.addEventListener("input", () => {
       const latest = loadEval(selectedEvalGroupId);
       latest.comment = commentInput.value;
       saveEval(selectedEvalGroupId, latest);
     });
+
+    function handleSelfNoteInput() {
+      const latest = loadSelfEval();
+      latest.ourGroupNote = ourGroupNote ? ourGroupNote.value : "";
+      latest.selfNote = selfNote ? selfNote.value : "";
+      saveSelfEval(latest);
+    }
+
+    if (ourGroupNote) ourGroupNote.addEventListener("input", handleSelfNoteInput);
+    if (selfNote) selfNote.addEventListener("input", handleSelfNoteInput);
 
     function formatGroupEval(group) {
       const data = loadEval(group.id);
@@ -917,33 +1209,55 @@
         return `  · ${item.label}: ${s ? RATING_LABELS[s] : "미평가"}`;
       });
       return [
-        `[${group.name} 평가]`,
+        `[관찰 모둠: ${group.name}]`,
         ...lines,
         `  · 응원 메시지: ${data.comment || "(없음)"}`
       ].join("\n");
     }
 
-    document.getElementById("btn-copy-eval").addEventListener("click", () => {
-      const group = groups.find((g) => g.id === selectedEvalGroupId);
-      if (!group) return;
-      const text = formatGroupEval(group);
+    document.getElementById("btn-copy-all-eval").addEventListener("click", () => {
+      const myGroup = groups.find((g) => g.id === myGroupId);
+      const assignedIds = getAssignedIds();
+      const targetGroups = assignedIds.length > 0
+        ? assignedIds.map((id) => groups.find((g) => g.id === id)).filter(Boolean)
+        : groups;
+
+      const selfData = loadSelfEval();
+      const selfLines = SELF_ITEMS.map((it) => {
+        const s = selfData.scores && selfData.scores[it.id];
+        return `  · ${it.label}: ${s ? RATING_LABELS[s] : "미평가"}`;
+      });
+
+      const fullText = [
+        `[최종 발표 평가 기록 - 내 모둠: ${myGroup ? myGroup.name : "미선택"}]`,
+        "",
+        ...targetGroups.map(formatGroupEval),
+        "",
+        `[우리 모둠 & 자기 평가]`,
+        ...selfLines,
+        `  · 우리 모둠 잘한 점/아쉬운 점: ${selfData.ourGroupNote || "(없음)"}`,
+        `  · 프로젝트 소감: ${selfData.selfNote || "(없음)"}`
+      ].join("\n");
+
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(
-          () => showToast(`${group.name} 평가를 복사했어요!`),
+        navigator.clipboard.writeText(fullText).then(
+          () => showToast("관찰 2개 모둠 + 내 평가를 한 번에 복사했어요!"),
           () => showToast("복사에 실패했어요.")
         );
       }
     });
 
-    document.getElementById("btn-copy-all-eval").addEventListener("click", () => {
-      const allText = groups.map(formatGroupEval).join("\n\n");
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(allText).then(
-          () => showToast("전체 모둠 평가를 복사했어요!"),
-          () => showToast("복사에 실패했어요.")
-        );
+    if (finalFormBtn) {
+      const finalUrl = (unit.forms && unit.forms.finalPresentationUrl) || "";
+      if (finalUrl) {
+        finalFormBtn.href = finalUrl;
+      } else {
+        finalFormBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          showToast("최종 발표 구글 폼 링크가 곧 연결될 예정이에요! 먼저 복사를 눌러 두세요.");
+        });
       }
-    });
+    }
 
     document.getElementById("btn-reset-eval").addEventListener("click", () => {
       const group = groups.find((g) => g.id === selectedEvalGroupId);
@@ -956,7 +1270,9 @@
       showToast(`${group.name} 평가를 초기화했어요.`);
     });
 
+    renderMyGroupSelection();
     renderEvalForGroup();
+    renderSelfEval();
   }
 
   // ================= 초기화 =================

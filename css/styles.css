@@ -1531,6 +1531,124 @@ html, body {
   gap: 14px;
 }
 
+.personal-log-grid.three-col {
+  grid-template-columns: 1.1fr 0.9fr 1.6fr;
+}
+
+.select-input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  font-family: var(--font-body);
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--text);
+  outline: none;
+}
+
+.history-wrap {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--border);
+}
+
+.history-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.history-head strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.96rem;
+}
+
+.history-head .material-symbols-rounded {
+  color: var(--primary);
+  font-size: 20px;
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.history-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 0.9rem;
+}
+
+.history-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.history-item-top strong {
+  color: var(--primary-dark);
+}
+
+.history-item p {
+  margin: 4px 0 0;
+  color: var(--text-muted);
+}
+
+.eval-step-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px 18px;
+  margin-bottom: 16px;
+}
+
+.eval-step-label {
+  display: block;
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: var(--primary-dark);
+  margin-bottom: 12px;
+}
+
+.assigned-banner {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  font-size: 0.94rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.assigned-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--accent-dark);
+  border: 1px solid #ffd5b8;
+  font-weight: 800;
+}
+
+.group-chip.observe-target {
+  border: 2px solid var(--accent);
+}
+
 .peer-eval-card {
   border-color: #ffdcc6;
   background: linear-gradient(180deg, #fffaf6 0%, #ffffff 100%);
@@ -1603,7 +1721,8 @@ html, body {
 }
 
 @media (max-width: 720px) {
-  .personal-log-grid {
+  .personal-log-grid,
+  .personal-log-grid.three-col {
     grid-template-columns: 1fr;
   }
 }
