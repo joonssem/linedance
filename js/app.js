@@ -429,6 +429,31 @@
       .map((m) => `<span class="member-tag">${escapeHtml(m)}</span>`)
       .join("");
 
+    // 모둠별 지정 유튜브 음악 링크 박스 렌더링
+    const musicBox = document.getElementById("group-music-box");
+    if (musicBox) {
+      if (group.musicUrl) {
+        const sourceText = group.musicSource ? `출처: ${escapeHtml(group.musicSource)}` : "교사 등록 모둠 음악 링크";
+        musicBox.innerHTML = `
+          <div class="group-music-info">
+            <strong><span class="material-symbols-rounded">music_video</span> ${escapeHtml(group.musicTitle || "우리 모둠 발표 음악")}</strong>
+            <p>${sourceText}</p>
+          </div>
+          <a class="pill-btn accent" href="${escapeHtml(group.musicUrl)}" target="_blank" rel="noopener noreferrer">
+            <span class="material-symbols-rounded">smart_display</span>
+            <span>우리 모둠 음악 열기</span>
+          </a>
+        `;
+      } else {
+        musicBox.innerHTML = `
+          <div class="group-music-info">
+            <strong><span class="material-symbols-rounded">music_note</span> ${escapeHtml(group.musicTitle || "음악 선정 전")}</strong>
+            <p>모둠 음악을 정해 선생님께 제출하면, 이곳에 우리 모둠 전용 유튜브 링크가 연결돼요!</p>
+          </div>
+        `;
+      }
+    }
+
     const songInput = document.getElementById("group-song-input");
     const memoInput = document.getElementById("group-memo-input");
     songInput.value = state.song || "";
@@ -649,18 +674,37 @@
   // ================= TAB 4: 발표 & 평가 =================
   function renderPresentation() {
     const pres = unit.presentation || {};
+    const groups = unit.groups || [];
 
-    document.getElementById("presentation-order-body").innerHTML = (pres.order || [])
-      .map(
-        (row) => `
-        <tr>
-          <td><span class="order-num">${row.order}</span></td>
-          <td><strong>${escapeHtml(row.groupName)}</strong></td>
-          <td>${escapeHtml(row.song)}</td>
-          <td>${escapeHtml(row.formation)}</td>
-        </tr>
-      `
-      )
+    // 모둠 데이터(groups)와 연동하여 발표 순서표 자동 생성 (모둠명·유튜브 음악 링크 동기화)
+    const rows = groups.length > 0
+      ? groups.map((g, idx) => ({
+          order: idx + 1,
+          groupName: g.name,
+          song: g.musicTitle || "음악 선정 전",
+          musicUrl: g.musicUrl || "",
+          formation: g.formation || "자유 대형"
+        }))
+      : (pres.order || []);
+
+    document.getElementById("presentation-order-body").innerHTML = rows
+      .map((row) => {
+        const songCell = row.musicUrl
+          ? `<a class="table-music-link" href="${escapeHtml(row.musicUrl)}" target="_blank" rel="noopener noreferrer">
+               <span class="material-symbols-rounded">smart_display</span>
+               <span>${escapeHtml(row.song)}</span>
+             </a>`
+          : escapeHtml(row.song);
+
+        return `
+          <tr>
+            <td><span class="order-num">${row.order}</span></td>
+            <td><strong>${escapeHtml(row.groupName)}</strong></td>
+            <td>${songCell}</td>
+            <td>${escapeHtml(row.formation)}</td>
+          </tr>
+        `;
+      })
       .join("");
 
     document.getElementById("etiquette-list").innerHTML = (pres.etiquette || [])

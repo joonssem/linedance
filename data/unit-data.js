@@ -69,42 +69,66 @@ window.LINEDANCE_UNIT = {
   },
 
   // 2. 모둠 활동 - 우리 반 5개 모둠 구성 (4 / 4 / 5 / 4 / 4명, 총 21명)
-  // (모둠 구성 확정 후 members 배열에 학생 이름을 입력하세요)
+  // [교사 입력 가이드]
+  // - 공개 웹페이지이므로 개인정보 보호를 위해 학생 이름 대신 '출석번호'만 입력하세요. (예: ["1번", "5번", "12번", "18번"])
+  // - name: 학생들이 정한 모둠 이름
+  // - musicTitle / musicUrl / musicSource: 모둠이 정한 음악 제목, 유튜브 링크, 출처
+  // - 링크(musicUrl)를 입력하면 모둠 연습실과 발표 순서표에 [유튜브 음악 열기] 버튼이 자동으로 나타납니다.
   groups: [
     {
       id: "group-1",
-      name: "1모둠 (4명)",
-      zone: "체육관 구역 1 (추후 지정)",
-      members: ["모둠원 1 (구성 예정)", "모둠원 2", "모둠원 3", "모둠원 4"],
-      defaultSong: "미정 (모둠 토의 후 입력)"
+      name: "1모둠 · 모둠명 미정 (4명)",
+      zone: "체육관 구역 1",
+      members: ["예시 1번", "예시 2번", "예시 3번", "예시 4번"],
+      musicTitle: "음악 선정 전",
+      musicUrl: "",
+      musicSource: "",
+      formation: "일렬 → V자",
+      defaultSong: ""
     },
     {
       id: "group-2",
-      name: "2모둠 (4명)",
-      zone: "체육관 구역 2 (추후 지정)",
-      members: ["모둠원 1 (구성 예정)", "모둠원 2", "모둠원 3", "모둠원 4"],
-      defaultSong: "미정 (모둠 토의 후 입력)"
+      name: "2모둠 · 모둠명 미정 (4명)",
+      zone: "체육관 구역 2",
+      members: ["예시 5번", "예시 6번", "예시 7번", "예시 8번"],
+      musicTitle: "음악 선정 전",
+      musicUrl: "",
+      musicSource: "",
+      formation: "2열 교차",
+      defaultSong: ""
     },
     {
       id: "group-3",
-      name: "3모둠 (5명)",
-      zone: "체육관 구역 3 (추후 지정)",
-      members: ["모둠원 1 (구성 예정)", "모둠원 2", "모둠원 3", "모둠원 4", "모둠원 5"],
-      defaultSong: "미정 (모둠 토의 후 입력)"
+      name: "3모둠 · 모둠명 미정 (5명)",
+      zone: "체육관 구역 3",
+      members: ["예시 9번", "예시 10번", "예시 11번", "예시 12번", "예시 13번"],
+      musicTitle: "음악 선정 전",
+      musicUrl: "",
+      musicSource: "",
+      formation: "V자 (센터 1명)",
+      defaultSong: ""
     },
     {
       id: "group-4",
-      name: "4모둠 (4명)",
-      zone: "체육관 구역 4 (추후 지정)",
-      members: ["모둠원 1 (구성 예정)", "모둠원 2", "모둠원 3", "모둠원 4"],
-      defaultSong: "미정 (모둠 토의 후 입력)"
+      name: "4모둠 · 모둠명 미정 (4명)",
+      zone: "체육관 구역 4",
+      members: ["예시 14번", "예시 15번", "예시 16번", "예시 17번"],
+      musicTitle: "음악 선정 전",
+      musicUrl: "",
+      musicSource: "",
+      formation: "일렬 → 지그재그",
+      defaultSong: ""
     },
     {
       id: "group-5",
-      name: "5모둠 (4명)",
-      zone: "체육관 구역 5 (추후 지정)",
-      members: ["모둠원 1 (구성 예정)", "모둠원 2", "모둠원 3", "모둠원 4"],
-      defaultSong: "미정 (모둠 토의 후 입력)"
+      name: "5모둠 · 모둠명 미정 (4명)",
+      zone: "체육관 구역 5",
+      members: ["예시 18번", "예시 19번", "예시 20번", "예시 21번"],
+      musicTitle: "음악 선정 전",
+      musicUrl: "",
+      musicSource: "",
+      formation: "자유 대형",
+      defaultSong: ""
     }
   ],
 
