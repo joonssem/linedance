@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>5학년 라인댄스 표현활동</title>
+
+  <!-- Google Fonts: 초등학생 친화적 제목(Jua) + 가독성 높은 본문(Noto Sans KR) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Google Material Symbols Rounded (무료 구글 디자인 에셋) -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,0..1,0" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 아이패드 가로모드: 좌측 네비게이션 레일 / 세로모드: 하단 탭 바 -->
+    <nav class="nav-rail" aria-label="주요 메뉴">
+      <div class="nav-brand">
+        <span class="brand-icon material-symbols-rounded">music_note</span>
+        <span class="brand-text">라인댄스<small>5학년 체육</small></span>
+      </div>
+
+      <div class="nav-items" role="tablist">
+        <button class="nav-btn active" role="tab" aria-selected="true" data-tab="home">
+          <span class="material-symbols-rounded">map</span>
+          <span class="nav-label">수업 안내</span>
+        </button>
+        <button class="nav-btn" role="tab" aria-selected="false" data-tab="resources">
+          <span class="material-symbols-rounded">video_library</span>
+          <span class="nav-label">자료실</span>
+        </button>
+        <button class="nav-btn" role="tab" aria-selected="false" data-tab="groups">
+          <span class="material-symbols-rounded">groups</span>
+          <span class="nav-label">모둠 활동</span>
+        </button>
+        <button class="nav-btn" role="tab" aria-selected="false" data-tab="presentation">
+          <span class="material-symbols-rounded">celebration</span>
+          <span class="nav-label">발표·평가</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- 메인 콘텐츠 영역 -->
+    <main class="main-content">
+      <!-- 상단 헤더 -->
+      <header class="top-header">
+        <div class="header-title-wrap">
+          <span class="badge-grade">초등 5학년 표현활동</span>
+          <h1 id="page-title">5학년 체육 표현활동 · 라인댄스 프로젝트</h1>
+        </div>
+        <div class="header-actions">
+          <button id="btn-quick-counter" class="pill-btn accent" type="button" title="8박자 연습 카운터로 이동">
+            <span class="material-symbols-rounded">timer</span>
+            <span>8박자 카운터</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- 공지 배너 -->
+      <div class="notice-banner" role="status">
+        <span class="material-symbols-rounded">campaign</span>
+        <p id="notice-text"></p>
+      </div>
+
+      <!-- ================= TAB 1: 수업 안내 ================= -->
+      <section id="tab-home" class="tab-panel active" role="tabpanel">
+        <div class="section-head">
+          <h2><span class="material-symbols-rounded">flag</span> 우리 반 라인댄스 학습 여정</h2>
+          <p class="section-desc">4단계를 차례대로 따라가며 기본 스텝부터 모둠 발표까지 완성해 보아요.</p>
+        </div>
+
+        <div id="stages-grid" class="stages-grid"></div>
+
+        <div class="info-card mint-tint">
+          <div class="info-card-header">
+            <span class="material-symbols-rounded">info</span>
+            <h3 id="about-title">라인댄스(Line Dance)란?</h3>
+          </div>
+          <ul id="about-points" class="styled-list"></ul>
+          <div class="source-footer">
+            <span class="material-symbols-rounded">menu_book</span>
+            <span id="about-source"></span>
+          </div>
+        </div>
+
+        <div class="quick-links-grid">
+          <button class="quick-card" data-goto="resources" type="button">
+            <span class="quick-icon material-symbols-rounded">play_circle</span>
+            <div>
+              <strong>자료실 바로가기</strong>
+              <p>주제·난이도별로 스텝과 영상을 찾아보세요.</p>
+            </div>
+            <span class="material-symbols-rounded arrow">arrow_forward</span>
+          </button>
+          <button class="quick-card" data-goto="groups" type="button">
+            <span class="quick-icon orange material-symbols-rounded">checklist</span>
+            <div>
+              <strong>우리 모둠 연습실</strong>
+              <p>모둠 체크리스트와 8박자 카운터를 써보세요.</p>
+            </div>
+            <span class="material-symbols-rounded arrow">arrow_forward</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ================= TAB 2: 자료실 ================= -->
+      <section id="tab-resources" class="tab-panel" role="tabpanel">
+        <div class="section-head">
+          <h2><span class="material-symbols-rounded">video_library</span> 라인댄스 자료실</h2>
+          <p class="section-desc">주제나 난이도를 골라 우리 모둠에 딱 맞는 스텝과 영상을 찾아보세요. 모든 자료는 출처가 표기되어 있습니다.</p>
+        </div>
+
+        <!-- 검색 + 정렬 컨트롤 -->
+        <div class="toolbar-card">
+          <div class="search-sort-row">
+            <label class="search-box" aria-label="자료 검색">
+              <span class="material-symbols-rounded">search</span>
+              <input id="resource-search" type="search" placeholder="스텝 이름, 곡명, 출처로 검색..." autocomplete="off" />
+            </label>
+
+            <label class="sort-box">
+              <span class="material-symbols-rounded">sort</span>
+              <select id="resource-sort" aria-label="자료 정렬 기준">
+                <option value="difficulty-asc">난이도 낮은 순 (입문 → 도전)</option>
+                <option value="difficulty-desc">난이도 높은 순 (도전 → 입문)</option>
+                <option value="topic">주제별 묶어보기</option>
+                <option value="newest">최근 추가순</option>
+                <option value="title">가나다순</option>
+              </select>
+            </label>
+          </div>
+
+          <!-- 주제 필터 칩 -->
+          <div class="filter-row">
+            <span class="filter-label">주제</span>
+            <div id="topic-chips" class="chip-group" role="group" aria-label="주제 필터"></div>
+          </div>
+
+          <!-- 난이도 & 유형 필터 칩 -->
+          <div class="filter-row split-row">
+            <div class="filter-sub">
+              <span class="filter-label">난이도</span>
+              <div id="difficulty-chips" class="chip-group" role="group" aria-label="난이도 필터">
+                <button class="chip active" data-diff="all" type="button">전체</button>
+                <button class="chip" data-diff="1" type="button">★ 입문</button>
+                <button class="chip" data-diff="2" type="button">★★ 보통</button>
+                <button class="chip" data-diff="3" type="button">★★★ 도전</button>
+              </div>
+            </div>
+
+            <div class="filter-sub">
+              <span class="filter-label">유형</span>
+              <div id="type-chips" class="chip-group" role="group" aria-label="자료 유형 필터">
+                <button class="chip active" data-type="all" type="button">전체</button>
+                <button class="chip" data-type="youtube" type="button">유튜브</button>
+                <button class="chip" data-type="web" type="button">웹자료</button>
+                <button class="chip" data-type="text" type="button">스텝카드</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-meta">
+          <span id="resource-count">총 0개의 자료</span>
+          <button id="btn-reset-filters" class="text-btn" type="button">필터 초기화</button>
+        </div>
+
+        <!-- 자료 카드 그리드 -->
+        <div id="resources-grid" class="resources-grid"></div>
+      </section>
+
+      <!-- ================= TAB 3: 모둠 활동 ================= -->
+      <section id="tab-groups" class="tab-panel" role="tabpanel">
+        <div class="section-head">
+          <h2><span class="material-symbols-rounded">groups</span> 모둠 구성 &amp; 연습실</h2>
+          <p class="section-desc">우리 모둠을 선택해 연습 기록을 남겨 보세요. 기록은 이 아이패드에 자동 저장됩니다.</p>
+        </div>
+
+        <!-- 모둠 선택 칩 -->
+        <div id="group-selector" class="group-selector" role="group" aria-label="모둠 선택"></div>
+
+        <div class="group-workspace">
+          <!-- 좌측: 우리 모둠 정보 & 계획 -->
+          <div class="card">
+            <div class="card-header-row">
+              <div>
+                <h3 id="selected-group-name">1모둠</h3>
+                <p id="selected-group-zone" class="muted-text"></p>
+              </div>
+              <span class="save-badge" id="save-status">
+                <span class="material-symbols-rounded">cloud_done</span> 자동 저장됨
+              </span>
+            </div>
+
+            <div class="member-box">
+              <span class="mini-label">모둠원</span>
+              <div id="selected-group-members" class="member-tags"></div>
+            </div>
+
+            <div class="form-field">
+              <label for="group-song-input">우리 모둠 발표 곡명</label>
+              <input id="group-song-input" type="text" placeholder="예: Cupid Shuffle / 선생님 확인 완료 곡" />
+            </div>
+
+            <div class="form-field">
+              <label for="group-memo-input">안무 계획 · 역할 분담 · 연습 메모</label>
+              <textarea id="group-memo-input" rows="4" placeholder="예: 1~8박자 그레이프바인, 9~16박자 브이스텝, 25~32박자 창작(하트 포즈)&#10;리더: ○○ / 박자: ○○ / 동작: ○○ / 대형: ○○"></textarea>
+            </div>
+
+            <div class="card-actions">
+              <button id="btn-copy-group" class="pill-btn primary" type="button">
+                <span class="material-symbols-rounded">content_copy</span>
+                <span>모둠 기록 복사</span>
+              </button>
+              <button id="btn-reset-group" class="pill-btn ghost" type="button">
+                <span class="material-symbols-rounded">restart_alt</span>
+                <span>이 모둠 초기화</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 우측: 연습 체크리스트 & 8박자 카운터 -->
+          <div class="group-side-stack">
+            <div class="card">
+              <div class="card-header-row">
+                <h3><span class="material-symbols-rounded">fact_check</span> 연습 체크리스트</h3>
+                <span id="checklist-progress" class="progress-pill">0 / 6 완료</span>
+              </div>
+              <div id="group-checklist" class="checklist"></div>
+            </div>
+
+            <!-- 8박자 연습 카운터 (Web Audio 클릭음 + 시각적 비트) -->
+            <div id="beat-counter-card" class="card counter-card">
+              <div class="card-header-row">
+                <h3><span class="material-symbols-rounded">graphic_eq</span> 8박자 연습 카운터</h3>
+                <span class="bpm-readout"><strong id="bpm-value">104</strong> BPM</span>
+              </div>
+              <div class="beat-dots" id="beat-dots" aria-live="off">
+                <span class="beat-dot" data-beat="1">1</span>
+                <span class="beat-dot" data-beat="2">2</span>
+                <span class="beat-dot" data-beat="3">3</span>
+                <span class="beat-dot" data-beat="4">4</span>
+                <span class="beat-dot" data-beat="5">5</span>
+                <span class="beat-dot" data-beat="6">6</span>
+                <span class="beat-dot" data-beat="7">7</span>
+                <span class="beat-dot" data-beat="8">8</span>
+              </div>
+              <div class="counter-controls">
+                <button id="btn-bpm-down" class="icon-btn" type="button" aria-label="속도 느리게">
+                  <span class="material-symbols-rounded">remove</span>
+                </button>
+                <input id="bpm-slider" type="range" min="70" max="140" step="2" value="104" aria-label="박자 빠르기 조절" />
+                <button id="btn-bpm-up" class="icon-btn" type="button" aria-label="속도 빠르게">
+                  <span class="material-symbols-rounded">add</span>
+                </button>
+              </div>
+              <div class="counter-actions">
+                <button id="btn-toggle-beat" class="pill-btn accent wide" type="button">
+                  <span class="material-symbols-rounded">play_arrow</span>
+                  <span>카운터 시작</span>
+                </button>
+                <label class="sound-toggle">
+                  <input id="beat-sound-toggle" type="checkbox" checked />
+                  <span>박자 소리</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 모둠 역할 안내 -->
+        <div class="subsection-head">
+          <h3><span class="material-symbols-rounded">badge</span> 모둠 역할 분담 가이드</h3>
+        </div>
+        <div id="roles-grid" class="roles-grid"></div>
+      </section>
+
+      <!-- ================= TAB 4: 발표 & 평가 ================= -->
+      <section id="tab-presentation" class="tab-panel" role="tabpanel">
+        <div class="section-head">
+          <h2><span class="material-symbols-rounded">celebration</span> 모둠별 발표회 &amp; 평가</h2>
+          <p class="section-desc">발표 순서와 무대 대형을 미리 확인하고, 서로 응원하며 즐겁게 무대를 완성해 보아요.</p>
+        </div>
+
+        <div class="presentation-grid">
+          <!-- 발표 순서표 -->
+          <div class="card">
+            <h3><span class="material-symbols-rounded">format_list_numbered</span> 모둠별 발표 순서</h3>
+            <div class="table-wrap">
+              <table class="order-table">
+                <thead>
+                  <tr>
+                    <th>순서</th>
+                    <th>모둠</th>
+                    <th>발표 곡</th>
+                    <th>대형 포인트</th>
+                  </tr>
+                </thead>
+                <tbody id="presentation-order-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 발표 태도 및 관람 예절 -->
+          <div class="card orange-tint">
+            <h3><span class="material-symbols-rounded">favorite</span> 발표 &amp; 관람 약속</h3>
+            <ul id="etiquette-list" class="styled-list"></ul>
+          </div>
+        </div>
+
+        <!-- 무대 대형 예시 -->
+        <div class="subsection-head">
+          <h3><span class="material-symbols-rounded">grid_view</span> 추천 무대 대형 예시</h3>
+        </div>
+        <div id="formations-grid" class="formations-grid"></div>
+
+        <!-- 평가 기준표 -->
+        <div class="card">
+          <div class="card-header-row">
+            <h3><span class="material-symbols-rounded">stars</span> 우리 반 발표 평가 기준</h3>
+            <a id="feedback-form-link" class="pill-btn primary" href="#" target="_blank" rel="noopener noreferrer" hidden>
+              <span class="material-symbols-rounded">edit_note</span>
+              <span>동료 평가 작성하기</span>
+            </a>
+          </div>
+          <div id="rubric-list" class="rubric-list"></div>
+        </div>
+      </section>
+
+      <!-- 공통 푸터 (저작권 및 출처 안내) -->
+      <footer class="site-footer">
+        <p>
+          <strong>출처 및 저작권 안내:</strong> 이 웹페이지는 초등학교 5학년 체육 표현활동(라인댄스) 수업을 위해 제작되었습니다.
+          수록된 모든 외부 영상 링크 및 텍스트 자료는 원작자와 출처를 명시하고 있으며, 교육 목적 외 무단 배포를 금합니다.
+        </p>
+        <p class="footer-sub">
+          디자인 에셋: Google Fonts (Jua, Noto Sans KR) · Google Material Symbols Rounded · GitHub Pages 정적 웹
+        </p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- 텍스트 스텝 카드 상세 모달 -->
+  <div id="text-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div id="modal-badges" class="card-badges"></div>
+        <button id="modal-close" class="icon-btn" type="button" aria-label="닫기">
+          <span class="material-symbols-rounded">close</span>
+        </button>
+      </div>
+      <h3 id="modal-title" class="modal-title"></h3>
+      <p id="modal-summary" class="modal-summary"></p>
+      <ol id="modal-steps" class="modal-steps"></ol>
+      <div class="modal-source">
+        <span class="material-symbols-rounded">menu_book</span>
+        <span id="modal-source-text"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 토스트 알림 -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- 데이터 및 앱 스크립트 -->
+  <script src="data/resources.js"></script>
+  <script src="data/unit-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
