@@ -432,6 +432,198 @@
     `;
   }
 
+  // 11. 교과서 기본 동작: 터치(Touch) & 탭(Tap)
+  function touchTapSvg() {
+    const a = makeArrows();
+    return `
+      <svg viewBox="0 0 540 205" role="img" aria-label="터치와 탭 발자국 도식">
+        ${a.defs}
+        ${legendSvg()}
+        <text x="524" y="30" text-anchor="end" font-size="11.5" font-weight="800" fill="#546a67">체중을 싣지 않고 가볍게 톡!</text>
+
+        <!-- 좌측: 터치 -->
+        <rect x="18" y="48" width="244" height="142" rx="14" fill="#f9fcfb" stroke="#dce8e5" />
+        <text x="140" y="68" text-anchor="middle" font-size="12" font-weight="800" fill="#c8520b">1. 터치 (Touch)</text>
+        ${foot({ x: 100, y: 126, side: "L" })}
+        ${foot({ x: 146, y: 126, side: "R", ghost: true })}
+        ${foot({ x: 194, y: 112, side: "R", rot: 14, step: "톡", highlight: "toe" })}
+        <path d="M 158 122 Q 174 104 184 110" fill="none" stroke="#ff7828" stroke-width="2.2" stroke-dasharray="3 2" marker-end="${a.orange}" />
+        <text x="140" y="178" text-anchor="middle" font-size="10.5" fill="#546a67">앞·옆·뒤 바닥에 가볍게 댔다가 복귀</text>
+
+        <!-- 우측: 탭 -->
+        <rect x="278" y="48" width="244" height="142" rx="14" fill="#f9fcfb" stroke="#dce8e5" />
+        <text x="400" y="68" text-anchor="middle" font-size="12" font-weight="800" fill="#00745c">2. 탭 (Tap)</text>
+        ${foot({ x: 374, y: 126, side: "L" })}
+        ${foot({ x: 422, y: 126, side: "R", step: "탭", highlight: "toe" })}
+        <circle cx="422" cy="112" r="14" fill="none" stroke="#ff7828" stroke-width="2" stroke-dasharray="3 2" />
+        <text x="400" y="178" text-anchor="middle" font-size="10.5" fill="#546a67">발끝으로 바닥을 짧고 경쾌하게 톡톡!</text>
+      </svg>
+    `;
+  }
+
+  // 12. 교과서 기본 동작: 킥(Kick) & 훅(Hook)
+  function kickHookSvg() {
+    const a = makeArrows();
+    return `
+      <svg viewBox="0 0 540 205" role="img" aria-label="킥과 훅 발자국 도식">
+        ${a.defs}
+        ${legendSvg()}
+        <text x="524" y="30" text-anchor="end" font-size="11.5" font-weight="800" fill="#546a67">앞으로 차기(Kick) · 정강이 앞 걸기(Hook)</text>
+
+        <!-- 좌측: 킥 -->
+        <rect x="18" y="48" width="244" height="142" rx="14" fill="#f9fcfb" stroke="#dce8e5" />
+        <text x="140" y="68" text-anchor="middle" font-size="12" font-weight="800" fill="#c8520b">3. 킥 (Kick)</text>
+        ${foot({ x: 112, y: 140, side: "L" })}
+        ${foot({ x: 158, y: 140, side: "R", ghost: true })}
+        ${foot({ x: 158, y: 92, side: "R", step: "킥" })}
+        <path d="M 158 134 L 158 112" stroke="#ff7828" stroke-width="2.6" marker-end="${a.orange}" />
+        <text x="140" y="178" text-anchor="middle" font-size="10.5" fill="#546a67">오른발을 앞으로 경쾌하게 뻗어 차기!</text>
+
+        <!-- 우측: 훅 -->
+        <rect x="278" y="48" width="244" height="142" rx="14" fill="#f9fcfb" stroke="#dce8e5" />
+        <text x="400" y="68" text-anchor="middle" font-size="12" font-weight="800" fill="#00745c">5. 훅 (Hook)</text>
+        ${foot({ x: 388, y: 132, side: "L" })}
+        ${foot({ x: 426, y: 132, side: "R", ghost: true })}
+        ${foot({ x: 382, y: 102, side: "R", rot: -55, step: "훅" })}
+        <path d="M 426 124 Q 418 96 396 100" fill="none" stroke="#ff7828" stroke-width="2.4" marker-end="${a.orange}" />
+        <text x="400" y="178" text-anchor="middle" font-size="10.5" fill="#546a67">왼다리 정강이 앞으로 고리처럼 교차!</text>
+      </svg>
+    `;
+  }
+
+  // 13. 교과서 기본 동작: 시미(Shimmy)
+  function shimmySvg() {
+    const a = makeArrows();
+    return `
+      <svg viewBox="0 0 540 205" role="img" aria-label="시미 어깨 흔들기 도식">
+        ${a.defs}
+        ${legendSvg()}
+        <text x="524" y="30" text-anchor="end" font-size="11.5" font-weight="800" fill="#c8520b">발은 안정적으로 · 어깨는 신나게 흔들기!</text>
+
+        <rect x="30" y="48" width="480" height="142" rx="14" fill="#fffaf5" stroke="#ffdcc6" />
+
+        <!-- 상체(어깨) 표현 -->
+        <circle cx="270" cy="84" r="14" fill="#ffe0c8" stroke="#ff7828" stroke-width="2" />
+        <path d="M 218 112 Q 270 100 322 112" fill="none" stroke="#ff7828" stroke-width="6" stroke-linecap="round" />
+        <!-- 왼쪽 어깨 앞뒤 화살표 -->
+        <path d="M 206 94 L 206 130" stroke="#009e7e" stroke-width="2.6" marker-start="${a.mint}" marker-end="${a.mint}" />
+        <text x="148" y="116" text-anchor="middle" font-size="11.5" font-weight="800" fill="#00745c">왼쪽 어깨 앞·뒤</text>
+        <!-- 오른쪽 어깨 앞뒤 화살표 -->
+        <path d="M 334 94 L 334 130" stroke="#ff7828" stroke-width="2.6" marker-start="${a.orange}" marker-end="${a.orange}" />
+        <text x="394" y="116" text-anchor="middle" font-size="11.5" font-weight="800" fill="#c8520b">오른쪽 어깨 앞·뒤</text>
+
+        <!-- 아래쪽 안정된 두 발 -->
+        ${foot({ x: 248, y: 158, side: "L" })}
+        ${foot({ x: 292, y: 158, side: "R" })}
+      </svg>
+    `;
+  }
+
+  // 14. 교과서 기본 동작: 트리플 스텝 (Triple Step)
+  function tripleStepSvg() {
+    const a = makeArrows();
+    return `
+      <svg viewBox="0 0 540 205" role="img" aria-label="트리플 스텝 1-앤-2 발자국 도식">
+        ${a.defs}
+        ${legendSvg()}
+        <text x="524" y="30" text-anchor="end" font-size="11.5" font-weight="800" fill="#c8520b">2박자 안에 3걸음: 오른-왼-오른 (1-&amp;-2)</text>
+
+        <rect x="20" y="50" width="150" height="138" rx="14" fill="#fff7f1" stroke="#ffd5b8" />
+        <text x="95" y="72" text-anchor="middle" font-size="12" font-weight="800" fill="#c8520b">1 (오른발)</text>
+        ${foot({ x: 95, y: 122, side: "R", step: "1" })}
+        <text x="95" y="176" text-anchor="middle" font-size="10.5" fill="#546a67">첫 걸음 딛기</text>
+
+        <path d="M 172 122 L 190 122" stroke="#ff7828" stroke-width="2.4" marker-end="${a.orange}" />
+
+        <rect x="195" y="50" width="150" height="138" rx="14" fill="#f3fcf9" stroke="#cdebe3" />
+        <text x="270" y="72" text-anchor="middle" font-size="12" font-weight="800" fill="#00745c">&amp; (왼발)</text>
+        ${foot({ x: 270, y: 122, side: "L", step: "&" })}
+        <text x="270" y="176" text-anchor="middle" font-size="10.5" fill="#546a67">빠르게 반대발 교대</text>
+
+        <path d="M 347 122 L 365 122" stroke="#009e7e" stroke-width="2.4" marker-end="${a.mint}" />
+
+        <rect x="370" y="50" width="150" height="138" rx="14" fill="#fff7f1" stroke="#ffd5b8" />
+        <text x="445" y="72" text-anchor="middle" font-size="12" font-weight="800" fill="#c8520b">2 (오른발)</text>
+        ${foot({ x: 445, y: 122, side: "R", step: "2" })}
+        <text x="445" y="176" text-anchor="middle" font-size="10.5" fill="#546a67">마무리 한 걸음!</text>
+      </svg>
+    `;
+  }
+
+  // 15. 카우보이 찰스톤 (찰스톤 스텝 + 탭-크로싱 트리플 스텝)
+  function cowboyCharlestonSvg() {
+    const a = makeArrows();
+    return `
+      <svg viewBox="0 0 540 220" role="img" aria-label="카우보이 찰스톤 발자국 도식">
+        ${a.defs}
+        ${legendSvg()}
+
+        <!-- 좌측: 찰스톤 스텝 -->
+        <rect x="16" y="48" width="248" height="158" rx="14" fill="#f9fcfb" stroke="#dce8e5" />
+        <text x="140" y="68" text-anchor="middle" font-size="12" font-weight="800" fill="#c8520b">1. 찰스톤 스텝 (4박자)</text>
+        ${foot({ x: 164, y: 112, side: "R", step: "1" })}
+        ${foot({ x: 114, y: 96, side: "L", step: "2" })}
+        ${foot({ x: 114, y: 152, side: "L", step: "3" })}
+        ${foot({ x: 164, y: 164, side: "R", step: "4", highlight: "toe" })}
+        <path d="M 114 118 L 114 134" stroke="#009e7e" stroke-width="2" marker-end="${a.mint}" />
+        <path d="M 164 134 L 164 146" stroke="#ff7828" stroke-width="2" marker-end="${a.orange}" />
+        <text x="140" y="198" text-anchor="middle" font-size="10.5" fill="#546a67">1:앞 걷기 → 2:앞 킥 → 3:뒤 걷기 → 4:뒤 터치</text>
+
+        <!-- 우측: 탭-크로싱 트리플 스텝 -->
+        <rect x="276" y="48" width="248" height="158" rx="14" fill="#fffaf5" stroke="#ffdcc6" />
+        <text x="400" y="68" text-anchor="middle" font-size="12" font-weight="800" fill="#00745c">2. 탭 - 크로싱 트리플 스텝</text>
+        ${foot({ x: 326, y: 132, side: "R", step: "탭", highlight: "toe" })}
+        <path d="M 346 126 Q 378 96 404 114" fill="none" stroke="#ff7828" stroke-width="2.2" marker-end="${a.orange}" />
+        ${foot({ x: 420, y: 114, side: "R", rot: -20, step: "1" })}
+        ${foot({ x: 454, y: 134, side: "L", step: "&" })}
+        ${foot({ x: 488, y: 118, side: "R", rot: -15, step: "2" })}
+        <text x="400" y="198" text-anchor="middle" font-size="10.5" fill="#546a67">발끝 탭! → 앞으로 교차하며 트리플(1-&amp;-2)</text>
+      </svg>
+    `;
+  }
+
+  // 16. 콘티넨털 폴카 (5단계 전체 루틴 요약 발자국)
+  function continentalPolkaSvg() {
+    const a = makeArrows();
+    return `
+      <svg viewBox="0 0 540 205" role="img" aria-label="콘티넨털 폴카 5단계 루틴 발자국 도식">
+        ${a.defs}
+        ${legendSvg()}
+        <text x="524" y="30" text-anchor="end" font-size="11.5" font-weight="800" fill="#c8520b">5단계 연결 루틴 (힐-훅 → 앞 → 뒤 → 재즈박스×2)</text>
+
+        <!-- 1. 힐-훅-트리플 -->
+        <rect x="14" y="48" width="122" height="142" rx="12" fill="#f3fcf9" stroke="#cdebe3" />
+        <text x="75" y="68" text-anchor="middle" font-size="11" font-weight="800" fill="#00745c">1. 힐-훅-트리플</text>
+        ${foot({ x: 52, y: 118, side: "L" })}
+        ${foot({ x: 96, y: 108, side: "R", rot: -25, step: "1", highlight: "heel" })}
+        <text x="75" y="176" text-anchor="middle" font-size="10" fill="#546a67">힐 → 훅 → 트리플</text>
+
+        <!-- 2. 앞으로 걷기-킥 -->
+        <rect x="144" y="48" width="122" height="142" rx="12" fill="#f3fcf9" stroke="#cdebe3" />
+        <text x="205" y="68" text-anchor="middle" font-size="11" font-weight="800" fill="#00745c">2. 앞 걷기 - 킥</text>
+        ${foot({ x: 186, y: 132, side: "L" })}
+        ${foot({ x: 222, y: 102, side: "R", step: "킥" })}
+        <path d="M 164 146 L 164 94" stroke="#ff7828" stroke-width="2.2" marker-end="${a.orange}" />
+        <text x="205" y="176" text-anchor="middle" font-size="10" fill="#546a67">앞 3걸음 + 4박 킥!</text>
+
+        <!-- 3. 뒤로 걷기-코스터 -->
+        <rect x="274" y="48" width="122" height="142" rx="12" fill="#f3fcf9" stroke="#cdebe3" />
+        <text x="335" y="68" text-anchor="middle" font-size="11" font-weight="800" fill="#00745c">3. 뒤 걷기-코스터</text>
+        ${foot({ x: 320, y: 108, side: "L" })}
+        ${foot({ x: 356, y: 134, side: "R", step: "코" })}
+        <path d="M 294 94 L 294 146" stroke="#009e7e" stroke-width="2.2" marker-end="${a.mint}" />
+        <text x="335" y="176" text-anchor="middle" font-size="10" fill="#546a67">뒤 걷기 + 뒤·모·앞</text>
+
+        <!-- 4~5. 재즈 박스 × 2 -->
+        <rect x="404" y="48" width="122" height="142" rx="12" fill="#fff3e8" stroke="#ffc999" />
+        <text x="465" y="68" text-anchor="middle" font-size="11" font-weight="800" fill="#c8520b">4~5. 재즈박스 ×2</text>
+        <rect x="434" y="88" width="62" height="58" rx="8" fill="#ffffff" stroke="#ff7828" stroke-width="2" stroke-dasharray="4 3" />
+        <text x="465" y="122" text-anchor="middle" font-size="14" font-weight="800" fill="#c8520b">□ × 2</text>
+        <text x="465" y="176" text-anchor="middle" font-size="10" font-weight="700" fill="#c8520b">재즈박스 두 번!</text>
+      </svg>
+    `;
+  }
+
   window.LINEDANCE_DIAGRAMS = {
     "grapevine": grapevineSvg,
     "heel-toe": heelToeSvg,
@@ -442,6 +634,12 @@
     "rock-step": rockStepSvg,
     "jazz-box": jazzBoxSvg,
     "shuffle": shuffleSvg,
-    "weave": weaveSvg
+    "weave": weaveSvg,
+    "touch-tap": touchTapSvg,
+    "kick-hook": kickHookSvg,
+    "shimmy": shimmySvg,
+    "triple-step": tripleStepSvg,
+    "cowboy-charleston": cowboyCharlestonSvg,
+    "continental-polka": continentalPolkaSvg
   };
 })();
