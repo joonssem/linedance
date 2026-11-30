@@ -175,7 +175,8 @@
       if (filterState.difficulty !== "all" && String(item.difficulty) !== filterState.difficulty) return false;
       if (filterState.type !== "all" && item.type !== filterState.type) return false;
       if (q) {
-        const haystack = `${item.title} ${item.summary} ${item.topic} ${item.source}`.toLowerCase();
+        const bodyText = Array.isArray(item.textBody) ? item.textBody.join(" ") : "";
+        const haystack = `${item.title} ${item.summary} ${item.topic} ${item.source} ${bodyText}`.toLowerCase();
         if (!haystack.includes(q)) return false;
       }
       return true;
