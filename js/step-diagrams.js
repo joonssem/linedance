@@ -624,6 +624,96 @@
     `;
   }
 
+  // 17. 학교체육진흥회: 스커프(Scuff) & 히치(Hitch)
+  function scuffHitchSvg() {
+    const a = makeArrows();
+    return `
+      <svg viewBox="0 0 540 205" role="img" aria-label="스커프와 히치 동작 발자국 도식">
+        ${a.defs}
+        ${legendSvg()}
+        <text x="524" y="30" text-anchor="end" font-size="11.5" font-weight="800" fill="#546a67">바닥 스치기(Scuff) → 무릎 들기(Hitch)</text>
+
+        <!-- 좌측: 스커프 -->
+        <rect x="18" y="48" width="244" height="142" rx="14" fill="#f9fcfb" stroke="#dce8e5" />
+        <text x="140" y="68" text-anchor="middle" font-size="12" font-weight="800" fill="#c8520b">스커프 (Scuff · 바닥 스치기)</text>
+        ${foot({ x: 106, y: 128, side: "L" })}
+        ${foot({ x: 158, y: 146, side: "R", ghost: true })}
+        ${foot({ x: 158, y: 98, side: "R", step: "쓱", highlight: "heel" })}
+        <path d="M 158 144 L 158 116" stroke="#ff7828" stroke-width="2.6" stroke-dasharray="4 2" marker-end="${a.orange}" />
+        <text x="140" y="178" text-anchor="middle" font-size="10.5" fill="#546a67">뒤꿈치·발끝으로 바닥을 부드럽게 스치기!</text>
+
+        <!-- 우측: 히치 -->
+        <rect x="278" y="48" width="244" height="142" rx="14" fill="#f9fcfb" stroke="#dce8e5" />
+        <text x="400" y="68" text-anchor="middle" font-size="12" font-weight="800" fill="#00745c">히치 (Hitch · 무릎 들기)</text>
+        ${foot({ x: 374, y: 132, side: "L" })}
+        <circle cx="426" cy="110" r="22" fill="#e3f7f2" stroke="#009e7e" stroke-width="2.2" stroke-dasharray="4 3" />
+        <text x="426" y="108" text-anchor="middle" font-size="11.5" font-weight="800" fill="#00745c">무릎</text>
+        <text x="426" y="122" text-anchor="middle" font-size="11.5" font-weight="800" fill="#00745c">UP ↑</text>
+        <text x="400" y="178" text-anchor="middle" font-size="10.5" fill="#546a67">무릎을 가볍게 들어 중심을 단단히 잡기!</text>
+      </svg>
+    `;
+  }
+
+  // 18. 학교체육진흥회: 플릭(Flick) & 홉(Hop)
+  function flickHopSvg() {
+    const a = makeArrows();
+    return `
+      <svg viewBox="0 0 540 205" role="img" aria-label="플릭과 홉 동작 발자국 도식">
+        ${a.defs}
+        ${legendSvg()}
+        <text x="524" y="30" text-anchor="end" font-size="11.5" font-weight="800" fill="#c8520b">뒤로 차올리기(Flick) → 한 발 점프(Hop)</text>
+
+        <!-- 좌측: 플릭 -->
+        <rect x="18" y="48" width="244" height="142" rx="14" fill="#fffaf5" stroke="#ffdcc6" />
+        <text x="140" y="68" text-anchor="middle" font-size="12" font-weight="800" fill="#c8520b">플릭 (Flick · 뒤로 차올리기)</text>
+        ${foot({ x: 112, y: 112, side: "L" })}
+        ${foot({ x: 158, y: 112, side: "R", ghost: true })}
+        ${foot({ x: 174, y: 150, side: "R", rot: 28, step: "탁!" })}
+        <path d="M 158 122 Q 166 138 172 146" fill="none" stroke="#ff7828" stroke-width="2.4" marker-end="${a.orange}" />
+        <text x="140" y="178" text-anchor="middle" font-size="10.5" fill="#546a67">발을 뒤로 가볍게 차올려 경쾌한 포인트!</text>
+
+        <!-- 우측: 홉 -->
+        <rect x="278" y="48" width="244" height="142" rx="14" fill="#f3fcf9" stroke="#cdebe3" />
+        <text x="400" y="68" text-anchor="middle" font-size="12" font-weight="800" fill="#00745c">홉 (Hop · 한 발 가볍게 뛰기)</text>
+        ${foot({ x: 356, y: 136, side: "L", ghost: true })}
+        <path d="M 366 116 Q 400 72 434 116" fill="none" stroke="#009e7e" stroke-width="2.6" stroke-dasharray="4 3" marker-end="${a.mint}" />
+        ${foot({ x: 444, y: 136, side: "L", step: "홉!" })}
+        <text x="400" y="178" text-anchor="middle" font-size="10.5" fill="#546a67">무릎·발목에 무리 없이 가볍게 톡 점프!</text>
+      </svg>
+    `;
+  }
+
+  // 19. 학교체육진흥회: 90도 방향 전환 & 크루 싱크로 챌린지
+  function crewSyncSvg() {
+    const a = makeArrows();
+    return `
+      <svg viewBox="0 0 540 210" role="img" aria-label="90도 방향 전환과 크루 싱크로 도식">
+        ${a.defs}
+        ${legendSvg()}
+        <text x="524" y="30" text-anchor="end" font-size="11.5" font-weight="800" fill="#00745c">90°씩 4방향 전환 · 모둠과 호흡 맞추기</text>
+
+        <!-- 좌측: 90도 4방향 전환 -->
+        <rect x="18" y="48" width="244" height="148" rx="14" fill="#f9fcfb" stroke="#dce8e5" />
+        <text x="140" y="68" text-anchor="middle" font-size="12" font-weight="800" fill="#c8520b">90° 방향 전환 (4면 완주)</text>
+        <circle cx="140" cy="126" r="38" fill="none" stroke="#ff7828" stroke-width="2.2" stroke-dasharray="5 3" />
+        <text x="140" y="84" text-anchor="middle" font-size="11" font-weight="800" fill="#1c2b29">12시(앞)</text>
+        <text x="200" y="130" text-anchor="middle" font-size="11" font-weight="800" fill="#c8520b">3시(90°)</text>
+        <text x="140" y="178" text-anchor="middle" font-size="11" font-weight="800" fill="#1c2b29">6시(180°)</text>
+        <text x="80" y="130" text-anchor="middle" font-size="11" font-weight="800" fill="#00745c">9시(270°)</text>
+        ${foot({ x: 130, y: 126, side: "L" })}
+        ${foot({ x: 150, y: 126, side: "R" })}
+
+        <!-- 우측: 자주 하는 실수 3가지 체크 -->
+        <rect x="278" y="48" width="244" height="148" rx="14" fill="#fffaf5" stroke="#ffdcc6" />
+        <text x="400" y="68" text-anchor="middle" font-size="12" font-weight="800" fill="#00745c">실수 교정 핵심 3포인트!</text>
+        <text x="294" y="98" font-size="11" font-weight="800" fill="#1c2b29">① 바인: 보폭 줄이고 '옆-뒤-옆'!</text>
+        <text x="294" y="126" font-size="11" font-weight="800" fill="#1c2b29">② 셔플: 뒤꿈치 X → 발끝(토) 시작!</text>
+        <text x="294" y="154" font-size="11" font-weight="800" fill="#1c2b29">③ 재즈박스: 크로스-백-사이드 순서!</text>
+        <text x="400" y="182" text-anchor="middle" font-size="10.5" fill="#546a67">어깨 힘 빼고 시선은 정면!</text>
+      </svg>
+    `;
+  }
+
   window.LINEDANCE_DIAGRAMS = {
     "grapevine": grapevineSvg,
     "heel-toe": heelToeSvg,
@@ -640,6 +730,9 @@
     "shimmy": shimmySvg,
     "triple-step": tripleStepSvg,
     "cowboy-charleston": cowboyCharlestonSvg,
-    "continental-polka": continentalPolkaSvg
+    "continental-polka": continentalPolkaSvg,
+    "scuff-hitch": scuffHitchSvg,
+    "flick-hop": flickHopSvg,
+    "crew-sync": crewSyncSvg
   };
 })();
