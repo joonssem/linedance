@@ -27,6 +27,7 @@ window.LINEDANCE_RESOURCES = [
     topic: "기본 스텝",
     difficulty: 1,
     type: "text",
+    diagramKey: "grapevine",
     duration: "4박자 · 입문",
     summary: "옆으로 4박자 이동하며 발을 뒤로 교차하는 가장 대표적인 라인댄스 기본 스텝입니다.",
     url: "",
@@ -37,8 +38,8 @@ window.LINEDANCE_RESOURCES = [
       "4박자: 왼발을 오른발 옆에 붙이며 가볍게 터치(또는 박수)합니다.",
       "팁: 왼쪽으로 돌아올 때는 왼발부터 반대로 똑같이 4박자를 밟습니다."
     ],
-    source: "초등 5학년 체육 표현활동 기본 스텝 가이드 (PE Central 용어집 참고 재구성)",
-    sourceUrl: "https://www.pecentral.org/",
+    source: "초등 5학년 체육 표현활동 기본 스텝 가이드 (교사 재구성)",
+    sourceUrl: "",
     addedDate: "2026-11-20"
   },
   {
@@ -47,6 +48,7 @@ window.LINEDANCE_RESOURCES = [
     topic: "기본 스텝",
     difficulty: 1,
     type: "text",
+    diagramKey: "heel-toe",
     duration: "4박자 · 입문",
     summary: "발뒤꿈치(Heel)와 발끝(Toe)을 번갈아 바닥에 찍으며 박자를 타는 경쾌한 스텝입니다.",
     url: "",
@@ -57,7 +59,7 @@ window.LINEDANCE_RESOURCES = [
       "팁: 무릎을 살짝 굽혀 리듬을 타면 훨씬 자연스럽고 신나 보입니다."
     ],
     source: "초등 체육 표현 영역 기초 움직임 안내서 (교사 재구성)",
-    sourceUrl: "https://www.pecentral.org/",
+    sourceUrl: "",
     addedDate: "2026-11-21"
   },
   {
@@ -131,25 +133,12 @@ window.LINEDANCE_RESOURCES = [
     addedDate: "2026-11-30"
   },
   {
-    id: "res-04",
-    title: "신나는 준비운동: GoNoodle 리듬 워밍업",
-    topic: "준비운동",
-    difficulty: 1,
-    type: "web",
-    duration: "3~5분",
-    summary: "본격적인 라인댄스 연습 전에 몸을 풀고 리듬감을 깨우는 초등학생용 워밍업 활동 사이트입니다.",
-    url: "https://www.gonoodle.com/",
-    textBody: [],
-    source: "GoNoodle 공식 웹사이트",
-    sourceUrl: "https://www.gonoodle.com/",
-    addedDate: "2026-11-22"
-  },
-  {
     id: "res-05",
     title: "브이 스텝(V-Step) & 피벗 턴(Pivot Turn)",
     topic: "기본 스텝",
     difficulty: 2,
     type: "text",
+    diagramKey: "vstep-pivot",
     duration: "8박자 · 보통",
     summary: "알파벳 V자 모양으로 발을 벌렸다 모으고, 방향을 90도·180도 전환하는 중급 핵심 스텝입니다.",
     url: "",
@@ -158,8 +147,8 @@ window.LINEDANCE_RESOURCES = [
       "[피벗 턴 4박자] 1: 오른발을 앞으로 내딛기 → 2: 두 발끝을 축으로 왼쪽으로 180도 돌기 → 3~4: 반복하여 정면 복귀",
       "팁: 방향을 바꿀 때 고개를 먼저 돌리면 어지럽지 않고 동작이 깔끔해집니다."
     ],
-    source: "초등 5학년 표현활동 스텝 카드 (The PE Specialist 지도법 참고 재구성)",
-    sourceUrl: "https://www.thepespecialist.com/",
+    source: "초등 5학년 표현활동 스텝 카드 (교사 재구성)",
+    sourceUrl: "",
     addedDate: "2026-11-23"
   },
   {
@@ -196,6 +185,7 @@ window.LINEDANCE_RESOURCES = [
     topic: "창작 아이디어",
     difficulty: 2,
     type: "text",
+    diagramKey: "routine-32",
     duration: "모둠 계획용",
     summary: "기본 스텝 3가지와 우리 모둠만의 창작 동작 1가지를 조합해 32박자 루틴을 만드는 쉬운 공식입니다.",
     url: "",
@@ -209,20 +199,6 @@ window.LINEDANCE_RESOURCES = [
     source: "5학년 체육 라인댄스 모둠 창작 활동 가이드 (교사 자체 제작)",
     sourceUrl: "",
     addedDate: "2026-11-26"
-  },
-  {
-    id: "res-09",
-    title: "PE Central - 초등 체육 댄스 수업 아이디어",
-    topic: "창작 아이디어",
-    difficulty: 3,
-    type: "web",
-    duration: "참고 자료",
-    summary: "전 세계 체육 교사들이 공유하는 초등 라인댄스 수업안과 응용 동작 아이디어를 찾아볼 수 있습니다.",
-    url: "https://www.pecentral.org/",
-    textBody: [],
-    source: "PE Central (pecentral.org)",
-    sourceUrl: "https://www.pecentral.org/",
-    addedDate: "2026-11-27"
   },
   {
     id: "res-10",
@@ -244,6 +220,7 @@ window.LINEDANCE_RESOURCES = [
     topic: "음악·박자",
     difficulty: 1,
     type: "text",
+    diagramKey: "rhythm-8",
     duration: "읽기 1분",
     summary: "음악에 맞춰 '원-투-쓰리-포-파이브-식스-세븐-에잇' 구호를 외치며 모둠원 박자를 통일하는 방법입니다.",
     url: "",

@@ -238,6 +238,12 @@
           ? `<a href="${escapeHtml(item.sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.source)}</a>`
           : escapeHtml(item.source || "출처 미기재");
 
+        const diagrams = window.LINEDANCE_DIAGRAMS || {};
+        const diagramHtml =
+          item.type === "text" && item.diagramKey && typeof diagrams[item.diagramKey] === "function"
+            ? `<div class="card-diagram-preview" data-open-text="${escapeHtml(item.id)}" title="크게 보기">${diagrams[item.diagramKey]()}</div>`
+            : "";
+
         return `
           <article class="resource-card">
             <div class="card-badges">
@@ -247,6 +253,7 @@
             </div>
 
             <h3 class="resource-title">${escapeHtml(item.title)}</h3>
+            ${diagramHtml}
             <p class="resource-summary">${escapeHtml(item.summary)}</p>
 
             <div class="resource-action">
@@ -336,6 +343,17 @@
     `;
     document.getElementById("modal-title").textContent = item.title;
     document.getElementById("modal-summary").textContent = item.summary;
+
+    const diagramBox = document.getElementById("modal-diagram");
+    const diagrams = window.LINEDANCE_DIAGRAMS || {};
+    if (diagramBox && item.diagramKey && typeof diagrams[item.diagramKey] === "function") {
+      diagramBox.innerHTML = diagrams[item.diagramKey]();
+      diagramBox.hidden = false;
+    } else if (diagramBox) {
+      diagramBox.innerHTML = "";
+      diagramBox.hidden = true;
+    }
+
     document.getElementById("modal-steps").innerHTML = (item.textBody || [])
       .map((line) => `<li>${escapeHtml(line)}</li>`)
       .join("");
