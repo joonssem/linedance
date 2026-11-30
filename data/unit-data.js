@@ -230,7 +230,7 @@ window.LINEDANCE_UNIT = {
   // 5. [교사 설정] 구글 Forms 설문 링크
   // 구글 폼을 만든 뒤 아래 주소("")에 붙여넣으면 제출 버튼이 바로 연결됩니다.
   forms: {
-    practiceReflectionUrl: "", // 체육 시간 마무리: 연습 기록 & 모둠 평가 구글 폼
+    practiceReflectionUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfdKEmqlgMje83tF-E4YCDF9ppQSkEYsq-PgW5UnxXpkkjh6g/viewform?usp=sharing&ouid=107203502738425102450", // 체육 시간 마무리: 연습 기록 & 모둠 평가 구글 폼
     finalPresentationUrl: ""   // 최종 발표회: 관찰 2개 모둠 & 우리 모둠·자기 평가 구글 폼
   }
 };
