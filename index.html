@@ -70,6 +70,19 @@
 
       <!-- ================= TAB 1: 수업 안내 ================= -->
       <section id="tab-home" class="tab-panel active" role="tabpanel">
+        <!-- 오늘의 활동 강조 카드 -->
+        <div class="today-card" id="today-lesson-card">
+          <div class="today-card-top">
+            <span class="today-badge" id="today-badge">오늘의 활동</span>
+            <button class="pill-btn primary" data-goto="resources" type="button">
+              <span class="material-symbols-rounded">play_circle</span>
+              <span>기본 동작 영상 보기</span>
+            </button>
+          </div>
+          <h2 id="today-title">라인댄스 알아보기 &amp; 전체 기본 동작 연습</h2>
+          <ul id="today-steps" class="today-steps"></ul>
+        </div>
+
         <div class="section-head">
           <h2><span class="material-symbols-rounded">flag</span> 우리 반 라인댄스 학습 여정</h2>
           <p class="section-desc">4단계를 차례대로 따라가며 기본 스텝부터 모둠 발표까지 완성해 보아요.</p>
@@ -178,8 +191,17 @@
       <!-- ================= TAB 3: 모둠 활동 ================= -->
       <section id="tab-groups" class="tab-panel" role="tabpanel">
         <div class="section-head">
-          <h2><span class="material-symbols-rounded">groups</span> 모둠 구성 &amp; 연습실</h2>
-          <p class="section-desc">우리 모둠을 선택해 연습 기록을 남겨 보세요. 기록은 이 아이패드에 자동 저장됩니다.</p>
+          <h2><span class="material-symbols-rounded">groups</span> 모둠 구성 &amp; 연습실 <span class="example-pill">예시 모둠</span></h2>
+          <p class="section-desc">현재 보이는 5개 모둠(4/4/5/4/4명)은 예시입니다. 모둠이 정해지기 전에도 내 아이패드에 연습 내용을 미리 기록해 볼 수 있어요.</p>
+        </div>
+
+        <!-- 각자 아이패드 저장 안내 문구 -->
+        <div class="device-notice" role="note">
+          <span class="material-symbols-rounded">tablet_mac</span>
+          <div>
+            <strong>내 아이패드에만 저장돼요!</strong>
+            <p>이 화면에 적는 모둠 기록, 체크리스트, 개인 연습 메모는 인터넷 서버로 전송되지 않고 <strong>지금 사용 중인 내 아이패드에만 자동 저장</strong>됩니다. 같은 아이패드로 다시 접속하면 그대로 볼 수 있어요.</p>
+          </div>
         </div>
 
         <!-- 모둠 선택 칩 -->
@@ -274,6 +296,49 @@
           </div>
         </div>
 
+        <!-- 내 아이패드 개인 연습 기록장 -->
+        <div class="subsection-head">
+          <h3><span class="material-symbols-rounded">edit_note</span> 내 아이패드 개인 연습 기록장</h3>
+        </div>
+        <div class="card mint-tint personal-log-card">
+          <div class="card-header-row">
+            <div>
+              <h3>오늘 내가 연습한 라인댄스 기록</h3>
+              <p class="muted-text">오늘 배운 기본 동작 중 잘된 점, 어려운 동작, 모둠 발표 아이디어를 자유롭게 적어 보세요. (내 아이패드에 자동 저장)</p>
+            </div>
+            <span class="save-badge" id="personal-save-status">
+              <span class="material-symbols-rounded">tablet_mac</span> 아이패드 저장됨
+            </span>
+          </div>
+
+          <div class="personal-log-grid">
+            <div class="form-field">
+              <label for="personal-name-input">내 이름 (선택)</label>
+              <input id="personal-name-input" type="text" placeholder="예: 5학년 ○반 ○○○" />
+            </div>
+            <div class="form-field">
+              <label for="personal-practice-input">오늘 연습한 동작 / 노래</label>
+              <input id="personal-practice-input" type="text" placeholder="예: 스파크 댄스 기본 동작, 마카레나, YMCA" />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="personal-reflection-input">잘된 점 · 어려웠던 점 · 우리 모둠 아이디어</label>
+            <textarea id="personal-reflection-input" rows="3" placeholder="예: 마카레나는 느린 버전으로 연습하니 잘 맞았어요! 다음에는 YMCA 동작을 더 크게 해보고 싶어요."></textarea>
+          </div>
+
+          <div class="card-actions">
+            <button id="btn-copy-personal" class="pill-btn primary" type="button">
+              <span class="material-symbols-rounded">content_copy</span>
+              <span>내 기록 복사</span>
+            </button>
+            <button id="btn-reset-personal" class="pill-btn ghost" type="button">
+              <span class="material-symbols-rounded">delete_outline</span>
+              <span>내 기록 지우기</span>
+            </button>
+          </div>
+        </div>
+
         <!-- 모둠 역할 안내 -->
         <div class="subsection-head">
           <h3><span class="material-symbols-rounded">badge</span> 모둠 역할 분담 가이드</h3>
@@ -321,7 +386,7 @@
         <div id="formations-grid" class="formations-grid"></div>
 
         <!-- 평가 기준표 -->
-        <div class="card">
+        <div class="card" style="margin-bottom: 20px;">
           <div class="card-header-row">
             <h3><span class="material-symbols-rounded">stars</span> 우리 반 발표 평가 기준</h3>
             <a id="feedback-form-link" class="pill-btn primary" href="#" target="_blank" rel="noopener noreferrer" hidden>
@@ -330,6 +395,46 @@
             </a>
           </div>
           <div id="rubric-list" class="rubric-list"></div>
+        </div>
+
+        <!-- 다른 모둠 평가하기 (예시) -->
+        <div class="card peer-eval-card">
+          <div class="card-header-row">
+            <div>
+              <h3>
+                <span class="material-symbols-rounded">how_to_vote</span>
+                다른 모둠 평가·응원하기 <span class="example-pill">예시</span>
+              </h3>
+              <p class="muted-text">발표하는 모둠을 선택해 항목별로 평가하고 응원 메시지를 남겨 보세요. (작성한 내용은 내 아이패드에 자동 저장됩니다)</p>
+            </div>
+            <span class="save-badge" id="eval-save-status">
+              <span class="material-symbols-rounded">tablet_mac</span> 아이패드 저장됨
+            </span>
+          </div>
+
+          <div id="eval-group-selector" class="group-selector" role="group" aria-label="평가할 모둠 선택"></div>
+
+          <div id="peer-eval-items" class="peer-eval-list"></div>
+
+          <div class="form-field" style="margin-top: 16px;">
+            <label for="eval-comment-input">이 모둠에게 전하는 한 줄 응원 메시지</label>
+            <input id="eval-comment-input" type="text" placeholder="예: 박자가 딱 맞고 표정이 밝아서 정말 신났어요!" />
+          </div>
+
+          <div class="card-actions">
+            <button id="btn-copy-eval" class="pill-btn accent" type="button">
+              <span class="material-symbols-rounded">content_copy</span>
+              <span>이 모둠 평가 복사</span>
+            </button>
+            <button id="btn-copy-all-eval" class="pill-btn primary" type="button">
+              <span class="material-symbols-rounded">fact_check</span>
+              <span>전체 모둠 평가 한 번에 복사</span>
+            </button>
+            <button id="btn-reset-eval" class="pill-btn ghost" type="button">
+              <span class="material-symbols-rounded">restart_alt</span>
+              <span>이 모둠 평가 초기화</span>
+            </button>
+          </div>
         </div>
       </section>
 

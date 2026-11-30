@@ -101,6 +101,19 @@
       document.getElementById("notice-text").textContent = unit.notice;
     }
 
+    if (unit.todayLesson) {
+      const badgeEl = document.getElementById("today-badge");
+      const titleEl = document.getElementById("today-title");
+      const stepsEl = document.getElementById("today-steps");
+      if (badgeEl) badgeEl.textContent = unit.todayLesson.badge || "오늘의 활동";
+      if (titleEl) titleEl.textContent = unit.todayLesson.title || "";
+      if (stepsEl) {
+        stepsEl.innerHTML = (unit.todayLesson.steps || [])
+          .map((st) => `<li>${escapeHtml(st)}</li>`)
+          .join("");
+      }
+    }
+
     const stagesGrid = document.getElementById("stages-grid");
     const stages = unit.stages || [];
     stagesGrid.innerHTML = stages
@@ -666,6 +679,224 @@
     }
   }
 
+  // ================= 내 아이패드 개인 연습 기록장 =================
+  function initPersonalLog() {
+    const STORAGE_KEY = "linedance_v1_personal_log";
+    const nameInput = document.getElementById("personal-name-input");
+    const practiceInput = document.getElementById("personal-practice-input");
+    const reflectionInput = document.getElementById("personal-reflection-input");
+    const copyBtn = document.getElementById("btn-copy-personal");
+    const resetBtn = document.getElementById("btn-reset-personal");
+    if (!nameInput || !practiceInput || !reflectionInput) return;
+
+    function loadPersonal() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const data = JSON.parse(raw);
+          nameInput.value = data.name || "";
+          practiceInput.value = data.practice || "";
+          reflectionInput.value = data.reflection || "";
+        }
+      } catch (_) {}
+    }
+
+    function savePersonal() {
+      try {
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify({
+            name: nameInput.value,
+            practice: practiceInput.value,
+            reflection: reflectionInput.value
+          })
+        );
+      } catch (_) {}
+    }
+
+    [nameInput, practiceInput, reflectionInput].forEach((el) => {
+      el.addEventListener("input", savePersonal);
+    });
+
+    copyBtn.addEventListener("click", () => {
+      const text = [
+        `[나의 라인댄스 연습 기록]`,
+        `- 이름: ${nameInput.value || "(미입력)"}`,
+        `- 오늘 연습한 동작/노래: ${practiceInput.value || "(미입력)"}`,
+        `- 소감 및 아이디어:\n${reflectionInput.value || "(작성된 내용 없음)"}`
+      ].join("\n");
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+          () => showToast("내 연습 기록을 복사했어요!"),
+          () => showToast("복사에 실패했어요. 직접 선택해 복사해 주세요.")
+        );
+      } else {
+        showToast("이 브라우저에서는 자동 복사를 지원하지 않아요.");
+      }
+    });
+
+    resetBtn.addEventListener("click", () => {
+      if (!window.confirm("내 아이패드에 저장된 개인 연습 기록을 지울까요?")) return;
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (_) {}
+      nameInput.value = "";
+      practiceInput.value = "";
+      reflectionInput.value = "";
+      showToast("내 연습 기록을 지웠어요.");
+    });
+
+    loadPersonal();
+  }
+
+  // ================= 다른 모둠 평가·응원하기 (예시) =================
+  function initPeerEvaluation() {
+    const groups = unit.groups || [];
+    const evalItems = (unit.presentation && unit.presentation.peerEvaluationItems) || [];
+    const selector = document.getElementById("eval-group-selector");
+    const listEl = document.getElementById("peer-eval-items");
+    const commentInput = document.getElementById("eval-comment-input");
+    if (!selector || !listEl || !commentInput || groups.length === 0) return;
+
+    const RATING_LABELS = {
+      1: "★ 노력해요",
+      2: "★★ 잘했어요",
+      3: "★★★ 최고예요"
+    };
+
+    let selectedEvalGroupId = groups[0].id;
+
+    function getEvalKey(groupId) {
+      return `linedance_v1_peer_eval_${groupId}`;
+    }
+
+    function loadEval(groupId) {
+      try {
+        const raw = localStorage.getItem(getEvalKey(groupId));
+        if (raw) return JSON.parse(raw);
+      } catch (_) {}
+      return { scores: {}, comment: "" };
+    }
+
+    function saveEval(groupId, data) {
+      try {
+        localStorage.setItem(getEvalKey(groupId), JSON.stringify(data));
+      } catch (_) {}
+    }
+
+    function renderEvalForGroup() {
+      selector.querySelectorAll(".group-chip").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.evalGroup === selectedEvalGroupId);
+      });
+
+      const data = loadEval(selectedEvalGroupId);
+      commentInput.value = data.comment || "";
+
+      listEl.innerHTML = evalItems
+        .map((item) => {
+          const currentScore = Number((data.scores && data.scores[item.id]) || 0);
+          return `
+            <div class="eval-row">
+              <div class="eval-info">
+                <strong>${escapeHtml(item.label)}</strong>
+                <span>${escapeHtml(item.desc)}</span>
+              </div>
+              <div class="rating-buttons" role="group" aria-label="${escapeHtml(item.label)} 평가">
+                ${[1, 2, 3]
+                  .map(
+                    (score) => `
+                  <button class="rating-btn ${currentScore === score ? "active" : ""}" type="button" data-item-id="${escapeHtml(item.id)}" data-score="${score}">
+                    ${RATING_LABELS[score]}
+                  </button>
+                `
+                  )
+                  .join("")}
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      listEl.querySelectorAll(".rating-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const itemId = btn.dataset.itemId;
+          const score = Number(btn.dataset.score);
+          const latest = loadEval(selectedEvalGroupId);
+          if (!latest.scores) latest.scores = {};
+          latest.scores[itemId] = score;
+          saveEval(selectedEvalGroupId, latest);
+          renderEvalForGroup();
+        });
+      });
+    }
+
+    selector.innerHTML = groups
+      .map((g) => `<button class="group-chip" type="button" data-eval-group="${escapeHtml(g.id)}">${escapeHtml(g.name)}</button>`)
+      .join("");
+
+    selector.querySelectorAll(".group-chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedEvalGroupId = btn.dataset.evalGroup;
+        renderEvalForGroup();
+      });
+    });
+
+    commentInput.addEventListener("input", () => {
+      const latest = loadEval(selectedEvalGroupId);
+      latest.comment = commentInput.value;
+      saveEval(selectedEvalGroupId, latest);
+    });
+
+    function formatGroupEval(group) {
+      const data = loadEval(group.id);
+      const lines = evalItems.map((item) => {
+        const s = data.scores && data.scores[item.id];
+        return `  · ${item.label}: ${s ? RATING_LABELS[s] : "미평가"}`;
+      });
+      return [
+        `[${group.name} 평가]`,
+        ...lines,
+        `  · 응원 메시지: ${data.comment || "(없음)"}`
+      ].join("\n");
+    }
+
+    document.getElementById("btn-copy-eval").addEventListener("click", () => {
+      const group = groups.find((g) => g.id === selectedEvalGroupId);
+      if (!group) return;
+      const text = formatGroupEval(group);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+          () => showToast(`${group.name} 평가를 복사했어요!`),
+          () => showToast("복사에 실패했어요.")
+        );
+      }
+    });
+
+    document.getElementById("btn-copy-all-eval").addEventListener("click", () => {
+      const allText = groups.map(formatGroupEval).join("\n\n");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(allText).then(
+          () => showToast("전체 모둠 평가를 복사했어요!"),
+          () => showToast("복사에 실패했어요.")
+        );
+      }
+    });
+
+    document.getElementById("btn-reset-eval").addEventListener("click", () => {
+      const group = groups.find((g) => g.id === selectedEvalGroupId);
+      if (!group) return;
+      if (!window.confirm(`${group.name}의 평가 내용을 초기화할까요?`)) return;
+      try {
+        localStorage.removeItem(getEvalKey(group.id));
+      } catch (_) {}
+      renderEvalForGroup();
+      showToast(`${group.name} 평가를 초기화했어요.`);
+    });
+
+    renderEvalForGroup();
+  }
+
   // ================= 초기화 =================
   function init() {
     initNavigation();
@@ -673,8 +904,10 @@
     initResourceControls();
     initModal();
     initGroups();
+    initPersonalLog();
     initBeatCounter();
     renderPresentation();
+    initPeerEvaluation();
   }
 
   if (document.readyState === "loading") {

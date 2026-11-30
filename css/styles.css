@@ -1337,6 +1337,189 @@ html, body {
   z-index: 120;
 }
 
+/* ================= 오늘의 활동 · 예시 배지 · 기기 저장 안내 · 동료 평가 ================= */
+.today-card {
+  background: linear-gradient(135deg, #e7faf5 0%, #fff7ef 100%);
+  border: 2px solid #9be0ce;
+  border-radius: var(--radius-lg);
+  padding: 22px 24px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.today-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.today-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.today-card h2 {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 400;
+  color: var(--text);
+}
+
+.today-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.today-steps li {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(0, 158, 126, 0.16);
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 0.96rem;
+  font-weight: 600;
+}
+
+.example-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #ffe8d6;
+  color: #b84a00;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 800;
+  vertical-align: middle;
+}
+
+.device-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  background: #edf7ff;
+  border: 1px solid #bfe0ff;
+  color: #134473;
+  margin-bottom: 18px;
+}
+
+.device-notice .material-symbols-rounded {
+  font-size: 28px;
+  color: #1971c2;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.device-notice strong {
+  display: block;
+  font-size: 0.98rem;
+  margin-bottom: 3px;
+}
+
+.device-notice p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.personal-log-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 14px;
+}
+
+.peer-eval-card {
+  border-color: #ffdcc6;
+  background: linear-gradient(180deg, #fffaf6 0%, #ffffff 100%);
+}
+
+.peer-eval-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.eval-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.eval-info {
+  flex: 1;
+  min-width: 220px;
+}
+
+.eval-info strong {
+  display: block;
+  font-size: 0.98rem;
+  margin-bottom: 2px;
+}
+
+.eval-info span {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.rating-buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rating-btn {
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.rating-btn:hover {
+  background: var(--surface-alt);
+  color: var(--text);
+}
+
+.rating-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(255, 120, 40, 0.24);
+}
+
+@media (max-width: 720px) {
+  .personal-log-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ================= 반응형: 아이패드 세로모드 & Split View (< 920px) ================= */
 @media (max-width: 1120px) {
   .resources-grid {
