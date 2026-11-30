@@ -254,11 +254,194 @@
     `;
   }
 
+  // 6. 스텝 터치 (★ 입문 · 좌우 4박자)
+  function stepTouchSvg() {
+    const a = makeArrows();
+    return `
+      <svg viewBox="0 0 540 205" role="img" aria-label="스텝 터치 4단계 발자국 도식">
+        ${a.defs}
+        ${legendSvg()}
+        <text x="524" y="30" text-anchor="end" font-size="11.5" font-weight="800" fill="#546a67">옆으로 딛고(1) 붙이기(2) · 반대 반복(3,4)</text>
+
+        <!-- 오른쪽 (1~2박) -->
+        <rect x="18" y="48" width="244" height="142" rx="14" fill="#f9fcfb" stroke="#dce8e5" />
+        <text x="140" y="68" text-anchor="middle" font-size="12" font-weight="800" fill="#c8520b">1~2박자: 오른쪽 스텝 터치 →</text>
+        ${foot({ x: 64, y: 120, side: "L", ghost: true })}
+        ${foot({ x: 92, y: 120, side: "R", ghost: true })}
+        <path d="M 106 116 Q 146 92 184 112" fill="none" stroke="#ff7828" stroke-width="2.2" stroke-dasharray="4 3" marker-end="${a.orange}" />
+        <path d="M 76 134 Q 124 156 164 130" fill="none" stroke="#009e7e" stroke-width="2.2" stroke-dasharray="4 3" marker-end="${a.mint}" />
+        ${foot({ x: 180, y: 120, side: "L", step: "2" })}
+        ${foot({ x: 210, y: 120, side: "R", step: "1" })}
+        <text x="140" y="178" text-anchor="middle" font-size="10.5" fill="#546a67">1: 오른발 옆 → 2: 왼발 옆에 톡!</text>
+
+        <!-- 왼쪽 (3~4박) -->
+        <rect x="278" y="48" width="244" height="142" rx="14" fill="#f9fcfb" stroke="#dce8e5" />
+        <text x="400" y="68" text-anchor="middle" font-size="12" font-weight="800" fill="#00745c">← 3~4박자: 왼쪽 스텝 터치</text>
+        ${foot({ x: 446, y: 120, side: "L", ghost: true })}
+        ${foot({ x: 474, y: 120, side: "R", ghost: true })}
+        <path d="M 432 116 Q 392 92 354 112" fill="none" stroke="#009e7e" stroke-width="2.2" stroke-dasharray="4 3" marker-end="${a.mint}" />
+        <path d="M 462 134 Q 414 156 374 130" fill="none" stroke="#ff7828" stroke-width="2.2" stroke-dasharray="4 3" marker-end="${a.orange}" />
+        ${foot({ x: 328, y: 120, side: "L", step: "3" })}
+        ${foot({ x: 358, y: 120, side: "R", step: "4" })}
+        <text x="400" y="178" text-anchor="middle" font-size="10.5" fill="#546a67">3: 왼발 옆 → 4: 오른발 옆에 톡!</text>
+      </svg>
+    `;
+  }
+
+  // 7. 락 스텝 (★ 입문 · 앞뒤 체중 이동)
+  function rockStepSvg() {
+    const a = makeArrows();
+    return `
+      <svg viewBox="0 0 540 210" role="img" aria-label="락 스텝 앞뒤 체중 이동 발자국 도식">
+        ${a.defs}
+        ${legendSvg()}
+        <text x="524" y="30" text-anchor="end" font-size="11.5" font-weight="800" fill="#546a67">체중 싣기(Rock) → 되돌아오기(Recover)</text>
+
+        <!-- 앞으로 락 -->
+        <rect x="18" y="48" width="244" height="148" rx="14" fill="#f9fcfb" stroke="#dce8e5" />
+        <text x="140" y="68" text-anchor="middle" font-size="12" font-weight="800" fill="#c8520b">앞으로 락 스텝 (1~2박자)</text>
+        ${foot({ x: 112, y: 144, side: "L", step: "2" })}
+        ${foot({ x: 162, y: 144, side: "R", ghost: true })}
+        ${foot({ x: 162, y: 100, side: "R", step: "1" })}
+        <path d="M 188 142 L 188 102" stroke="#ff7828" stroke-width="2.4" marker-end="${a.orange}" />
+        <path d="M 86 112 L 86 146" stroke="#009e7e" stroke-width="2.4" marker-end="${a.mint}" />
+        <text x="140" y="184" text-anchor="middle" font-size="10.5" fill="#546a67">1: 오른발 앞 체중 → 2: 왼발로 복귀</text>
+
+        <!-- 뒤로 락 -->
+        <rect x="278" y="48" width="244" height="148" rx="14" fill="#f9fcfb" stroke="#dce8e5" />
+        <text x="400" y="68" text-anchor="middle" font-size="12" font-weight="800" fill="#00745c">뒤로 락 스텝 (3~4박자)</text>
+        ${foot({ x: 372, y: 108, side: "L", step: "4" })}
+        ${foot({ x: 422, y: 108, side: "R", ghost: true })}
+        ${foot({ x: 422, y: 152, side: "R", step: "3" })}
+        <path d="M 448 110 L 448 150" stroke="#ff7828" stroke-width="2.4" marker-end="${a.orange}" />
+        <path d="M 346 146 L 346 110" stroke="#009e7e" stroke-width="2.4" marker-end="${a.mint}" />
+        <text x="400" y="184" text-anchor="middle" font-size="10.5" fill="#546a67">3: 오른발 뒤 체중 → 4: 왼발로 복귀</text>
+      </svg>
+    `;
+  }
+
+  // 8. 재즈 박스 (★★ 보통 · 네모 4박자)
+  function jazzBoxSvg() {
+    const a = makeArrows();
+    return `
+      <svg viewBox="0 0 540 220" role="img" aria-label="재즈 박스 4단계 사각형 발자국 도식">
+        ${a.defs}
+        ${legendSvg()}
+        <text x="524" y="30" text-anchor="end" font-size="11.5" font-weight="800" fill="#c8520b">앞(1) → 뒤(2) → 옆(3) → 모으기(4)</text>
+
+        <!-- 사각형 박스 가이드 -->
+        <rect x="160" y="76" width="220" height="96" rx="12" fill="#f9fcfb" stroke="#b9d6cf" stroke-width="2.2" stroke-dasharray="6 4" />
+
+        <!-- 1박: 오른발 왼발 앞으로 크로스 -->
+        ${foot({ x: 186, y: 90, side: "R", rot: -18, step: "1" })}
+        <text x="108" y="88" text-anchor="end" font-size="11" font-weight="800" fill="#c8520b">1. 오른발 앞 교차</text>
+
+        <!-- 2박: 왼발 뒤로 -->
+        ${foot({ x: 186, y: 162, side: "L", step: "2" })}
+        <text x="108" y="168" text-anchor="end" font-size="11" font-weight="800" fill="#00745c">2. 왼발 뒤로</text>
+
+        <!-- 3박: 오른발 오른쪽 옆으로 -->
+        ${foot({ x: 356, y: 162, side: "R", step: "3" })}
+        <text x="424" y="168" text-anchor="start" font-size="11" font-weight="800" fill="#c8520b">3. 오른발 옆으로</text>
+
+        <!-- 4박: 왼발 앞으로(또는 옆에 모으기) -->
+        ${foot({ x: 356, y: 90, side: "L", step: "4" })}
+        <text x="424" y="88" text-anchor="start" font-size="11" font-weight="800" fill="#00745c">4. 왼발 모으기</text>
+
+        <!-- 순서 화살표 -->
+        <path d="M 186 116 L 186 134" stroke="#009e7e" stroke-width="2.2" marker-end="${a.mint}" />
+        <path d="M 216 162 L 324 162" stroke="#ff7828" stroke-width="2.2" marker-end="${a.orange}" />
+        <path d="M 356 136 L 356 118" stroke="#009e7e" stroke-width="2.2" marker-end="${a.mint}" />
+
+        <text x="270" y="206" text-anchor="middle" font-size="11" font-weight="700" fill="#546a67">네 박자 동안 발자국으로 네모(□)를 그려요!</text>
+      </svg>
+    `;
+  }
+
+  // 9. 셔플 스텝 (★★ 보통 · 1-&-2 빠른 3걸음)
+  function shuffleSvg() {
+    const a = makeArrows();
+    return `
+      <svg viewBox="0 0 540 210" role="img" aria-label="셔플 스텝 1-앤-2 발자국 도식">
+        ${a.defs}
+        ${legendSvg()}
+        <text x="524" y="30" text-anchor="end" font-size="11.5" font-weight="800" fill="#c8520b">구호: "원 - 앤(&amp;) - 투!" (빠른 3걸음)</text>
+
+        <!-- 1: 오른발 -->
+        <rect x="20" y="50" width="150" height="142" rx="14" fill="#fff7f1" stroke="#ffd5b8" />
+        <text x="95" y="72" text-anchor="middle" font-size="12.5" font-weight="800" fill="#c8520b">1박자 (Step)</text>
+        ${foot({ x: 95, y: 122, side: "R", step: "1" })}
+        <text x="95" y="178" text-anchor="middle" font-size="10.5" fill="#546a67">오른발 옆으로 살짝</text>
+
+        <path d="M 172 122 L 190 122" stroke="#ff7828" stroke-width="2.4" marker-end="${a.orange}" />
+
+        <!-- &: 왼발 빠르게 붙이기 -->
+        <rect x="195" y="50" width="150" height="142" rx="14" fill="#f3fcf9" stroke="#cdebe3" />
+        <text x="270" y="72" text-anchor="middle" font-size="12.5" font-weight="800" fill="#00745c">&amp; 엇박자 (Ball)</text>
+        ${foot({ x: 252, y: 122, side: "L", step: "&" })}
+        ${foot({ x: 286, y: 122, side: "R", ghost: true })}
+        <text x="270" y="178" text-anchor="middle" font-size="10.5" fill="#546a67">왼발을 빠르게 붙이기</text>
+
+        <path d="M 347 122 L 365 122" stroke="#009e7e" stroke-width="2.4" marker-end="${a.mint}" />
+
+        <!-- 2: 오른발 다시 -->
+        <rect x="370" y="50" width="150" height="142" rx="14" fill="#fff7f1" stroke="#ffd5b8" />
+        <text x="445" y="72" text-anchor="middle" font-size="12.5" font-weight="800" fill="#c8520b">2박자 (Step)</text>
+        ${foot({ x: 445, y: 122, side: "R", step: "2" })}
+        <text x="445" y="178" text-anchor="middle" font-size="10.5" fill="#546a67">오른발 다시 옆으로!</text>
+      </svg>
+    `;
+  }
+
+  // 10. 위브 스텝 (★★ 보통 · 옆-앞교차-옆-뒤교차)
+  function weaveSvg() {
+    const a = makeArrows();
+    return `
+      <svg viewBox="0 0 540 218" role="img" aria-label="위브 스텝 4단계 발자국 도식">
+        ${a.defs}
+        ${legendSvg()}
+        <text x="524" y="30" text-anchor="end" font-size="11.5" font-weight="800" fill="#00745c">옆(1) → 앞 교차(2) → 옆(3) → 뒤 교차(4)</text>
+
+        <!-- 시작 -->
+        <text x="56" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="#546a67">시작</text>
+        ${foot({ x: 44, y: 118, side: "L", ghost: true })}
+        ${foot({ x: 70, y: 118, side: "R", ghost: true })}
+
+        <!-- 화살표 -->
+        <path d="M 84 118 Q 118 98 148 114" fill="none" stroke="#ff7828" stroke-width="2.2" stroke-dasharray="4 3" marker-end="${a.orange}" />
+        <path d="M 56 96 Q 150 48 232 82" fill="none" stroke="#009e7e" stroke-width="2.2" stroke-dasharray="4 3" marker-end="${a.mint}" />
+        <path d="M 180 118 Q 262 118 338 118" fill="none" stroke="#ff7828" stroke-width="2.2" stroke-dasharray="4 3" marker-end="${a.orange}" />
+        <path d="M 272 104 Q 362 168 432 148" fill="none" stroke="#009e7e" stroke-width="2.2" stroke-dasharray="4 3" marker-end="${a.mint}" />
+
+        <!-- 1: 오른발 옆 -->
+        ${foot({ x: 164, y: 118, side: "R", step: "1" })}
+        <text x="164" y="186" text-anchor="middle" font-size="11" font-weight="800" fill="#c8520b">1. 오른발 옆</text>
+
+        <!-- 2: 왼발 앞 교차 -->
+        ${foot({ x: 252, y: 88, side: "L", rot: -14, step: "2" })}
+        <text x="252" y="186" text-anchor="middle" font-size="11" font-weight="800" fill="#00745c">2. 왼발 앞 교차</text>
+
+        <!-- 3: 오른발 옆 -->
+        ${foot({ x: 356, y: 118, side: "R", step: "3" })}
+        <text x="356" y="186" text-anchor="middle" font-size="11" font-weight="800" fill="#c8520b">3. 오른발 옆</text>
+
+        <!-- 4: 왼발 뒤 교차 -->
+        ${foot({ x: 452, y: 146, side: "L", rot: 14, step: "4" })}
+        <text x="452" y="204" text-anchor="middle" font-size="11" font-weight="800" fill="#00745c">4. 왼발 뒤 교차</text>
+      </svg>
+    `;
+  }
+
   window.LINEDANCE_DIAGRAMS = {
     "grapevine": grapevineSvg,
     "heel-toe": heelToeSvg,
     "vstep-pivot": vStepPivotSvg,
     "routine-32": routine32Svg,
-    "rhythm-8": rhythm8Svg
+    "rhythm-8": rhythm8Svg,
+    "step-touch": stepTouchSvg,
+    "rock-step": rockStepSvg,
+    "jazz-box": jazzBoxSvg,
+    "shuffle": shuffleSvg,
+    "weave": weaveSvg
   };
 })();

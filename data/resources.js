@@ -133,6 +133,111 @@ window.LINEDANCE_RESOURCES = [
     addedDate: "2026-11-30"
   },
   {
+    id: "res-16",
+    title: "스텝 터치(Step Touch) · 가장 쉬운 좌우 스텝",
+    topic: "기본 스텝",
+    difficulty: 1,
+    type: "text",
+    diagramKey: "step-touch",
+    duration: "4박자 · 입문",
+    summary: "스파크 댄스 첫 시간에 가장 많이 쓰는 동작! 옆으로 한 걸음 딛고 반대쪽 발을 가볍게 붙이며 박자를 탑니다.",
+    url: "",
+    textBody: [
+      "1박자: 오른발을 오른쪽으로 한 걸음 벌려 디딥니다.",
+      "2박자: 왼발을 오른발 옆에 가볍게 붙이며 톡 터치(또는 손뼉)합니다.",
+      "3박자: 왼발을 왼쪽으로 한 걸음 벌려 디딥니다.",
+      "4박자: 오른발을 왼발 옆에 가볍게 붙이며 톡 터치합니다.",
+      "팁: 팔을 가볍게 흔들거나 무릎을 살짝 굽혀 리듬을 타면 훨씬 신나 보입니다."
+    ],
+    source: "스포타임코리아 [스파크 댄스] 및 초등 5학년 라인댄스 기본 동작 재구성",
+    sourceUrl: "https://www.youtube.com/watch?v=ebeLSC1LU0M&list=PLQsz0aeIB93ypxfytqvx7VSZvxquK3EdY",
+    addedDate: "2026-11-30"
+  },
+  {
+    id: "res-17",
+    title: "락 스텝(Rock Step) · 앞뒤 중심 이동",
+    topic: "기본 스텝",
+    difficulty: 1,
+    type: "text",
+    diagramKey: "rock-step",
+    duration: "4박자 · 입문",
+    summary: "한 발에 체중을 앞·뒤로 살짝 실었다가 반대발로 되돌아오는(Rock & Recover) 기본 리듬 스텝입니다.",
+    url: "",
+    textBody: [
+      "1박자 (앞 락): 오른발을 앞으로 한 걸음 내딛으며 앞발에 체중을 싣습니다.",
+      "2박자 (복귀): 왼발에 다시 체중을 옮기며 제자리로 돌아옵니다.",
+      "3박자 (뒤 락): 오른발을 뒤로 한 걸음 빼며 뒷발에 체중을 싣습니다.",
+      "4박자 (복귀): 왼발에 다시 체중을 옮기며 제자리로 돌아옵니다.",
+      "팁: 그네를 타듯 몸의 중심이 앞뒤로 부드럽게 흔들리게 해 보세요."
+    ],
+    source: "스포타임코리아 [스파크 댄스] 및 초등 5학년 체육 표현활동 기본 스텝 재구성",
+    sourceUrl: "https://www.youtube.com/watch?v=ebeLSC1LU0M&list=PLQsz0aeIB93ypxfytqvx7VSZvxquK3EdY",
+    addedDate: "2026-11-30"
+  },
+  {
+    id: "res-18",
+    title: "재즈 박스(Jazz Box) · 네모 그리기 스텝",
+    topic: "기본 스텝",
+    difficulty: 2,
+    type: "text",
+    diagramKey: "jazz-box",
+    duration: "4박자 · 보통",
+    summary: "네 박자 동안 발자국으로 바닥에 사각형(네모)을 그리며 추는 라인댄스 대표 중급 스텝입니다.",
+    url: "",
+    textBody: [
+      "1박자 (앞 교차): 오른발을 왼발 앞쪽으로 교차해 디딥니다.",
+      "2박자 (뒤로): 왼발을 뒤쪽으로 한 걸음 뺍니다.",
+      "3박자 (옆으로): 오른발을 오른쪽 옆으로 한 걸음 벌립니다.",
+      "4박자 (모으기): 왼발을 오른발 옆(또는 약간 앞)에 모아 디딥니다.",
+      "팁: '앞-뒤-옆-모으기' 구호를 외치며 천천히 밟으면 헷갈리지 않아요!"
+    ],
+    source: "스포타임코리아 [스파크 댄스] 및 초등 체육 라인댄스 핵심 스텝 가이드 재구성",
+    sourceUrl: "https://www.youtube.com/watch?v=ebeLSC1LU0M&list=PLQsz0aeIB93ypxfytqvx7VSZvxquK3EdY",
+    addedDate: "2026-11-30"
+  },
+  {
+    id: "res-19",
+    title: "셔플 스텝(Shuffle / 샤세) · 빠른 3걸음",
+    topic: "기본 스텝",
+    difficulty: 2,
+    type: "text",
+    diagramKey: "shuffle",
+    duration: "2박자(1-&-2) · 보통",
+    summary: "두 박자 안에 '오른발-붙이고-오른발' 세 걸음을 가볍게 미끄러지듯 밟는 경쾌한 리듬 스텝입니다.",
+    url: "",
+    textBody: [
+      "1박자 (Step): 오른발을 오른쪽으로 가볍게 한 걸음 내딛습니다.",
+      "& 엇박자 (Ball): 왼발을 오른발 옆(또는 뒤)으로 빠르게 끌어당겨 붙입니다.",
+      "2박자 (Step): 오른발을 다시 오른쪽으로 한 걸음 내딛습니다.",
+      "3~&~4박자: 반대쪽(왼발-붙이고-왼발)도 똑같이 왼쪽으로 이동합니다.",
+      "팁: 쿵쿵 뛰지 말고 바닥을 스치듯 '원-앤-투, 쓰리-앤-포!' 구호에 맞춰 연습해 보세요."
+    ],
+    source: "초등 5학년 체육 표현활동 라인댄스 기본 스텝 가이드 (교사 재구성)",
+    sourceUrl: "",
+    addedDate: "2026-11-30"
+  },
+  {
+    id: "res-20",
+    title: "위브 스텝(Weave) · 앞뒤 교차 이동",
+    topic: "기본 스텝",
+    difficulty: 2,
+    type: "text",
+    diagramKey: "weave",
+    duration: "4~8박자 · 보통",
+    summary: "그레이프바인에서 한 단계 업그레이드! 옆-앞교차-옆-뒤교차로 발을 엮으며 매끄럽게 옆으로 이동합니다.",
+    url: "",
+    textBody: [
+      "1박자: 오른발을 오른쪽으로 한 걸음 벌립니다.",
+      "2박자: 왼발을 오른발 앞쪽으로 교차해 디딥니다.",
+      "3박자: 오른발을 다시 오른쪽으로 한 걸음 벌립니다.",
+      "4박자: 왼발을 오른발 뒤쪽으로 교차해 디딥니다.",
+      "팁: 그레이프바인은 뒤로만 교차하지만, 위브는 '앞 교차 → 뒤 교차'를 번갈아 밟아 훨씬 멋집니다!"
+    ],
+    source: "초등 5학년 체육 표현활동 라인댄스 기본 스텝 가이드 (교사 재구성)",
+    sourceUrl: "",
+    addedDate: "2026-11-30"
+  },
+  {
     id: "res-05",
     title: "브이 스텝(V-Step) & 피벗 턴(Pivot Turn)",
     topic: "기본 스텝",
