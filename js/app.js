@@ -427,7 +427,13 @@
     document.getElementById("selected-group-name").textContent = group.name;
     document.getElementById("selected-group-zone").textContent = `연습 구역: ${group.zone}`;
     document.getElementById("selected-group-members").innerHTML = (group.members || [])
-      .map((m) => `<span class="member-tag">${escapeHtml(m)}</span>`)
+      .map((m) => {
+        const isLeader = group.leader && m === group.leader;
+        if (isLeader) {
+          return `<span class="member-tag is-leader"><span class="material-symbols-rounded">star</span>${escapeHtml(m)} <em>모둠장</em></span>`;
+        }
+        return `<span class="member-tag">${escapeHtml(m)}</span>`;
+      })
       .join("");
 
     // 모둠별 지정 유튜브 음악 링크 박스 렌더링
@@ -538,9 +544,13 @@
       const items = unit.checklistItems || [];
       const done = (state.checks || []).filter(Boolean).length;
 
+      const formattedMembers = (group.members || [])
+        .map((m) => (group.leader && m === group.leader ? `${m}(모둠장)` : m))
+        .join(", ");
+
       const summary = [
         `[${group.name}] 연습 기록`,
-        `- 모둠원: ${(group.members || []).join(", ")}`,
+        `- 모둠원: ${formattedMembers}`,
         `- 발표 곡명: ${state.song || "미정"}`,
         `- 체크리스트: ${done}/${items.length} 완료`,
         `- 안무·역할 메모:\n${state.memo || "(작성된 메모 없음)"}`
@@ -566,6 +576,93 @@
       renderSelectedGroup();
       showToast(`${group.name} 기록을 초기화했어요.`);
     });
+
+    // 모둠장 지원 설문 완료 상태 및 지원자 출석번호 반영
+    const surveyBadge = document.getElementById("leader-survey-badge");
+    const groupsDesc = document.getElementById("groups-section-desc");
+    const applicantsCard = document.getElementById("leader-applicants-card");
+    const applicantsList = document.getElementById("leader-applicants-list");
+    if (unit.leaderSurvey && unit.leaderSurvey.completed) {
+      if (surveyBadge) {
+        const labelEl = surveyBadge.querySelector("span:last-child");
+        if (labelEl && unit.leaderSurvey.badge) {
+          labelEl.textContent = unit.leaderSurvey.badge;
+        }
+        surveyBadge.hidden = false;
+      }
+      if (groupsDesc && unit.leaderSurvey.note) {
+        groupsDesc.textContent = unit.leaderSurvey.note;
+      }
+      if (applicantsCard && applicantsList && Array.isArray(unit.leaderSurvey.applicants) && unit.leaderSurvey.applicants.length > 0) {
+        applicantsList.innerHTML = unit.leaderSurvey.applicants
+          .map(
+            (num) => `
+              <span class="leader-tag">
+                <span class="material-symbols-rounded">star</span>
+                <span>${escapeHtml(num)}</span>
+              </span>
+            `
+          )
+          .join("");
+        applicantsCard.hidden = false;
+      }
+    }
+
+    // 요일별 수업 장소 & 연습 공간 카드 렌더링
+    const spacesGrid = document.getElementById("practice-spaces-grid");
+    if (spacesGrid) {
+      const spaces = unit.practiceSpaces || [];
+      spacesGrid.innerHTML = spaces
+        .map((sp) => {
+          const tintClass = sp.tone === "orange" ? "orange-tint" : "mint-tint";
+          const dayBadgeClass = sp.tone === "orange" ? "space-day-badge orange" : "space-day-badge mint";
+          const pointsHtml = (sp.points || [])
+            .map((pt) => `<li>${escapeHtml(pt)}</li>`)
+            .join("");
+          const rotationHtml = sp.rotationTip
+            ? `
+              <div class="rotation-tip">
+                <span class="material-symbols-rounded">sync</span>
+                <span>${escapeHtml(sp.rotationTip)}</span>
+              </div>
+            `
+            : "";
+          const diagramHtml = sp.hasMirrorDiagram
+            ? `
+              <div class="mirror-room-diagram" aria-label="건강해짐 공간 구조: 교실 2개 연결, 양쪽 끝 전신 거울">
+                <div class="mirror-wall left">
+                  <span class="material-symbols-rounded">flip</span>
+                  <span>전신 거울</span>
+                </div>
+                <div class="mirror-room-body">
+                  <div class="room-cell">교실 공간 1</div>
+                  <div class="room-divider" aria-hidden="true">연결</div>
+                  <div class="room-cell">교실 공간 2</div>
+                </div>
+                <div class="mirror-wall right">
+                  <span class="material-symbols-rounded">flip</span>
+                  <span>전신 거울</span>
+                </div>
+              </div>
+            `
+            : "";
+
+          return `
+            <article class="card space-card ${tintClass}">
+              <div class="space-card-top">
+                <span class="${dayBadgeClass}">${escapeHtml(sp.day)}</span>
+                <span class="space-icon material-symbols-rounded">${escapeHtml(sp.icon || "location_on")}</span>
+              </div>
+              <h4 class="space-title">${escapeHtml(sp.name)}</h4>
+              <p class="space-summary">${escapeHtml(sp.summary || "")}</p>
+              ${diagramHtml}
+              ${rotationHtml}
+              <ul class="space-points">${pointsHtml}</ul>
+            </article>
+          `;
+        })
+        .join("");
+    }
 
     // 역할 분담 카드 렌더링
     const rolesGrid = document.getElementById("roles-grid");

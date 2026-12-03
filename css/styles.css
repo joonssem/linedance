@@ -240,6 +240,7 @@ html, body {
   margin: 0 0 6px;
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
   font-family: var(--font-display);
   font-size: 1.5rem;
@@ -922,12 +923,35 @@ html, body {
 }
 
 .member-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   padding: 5px 12px;
   border-radius: 999px;
   background: var(--surface);
   border: 1px solid var(--border);
   font-size: 0.9rem;
   font-weight: 700;
+}
+
+.member-tag.is-leader {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.member-tag.is-leader .material-symbols-rounded {
+  font-size: 16px;
+  color: #ffe082;
+}
+
+.member-tag.is-leader em {
+  font-style: normal;
+  font-size: 0.78rem;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  margin-left: 2px;
 }
 
 .group-music-box {
@@ -1494,6 +1518,254 @@ html, body {
   vertical-align: middle;
 }
 
+.status-done-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 800;
+  vertical-align: middle;
+}
+
+.status-done-pill .material-symbols-rounded {
+  font-size: 16px;
+  color: var(--primary);
+}
+
+.compact-head {
+  margin: 18px 0 12px;
+}
+
+/* 모둠장 지원 설문 결과 카드 */
+.leader-survey-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 20px;
+  margin-bottom: 18px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(180deg, #f3fcf9 0%, #ffffff 100%);
+  border: 1px solid #bde5d9;
+  box-shadow: var(--shadow-sm);
+}
+
+.leader-survey-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.leader-survey-head .material-symbols-rounded {
+  font-size: 28px;
+  color: var(--primary);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.leader-survey-head strong {
+  display: block;
+  font-size: 0.98rem;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+
+.leader-tag-list {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.leader-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 0.92rem;
+  font-weight: 800;
+  box-shadow: 0 2px 6px rgba(15, 169, 138, 0.22);
+}
+
+.leader-tag .material-symbols-rounded {
+  font-size: 16px;
+  color: #ffe082;
+}
+
+.rotation-tip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: #fff2e6;
+  border: 1px solid #ffd0a8;
+  color: #9e3f00;
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+.rotation-tip .material-symbols-rounded {
+  font-size: 19px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+/* 요일별 수업 장소 & 연습 공간 카드 */
+.spaces-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.space-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 20px;
+}
+
+.space-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.space-day-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.space-day-badge.mint {
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+}
+
+.space-day-badge.orange {
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+}
+
+.space-icon {
+  font-size: 26px;
+  color: var(--text-muted);
+}
+
+.space-card.mint-tint .space-icon {
+  color: var(--primary);
+}
+
+.space-card.orange-tint .space-icon {
+  color: var(--accent);
+}
+
+.space-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  font-weight: 400;
+  color: var(--text);
+}
+
+.space-summary {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.45;
+}
+
+.space-points {
+  margin: 2px 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+/* 건강해짐(교실 2칸 연결 + 양 끝 전신 거울) 미니 공간 도식 */
+.mirror-room-diagram {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+  padding: 10px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px dashed #ffb98a;
+  margin: 4px 0;
+}
+
+.mirror-wall {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 58px;
+  padding: 8px 6px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #dff4ff 0%, #bce7ff 100%);
+  border: 2px solid #4dabf7;
+  color: #0b5394;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.mirror-wall .material-symbols-rounded {
+  font-size: 18px;
+  color: #1971c2;
+}
+
+.mirror-room-body {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.room-cell {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: 8px 6px;
+  border-radius: 10px;
+  background: #fff7f1;
+  border: 1px solid #ffd8be;
+  color: #8c3d08;
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.room-divider {
+  padding: 3px 6px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  font-size: 0.72rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
 .device-notice {
   display: flex;
   align-items: flex-start;
@@ -1780,6 +2052,7 @@ html, body {
   }
 
   .group-workspace,
+  .spaces-grid,
   .presentation-grid,
   .formations-grid,
   .rubric-list,

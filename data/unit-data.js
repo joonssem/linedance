@@ -36,8 +36,8 @@ window.LINEDANCE_UNIT = {
       title: "모둠 구성 & 안무 계획",
       sessions: "3차시",
       icon: "groups",
-      status: "예정",
-      goal: "모둠 내 역할을 나누고, 발표할 음악과 32박자 안무(기본 스텝 + 창작 동작) 및 대형을 계획합니다."
+      status: "모둠 구성 완료",
+      goal: "확정된 5개 모둠을 중심으로 역할·발표 음악·32박자 안무와 대형을 계획합니다."
     },
     {
       step: 3,
@@ -68,18 +68,61 @@ window.LINEDANCE_UNIT = {
     source: "2022 개정 초등학교 5~6학년군 체육 표현 영역 학습 개념 재구성"
   },
 
-  // 2. 모둠 활동 - 우리 반 5개 모둠 구성 (4 / 4 / 5 / 4 / 4명, 총 21명)
+  // 확정 모둠장 현황 (5학년 2반)
+  leaderSurvey: {
+    completed: true,
+    badge: "5-2반 모둠 확정",
+    note: "5학년 2반 라인댄스 5개 모둠(4/5/4/4/4명, 총 21명)이 확정되었어요! 아래에서 내 모둠을 선택해 출석번호를 확인하고 안무 계획과 연습을 시작해 보세요.",
+    applicants: ["1모둠 · 12번", "2모둠 · 19번", "3모둠 · 7번", "4모둠 · 8번", "5모둠 · 20번"]
+  },
+
+  // 요일별 모둠 수업 장소 및 공간 활용 안내
+  practiceSpaces: [
+    {
+      id: "space-mon",
+      day: "월요일 수업",
+      name: "체육관",
+      icon: "stadium",
+      tone: "mint",
+      summary: "넓은 체육관에서 5개 모둠이 충분한 간격을 두고 활동해요.",
+      points: [
+        "넓은 공간을 활용해 전체 동선과 대형 변화(일렬 → V자, 교차 등)를 연습해요.",
+        "음악에 맞춰 처음부터 끝까지 멈추지 않고 발표 리허설을 진행하기 좋아요.",
+        "옆 모둠과 부딪히지 않도록 배정된 구역을 지키며 안전하게 움직여요."
+      ],
+      hasMirrorDiagram: false
+    },
+    {
+      id: "space-thu",
+      day: "목요일 수업",
+      name: "건강해짐",
+      icon: "meeting_room",
+      tone: "orange",
+      summary: "교실 2개를 연결해 만든 공간으로, 양쪽 끝에 전신 거울이 있어요.",
+      points: [
+        "거울이 있는 양쪽 끝 공간은 5개 모둠이 돌아가면서 차례대로 사용해요.",
+        "거울 차례가 왔을 때 발동작, 팔 각도, 시선과 표정, 모둠원 간 타이밍을 집중 점검해요.",
+        "거울에 부딪히지 않도록 안전 거리를 유지하고, 차례를 기다릴 때는 가운데 공간에서 연습해요."
+      ],
+      rotationTip: "양 끝 전신 거울(2곳)은 모둠이 돌아가면서 공평하게 사용해요!",
+      hasMirrorDiagram: true
+    }
+  ],
+
+  // 2. 모둠 활동 - 우리 반 5개 모둠 구성 (4 / 5 / 4 / 4 / 4명, 총 21명)
   // [교사 입력 가이드]
   // - 공개 웹페이지이므로 개인정보 보호를 위해 학생 이름 대신 '출석번호'만 입력하세요. (예: ["1번", "5번", "12번", "18번"])
   // - name: 학생들이 정한 모둠 이름
+  // - leader: 모둠장 출석번호 (모둠원 목록에 ★ 모둠장 배지로 강조 표시됨)
   // - musicTitle / musicUrl / musicSource: 모둠이 정한 음악 제목, 유튜브 링크, 출처
   // - 링크(musicUrl)를 입력하면 모둠 연습실과 발표 순서표에 [유튜브 음악 열기] 버튼이 자동으로 나타납니다.
   groups: [
     {
       id: "group-1",
-      name: "1모둠 · 모둠명 미정 (4명)",
-      zone: "체육관 구역 1",
-      members: ["예시 1번", "예시 2번", "예시 3번", "예시 4번"],
+      name: "1모둠 (4명)",
+      zone: "월: 체육관 구역 1 / 목: 건강해짐(교실 2칸 · 양 끝 거울 교대)",
+      leader: "12번",
+      members: ["12번", "4번", "11번", "14번"],
       musicTitle: "음악 선정 전",
       musicUrl: "",
       musicSource: "",
@@ -88,20 +131,10 @@ window.LINEDANCE_UNIT = {
     },
     {
       id: "group-2",
-      name: "2모둠 · 모둠명 미정 (4명)",
-      zone: "체육관 구역 2",
-      members: ["예시 5번", "예시 6번", "예시 7번", "예시 8번"],
-      musicTitle: "음악 선정 전",
-      musicUrl: "",
-      musicSource: "",
-      formation: "2열 교차",
-      defaultSong: ""
-    },
-    {
-      id: "group-3",
-      name: "3모둠 · 모둠명 미정 (5명)",
-      zone: "체육관 구역 3",
-      members: ["예시 9번", "예시 10번", "예시 11번", "예시 12번", "예시 13번"],
+      name: "2모둠 (5명)",
+      zone: "월: 체육관 구역 2 / 목: 건강해짐(교실 2칸 · 양 끝 거울 교대)",
+      leader: "19번",
+      members: ["19번", "1번", "3번", "18번", "21번"],
       musicTitle: "음악 선정 전",
       musicUrl: "",
       musicSource: "",
@@ -109,10 +142,23 @@ window.LINEDANCE_UNIT = {
       defaultSong: ""
     },
     {
+      id: "group-3",
+      name: "3모둠 (4명)",
+      zone: "월: 체육관 구역 3 / 목: 건강해짐(교실 2칸 · 양 끝 거울 교대)",
+      leader: "7번",
+      members: ["7번", "5번", "6번", "9번"],
+      musicTitle: "음악 선정 전",
+      musicUrl: "",
+      musicSource: "",
+      formation: "2열 교차",
+      defaultSong: ""
+    },
+    {
       id: "group-4",
-      name: "4모둠 · 모둠명 미정 (4명)",
-      zone: "체육관 구역 4",
-      members: ["예시 14번", "예시 15번", "예시 16번", "예시 17번"],
+      name: "4모둠 (4명)",
+      zone: "월: 체육관 구역 4 / 목: 건강해짐(교실 2칸 · 양 끝 거울 교대)",
+      leader: "8번",
+      members: ["8번", "2번", "15번", "17번"],
       musicTitle: "음악 선정 전",
       musicUrl: "",
       musicSource: "",
@@ -121,9 +167,10 @@ window.LINEDANCE_UNIT = {
     },
     {
       id: "group-5",
-      name: "5모둠 · 모둠명 미정 (4명)",
-      zone: "체육관 구역 5",
-      members: ["예시 18번", "예시 19번", "예시 20번", "예시 21번"],
+      name: "5모둠 (4명)",
+      zone: "월: 체육관 구역 5 / 목: 건강해짐(교실 2칸 · 양 끝 거울 교대)",
+      leader: "20번",
+      members: ["20번", "10번", "13번", "16번"],
       musicTitle: "음악 선정 전",
       musicUrl: "",
       musicSource: "",
@@ -170,8 +217,8 @@ window.LINEDANCE_UNIT = {
   presentation: {
     order: [
       { order: 1, groupName: "1모둠 (4명)", song: "발표 전 확정", formation: "일렬 → V자" },
-      { order: 2, groupName: "2모둠 (4명)", song: "발표 전 확정", formation: "2열 교차" },
-      { order: 3, groupName: "3모둠 (5명)", song: "발표 전 확정", formation: "V자 (센터 1명)" },
+      { order: 2, groupName: "2모둠 (5명)", song: "발표 전 확정", formation: "V자 (센터 1명)" },
+      { order: 3, groupName: "3모둠 (4명)", song: "발표 전 확정", formation: "2열 교차" },
       { order: 4, groupName: "4모둠 (4명)", song: "발표 전 확정", formation: "일렬 → 지그재그" },
       { order: 5, groupName: "5모둠 (4명)", song: "발표 전 확정", formation: "자유 대형" }
     ],
