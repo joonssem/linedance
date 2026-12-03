@@ -73,13 +73,13 @@
         <!-- 오늘의 활동 강조 카드 -->
         <div class="today-card" id="today-lesson-card">
           <div class="today-card-top">
-            <span class="today-badge" id="today-badge">오늘의 활동</span>
-            <button class="pill-btn primary" data-goto="resources" type="button">
-              <span class="material-symbols-rounded">play_circle</span>
-              <span>기본 동작 영상 보기</span>
+            <span class="today-badge" id="today-badge">오늘의 활동 (3차시)</span>
+            <button class="pill-btn primary" data-goto="groups" type="button">
+              <span class="material-symbols-rounded">groups</span>
+              <span>우리 모둠 확인하기</span>
             </button>
           </div>
-          <h2 id="today-title">라인댄스 알아보기 &amp; 전체 기본 동작 연습</h2>
+          <h2 id="today-title">확정 모둠 확인 &amp; 역할 · 음악 · 32박자 안무·대형 계획</h2>
           <ul id="today-steps" class="today-steps"></ul>
         </div>
 
@@ -90,36 +90,37 @@
 
         <div id="stages-grid" class="stages-grid"></div>
 
-        <div class="info-card mint-tint">
-          <div class="info-card-header">
+        <div class="quick-links-grid">
+          <button class="quick-card" data-goto="groups" type="button">
+            <span class="quick-icon orange material-symbols-rounded">groups</span>
+            <div>
+              <strong>우리 모둠 연습실 바로가기</strong>
+              <p>확정된 모둠원(출석번호)을 확인하고 계획을 적어보세요.</p>
+            </div>
+            <span class="material-symbols-rounded arrow">arrow_forward</span>
+          </button>
+          <button class="quick-card" data-goto="resources" type="button">
+            <span class="quick-icon material-symbols-rounded">play_circle</span>
+            <div>
+              <strong>자료실 (스텝 · 대형 변화)</strong>
+              <p>기본 스텝과 4·5명 대형 변화 코스를 찾아보세요.</p>
+            </div>
+            <span class="material-symbols-rounded arrow">arrow_forward</span>
+          </button>
+        </div>
+
+        <details class="info-card mint-tint collapsible-info">
+          <summary class="info-card-header">
             <span class="material-symbols-rounded">info</span>
-            <h3 id="about-title">라인댄스(Line Dance)란?</h3>
-          </div>
+            <h3 id="about-title">라인댄스(Line Dance)란 무엇인가요?</h3>
+            <span class="collapse-hint">펼쳐 보기</span>
+          </summary>
           <ul id="about-points" class="styled-list"></ul>
           <div class="source-footer">
             <span class="material-symbols-rounded">menu_book</span>
             <span id="about-source"></span>
           </div>
-        </div>
-
-        <div class="quick-links-grid">
-          <button class="quick-card" data-goto="resources" type="button">
-            <span class="quick-icon material-symbols-rounded">play_circle</span>
-            <div>
-              <strong>자료실 바로가기</strong>
-              <p>주제·난이도별로 스텝과 영상을 찾아보세요.</p>
-            </div>
-            <span class="material-symbols-rounded arrow">arrow_forward</span>
-          </button>
-          <button class="quick-card" data-goto="groups" type="button">
-            <span class="quick-icon orange material-symbols-rounded">checklist</span>
-            <div>
-              <strong>우리 모둠 연습실</strong>
-              <p>모둠 체크리스트와 8박자 카운터를 써보세요.</p>
-            </div>
-            <span class="material-symbols-rounded arrow">arrow_forward</span>
-          </button>
-        </div>
+        </details>
       </section>
 
       <!-- ================= TAB 2: 자료실 ================= -->

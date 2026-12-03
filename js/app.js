@@ -119,8 +119,10 @@
     stagesGrid.innerHTML = stages
       .map((s) => {
         const isCurrent = s.status === "진행 중";
+        const isDone = s.status === "완료";
+        const cardClass = isCurrent ? "current" : isDone ? "done" : "";
         return `
-          <article class="stage-card ${isCurrent ? "current" : ""}">
+          <article class="stage-card ${cardClass}">
             <div class="stage-top">
               <span class="stage-step">
                 <span class="material-symbols-rounded">${escapeHtml(s.icon || "flag")}</span>

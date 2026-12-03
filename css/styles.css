@@ -453,6 +453,53 @@ html, body {
   color: var(--accent-dark);
 }
 
+.stage-card.done {
+  background: #f9fbfa;
+  border-color: #d6ebe5;
+}
+
+.stage-card.done .stage-step {
+  background: #d8f3ec;
+  color: var(--primary-dark);
+}
+
+.stage-card.done .stage-badge {
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+}
+
+.collapsible-info {
+  margin-top: 18px;
+}
+
+.collapsible-info > summary {
+  list-style: none;
+  cursor: pointer;
+  margin-bottom: 0;
+}
+
+.collapsible-info > summary::-webkit-details-marker {
+  display: none;
+}
+
+.collapsible-info[open] > summary {
+  margin-bottom: 12px;
+}
+
+.collapsible-info .collapse-hint {
+  margin-left: auto;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(0, 168, 132, 0.12);
+}
+
+.collapsible-info[open] .collapse-hint {
+  opacity: 0.7;
+}
+
 .stage-card h3 {
   margin: 0;
   font-size: 1.06rem;
