@@ -770,13 +770,75 @@
   }
 
   // ================= TAB 4: 발표 & 평가 =================
-  function renderPresentation() {
+  // 발표 순서표(presentation.orderGroupIds)에 맞춰 정렬된 모둠 목록 반환
+  function getOrderedPresentationGroups() {
     const pres = unit.presentation || {};
     const groups = unit.groups || [];
+    const orderIds = Array.isArray(pres.orderGroupIds) ? pres.orderGroupIds : [];
 
-    // 모둠 데이터(groups)와 연동하여 발표 순서표 자동 생성 (모둠명·유튜브 음악 링크 동기화)
-    const rows = groups.length > 0
-      ? groups.map((g, idx) => ({
+    if (orderIds.length === 0) return groups.slice();
+
+    const ordered = [];
+    const used = new Set();
+    orderIds.forEach((id) => {
+      const found = groups.find((g) => g.id === id);
+      if (found && !used.has(found.id)) {
+        ordered.push(found);
+        used.add(found.id);
+      }
+    });
+    groups.forEach((g) => {
+      if (!used.has(g.id)) ordered.push(g);
+    });
+    return ordered;
+  }
+
+  // 발표 순서 기반 관찰 모둠(2개) 자동 공정 배정
+  // - 5개 이상 모둠: 자기 순서(i)와 발표 직전(i-1, 다음 차례 준비)·직후(i+1)를 제외한 (i+2, i+3) 순환 배정
+  // - 4개 모둠: 자기 순서(i)와 발표 직전(i-1)을 제외한 (i+1, i+2) 순환 배정
+  // - 배정된 2개 모둠은 실제 발표 순서대로 정렬해 표시
+  function computeObservationPairs(orderedGroups) {
+    const pres = unit.presentation || {};
+    if (pres.observationPairs && Object.keys(pres.observationPairs).length > 0) {
+      return pres.observationPairs;
+    }
+
+    const ids = orderedGroups.map((g) => g.id);
+    const n = ids.length;
+    const pairs = {};
+    if (n <= 1) return pairs;
+
+    ids.forEach((id, i) => {
+      if (n >= 5) {
+        const idxA = (i + 2) % n;
+        const idxB = (i + 3) % n;
+        const sortedIdx = [idxA, idxB].sort((a, b) => a - b);
+        pairs[id] = sortedIdx.map((idx) => ids[idx]);
+      } else if (n === 4) {
+        const idxA = (i + 1) % n;
+        const idxB = (i + 2) % n;
+        const sortedIdx = [idxA, idxB].sort((a, b) => a - b);
+        pairs[id] = sortedIdx.map((idx) => ids[idx]);
+      } else {
+        // 2~3개 모둠 예외 처리: 자기 자신 제외, 가능하면 직전 발표 모둠도 제외
+        const prevIdx = (i - 1 + n) % n;
+        const candidates = ids
+          .map((cid, idx) => ({ cid, idx }))
+          .filter((item) => item.idx !== i && (n === 2 || item.idx !== prevIdx));
+        pairs[id] = candidates.slice(0, 2).map((item) => item.cid);
+      }
+    });
+
+    return pairs;
+  }
+
+  function renderPresentation() {
+    const pres = unit.presentation || {};
+    const orderedGroups = getOrderedPresentationGroups();
+
+    // 모둠 데이터(groups) 및 발표 순서(orderGroupIds)와 연동하여 발표 순서표 자동 생성
+    const rows = orderedGroups.length > 0
+      ? orderedGroups.map((g, idx) => ({
           order: idx + 1,
           groupName: g.name,
           song: g.musicTitle || "음악 선정 전",
@@ -1070,8 +1132,10 @@
   // ================= 최종 발표 평가: 관찰 모둠(2개) + 우리 모둠·자기 평가 =================
   function initPeerEvaluation() {
     const groups = unit.groups || [];
+    const orderedGroups = getOrderedPresentationGroups();
+    const orderIndexMap = new Map(orderedGroups.map((g, idx) => [g.id, idx + 1]));
     const evalItems = (unit.presentation && unit.presentation.peerEvaluationItems) || [];
-    const observationPairs = (unit.presentation && unit.presentation.observationPairs) || {};
+    const observationPairs = computeObservationPairs(orderedGroups);
     const myGroupSelector = document.getElementById("my-eval-group-selector");
     const assignedBanner = document.getElementById("assigned-observe-banner");
     const selector = document.getElementById("eval-group-selector");
@@ -1148,16 +1212,26 @@
       });
 
       const assignedIds = getAssignedIds();
+      const myOrder = orderIndexMap.get(myGroupId);
       const assignedNames = assignedIds
         .map((id) => groups.find((g) => g.id === id))
         .filter(Boolean)
-        .map((g) => `<span class="assigned-tag">★ ${escapeHtml(g.name)}</span>`)
+        .map((g) => {
+          const ord = orderIndexMap.get(g.id);
+          const ordPrefix = ord ? `${ord}번째 · ` : "";
+          return `<span class="assigned-tag">★ ${ordPrefix}${escapeHtml(g.name)}</span>`;
+        })
         .join("");
+
+      const orderHint = myOrder
+        ? `<span class="muted-text" style="font-size:0.84rem; margin-left:4px;">(우리 모둠은 ${myOrder}번째 발표 · 직전 준비 차례는 제외!)</span>`
+        : "";
 
       assignedBanner.innerHTML = `
         <span class="material-symbols-rounded">visibility</span>
         <span>내가 관찰할 2개 모둠:</span>
         ${assignedNames || "<span>배정 예정</span>"}
+        ${orderHint}
       `;
 
       renderEvalGroupChips();

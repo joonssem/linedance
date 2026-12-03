@@ -215,6 +215,9 @@ window.LINEDANCE_UNIT = {
 
   // 3. 발표 & 평가 데이터 (5개 모둠 기준)
   presentation: {
+    // [교사 설정] 발표 순서 (모둠 ID 순서만 바꾸면 발표 순서표 + 관찰 모둠 2개 배정이 자동 연동됩니다!)
+    // - 각 모둠은 자기 차례와 발표 직전(준비 차례)·직후(정리 차례) 모둠을 피해 2개 모둠을 공정하게 관찰합니다.
+    orderGroupIds: ["group-1", "group-2", "group-3", "group-4", "group-5"],
     order: [
       { order: 1, groupName: "1모둠 (4명)", song: "발표 전 확정", formation: "일렬 → V자" },
       { order: 2, groupName: "2모둠 (5명)", song: "발표 전 확정", formation: "V자 (센터 1명)" },
@@ -257,14 +260,10 @@ window.LINEDANCE_UNIT = {
       { id: "creativity", label: "대형·창작 아이디어", desc: "대형 변화나 모둠만의 창작 동작이 멋졌나요?" },
       { id: "attitude", label: "자신감과 표정", desc: "밝은 표정과 당당한 태도로 즐겁게 발표했나요?" }
     ],
-    // 최종 발표 시 각 모둠이 관찰할 2개 모둠 배정 (5개 모둠 공정 순환 배정 예시)
-    observationPairs: {
-      "group-1": ["group-2", "group-3"],
-      "group-2": ["group-3", "group-4"],
-      "group-3": ["group-4", "group-5"],
-      "group-4": ["group-5", "group-1"],
-      "group-5": ["group-1", "group-2"]
-    }
+    // 최종 발표 시 관찰 모둠 2개는 위의 presentation.orderGroupIds(발표 순서)에 따라 자동 계산됩니다.
+    // (각 모둠의 발표 직전·직후 순서를 피하고, 모든 모둠이 정확히 2회씩 관찰되도록 공정 배정)
+    // ※ 필요 시 아래 observationPairs에 직접 지정하면 수동 배정이 우선 적용됩니다.
+    observationPairs: null
   },
 
   // 4. 매 차시 연습 마무리 점검 항목 (자기 발전 & 모둠 내 참여 점검)

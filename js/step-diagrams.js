@@ -843,6 +843,219 @@
     `;
   }
 
+  // 24. 4명 모둠 추천 대형 변화 코스 (일자 -> 2x2 지그재그 -> 대각선 -> 마름모)
+  function formation4Svg() {
+    const a = makeArrows();
+    const dot = (cx, cy, label, isAccent) => `
+      <circle cx="${cx}" cy="${cy}" r="10.5" fill="${isAccent ? "#ff7828" : "#00a884"}" stroke="#ffffff" stroke-width="2" />
+      <text x="${cx}" y="${cy + 3.8}" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">${label}</text>
+    `;
+    return `
+      <svg viewBox="0 0 540 205" role="img" aria-label="4명 모둠 추천 대형 변화 4단계 도식">
+        ${a.defs}
+        <rect x="16" y="12" width="166" height="24" rx="12" fill="#e6f9f4" />
+        <text x="99" y="28" text-anchor="middle" font-size="11" font-weight="800" fill="#00745c">▲ 위쪽이 관객 / 거울 방향</text>
+        <text x="524" y="28" text-anchor="end" font-size="11.5" font-weight="800" fill="#c8520b">4명 모둠(1·3·4·5모둠) 추천 코스</text>
+
+        <!-- 1. 일자 -->
+        <rect x="16" y="48" width="116" height="142" rx="14" fill="#f3fcf9" stroke="#cdebe3" />
+        <text x="74" y="70" text-anchor="middle" font-size="11.5" font-weight="800" fill="#00745c">① 일자 (1열)</text>
+        ${dot(34, 118, "1", false)}${dot(60, 118, "2", true)}${dot(88, 118, "3", false)}${dot(114, 118, "4", false)}
+        <text x="74" y="174" text-anchor="middle" font-size="10" fill="#546a67">시작 인사 · 동작 통일</text>
+
+        <path d="M 134 118 L 144 118" stroke="#009e7e" stroke-width="2" marker-end="${a.mint}" />
+
+        <!-- 2. 2x2 지그재그 -->
+        <rect x="148" y="48" width="116" height="142" rx="14" fill="#fff7f1" stroke="#ffd5b8" />
+        <text x="206" y="70" text-anchor="middle" font-size="11.5" font-weight="800" fill="#c8520b">② 2×2 지그재그</text>
+        ${dot(184, 102, "2", true)}${dot(234, 102, "3", false)}
+        ${dot(168, 140, "1", false)}${dot(218, 140, "4", false)}
+        <text x="206" y="174" text-anchor="middle" font-size="10" fill="#546a67">앞사람 사이로 얼굴 쏙!</text>
+
+        <path d="M 266 118 L 276 118" stroke="#ff7828" stroke-width="2" marker-end="${a.orange}" />
+
+        <!-- 3. 대각선 -->
+        <rect x="280" y="48" width="116" height="142" rx="14" fill="#f3fcf9" stroke="#cdebe3" />
+        <text x="338" y="70" text-anchor="middle" font-size="11.5" font-weight="800" fill="#00745c">③ 대각선 (/)</text>
+        <line x1="302" y1="150" x2="374" y2="90" stroke="#9adfd0" stroke-width="2" stroke-dasharray="4 3" />
+        ${dot(304, 148, "1", false)}${dot(327, 129, "2", true)}${dot(350, 110, "3", false)}${dot(373, 91, "4", false)}
+        <text x="338" y="174" text-anchor="middle" font-size="10" fill="#546a67">입체감 · 전원 잘 보임</text>
+
+        <path d="M 398 118 L 408 118" stroke="#009e7e" stroke-width="2" marker-end="${a.mint}" />
+
+        <!-- 4. 마름모 -->
+        <rect x="412" y="48" width="112" height="142" rx="14" fill="#fff7f1" stroke="#ffd5b8" />
+        <text x="468" y="70" text-anchor="middle" font-size="11.5" font-weight="800" fill="#c8520b">④ 마름모 (◆)</text>
+        <polygon points="468,92 502,120 468,148 434,120" fill="none" stroke="#ffc79c" stroke-width="1.8" stroke-dasharray="3 3" />
+        ${dot(468, 92, "2", true)}${dot(434, 120, "1", false)}${dot(502, 120, "3", false)}${dot(468, 148, "4", false)}
+        <text x="468" y="174" text-anchor="middle" font-size="10" fill="#546a67">하이라이트 · 마무리 포즈</text>
+      </svg>
+    `;
+  }
+
+  // 25. 5명 모둠 추천 대형 변화 코스 (V자 -> 일자 -> 2열 지그재그 -> 십자)
+  function formation5Svg() {
+    const a = makeArrows();
+    const dot = (cx, cy, label, isCenter) => `
+      <circle cx="${cx}" cy="${cy}" r="10.5" fill="${isCenter ? "#ff7828" : "#00a884"}" stroke="#ffffff" stroke-width="2" />
+      <text x="${cx}" y="${cy + 3.8}" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">${label}</text>
+    `;
+    return `
+      <svg viewBox="0 0 540 205" role="img" aria-label="5명 모둠 추천 대형 변화 4단계 도식">
+        ${a.defs}
+        <rect x="16" y="12" width="190" height="24" rx="12" fill="#fff0e4" />
+        <text x="111" y="28" text-anchor="middle" font-size="11" font-weight="800" fill="#c8520b">★ 주황색 = 센터(기준점) · 위쪽 관객</text>
+        <text x="524" y="28" text-anchor="end" font-size="11.5" font-weight="800" fill="#00745c">5명 모둠(2모둠) 추천 코스</text>
+
+        <!-- 1. V자 -->
+        <rect x="16" y="48" width="116" height="142" rx="14" fill="#fff7f1" stroke="#ffd5b8" />
+        <text x="74" y="70" text-anchor="middle" font-size="11.5" font-weight="800" fill="#c8520b">① V자 (센터 강조)</text>
+        <polyline points="34,142 54,118 74,94 94,118 114,142" fill="none" stroke="#ffc79c" stroke-width="1.8" stroke-dasharray="3 3" />
+        ${dot(74, 94, "★", true)}${dot(54, 118, "2", false)}${dot(94, 118, "4", false)}${dot(34, 142, "1", false)}${dot(114, 142, "5", false)}
+        <text x="74" y="174" text-anchor="middle" font-size="10" fill="#546a67">시선 집중 · 인기 1위!</text>
+
+        <path d="M 134 118 L 144 118" stroke="#ff7828" stroke-width="2" marker-end="${a.orange}" />
+
+        <!-- 2. 일자 -->
+        <rect x="148" y="48" width="116" height="142" rx="14" fill="#f3fcf9" stroke="#cdebe3" />
+        <text x="206" y="70" text-anchor="middle" font-size="11.5" font-weight="800" fill="#00745c">② 일자 (1열)</text>
+        ${dot(162, 118, "1", false)}${dot(184, 118, "2", false)}${dot(206, 118, "★", true)}${dot(228, 118, "4", false)}${dot(250, 118, "5", false)}
+        <text x="206" y="174" text-anchor="middle" font-size="10" fill="#546a67">양옆으로 활짝 펼치기</text>
+
+        <path d="M 266 118 L 276 118" stroke="#009e7e" stroke-width="2" marker-end="${a.mint}" />
+
+        <!-- 3. 2열 지그재그 -->
+        <rect x="280" y="48" width="116" height="142" rx="14" fill="#fff7f1" stroke="#ffd5b8" />
+        <text x="338" y="70" text-anchor="middle" font-size="11.5" font-weight="800" fill="#c8520b">③ 2열 (앞2 · 뒤3)</text>
+        ${dot(316, 102, "2", false)}${dot(360, 102, "4", false)}
+        ${dot(296, 138, "1", false)}${dot(338, 138, "★", true)}${dot(380, 138, "5", false)}
+        <text x="338" y="174" text-anchor="middle" font-size="10" fill="#546a67">무대가 꽉 차 보여요</text>
+
+        <path d="M 398 118 L 408 118" stroke="#ff7828" stroke-width="2" marker-end="${a.orange}" />
+
+        <!-- 4. 십자(+) -->
+        <rect x="412" y="48" width="112" height="142" rx="14" fill="#f3fcf9" stroke="#cdebe3" />
+        <text x="468" y="70" text-anchor="middle" font-size="11.5" font-weight="800" fill="#00745c">④ 십자 (+)</text>
+        <line x1="468" y1="90" x2="468" y2="148" stroke="#9adfd0" stroke-width="1.8" stroke-dasharray="3 3" />
+        <line x1="436" y1="119" x2="500" y2="119" stroke="#9adfd0" stroke-width="1.8" stroke-dasharray="3 3" />
+        ${dot(468, 119, "★", true)}${dot(468, 90, "2", false)}${dot(436, 119, "1", false)}${dot(500, 119, "4", false)}${dot(468, 148, "5", false)}
+        <text x="468" y="174" text-anchor="middle" font-size="10" fill="#546a67">센터 중심 엔딩 포즈</text>
+      </svg>
+    `;
+  }
+
+  // 26. 부딪히지 않는 4가지 대형 이동 기술 (X자 교차 / 시계바늘 회전 / 슬라이딩 / 파도타기 카논)
+  function formationMovesSvg() {
+    const a = makeArrows();
+    return `
+      <svg viewBox="0 0 540 210" role="img" aria-label="4가지 대형 이동 기술 도식">
+        ${a.defs}
+        <text x="20" y="28" font-size="11.5" font-weight="800" fill="#00745c">서로 부딪히지 않고 멋지게 자리를 바꾸는 4가지 기술</text>
+
+        <!-- 1. X자 교차 -->
+        <rect x="16" y="44" width="120" height="150" rx="14" fill="#f3fcf9" stroke="#cdebe3" />
+        <text x="76" y="66" text-anchor="middle" font-size="11.5" font-weight="800" fill="#00745c">① X자 교차</text>
+        <circle cx="48" cy="96" r="9" fill="#00a884" /><text x="48" y="100" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">A</text>
+        <circle cx="104" cy="96" r="9" fill="#ff7828" /><text x="104" y="100" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">B</text>
+        <path d="M 55 104 L 96 140" stroke="#009e7e" stroke-width="2.2" marker-end="${a.mint}" />
+        <path d="M 97 104 L 56 140" stroke="#ff7828" stroke-width="2.2" stroke-dasharray="4 3" marker-end="${a.orange}" />
+        <text x="76" y="166" text-anchor="middle" font-size="10" fill="#546a67">대각선으로 엇갈려</text>
+        <text x="76" y="180" text-anchor="middle" font-size="10" fill="#546a67">자리 맞교대!</text>
+
+        <!-- 2. 시계바늘 회전 -->
+        <rect x="146" y="44" width="120" height="150" rx="14" fill="#fff7f1" stroke="#ffd5b8" />
+        <text x="206" y="66" text-anchor="middle" font-size="11.5" font-weight="800" fill="#c8520b">② 시계바늘 회전</text>
+        <line x1="170" y1="138" x2="242" y2="138" stroke="#ffd5b8" stroke-width="2" />
+        <line x1="170" y1="138" x2="220" y2="90" stroke="#ff7828" stroke-width="2" stroke-dasharray="3 3" />
+        <circle cx="170" cy="138" r="9" fill="#ff7828" /><text x="170" y="142" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">축</text>
+        <circle cx="204" cy="138" r="7" fill="#00a884" />
+        <circle cx="236" cy="138" r="7" fill="#00a884" />
+        <path d="M 240 128 A 66 66 0 0 0 225 94" fill="none" stroke="#ff7828" stroke-width="2.2" marker-end="${a.orange}" />
+        <text x="206" y="166" text-anchor="middle" font-size="10" fill="#546a67">끝 친구는 제자리 축,</text>
+        <text x="206" y="180" text-anchor="middle" font-size="10" fill="#546a67">바깥은 크게 회전!</text>
+
+        <!-- 3. 슬라이딩 -->
+        <rect x="276" y="44" width="120" height="150" rx="14" fill="#f3fcf9" stroke="#cdebe3" />
+        <text x="336" y="66" text-anchor="middle" font-size="11.5" font-weight="800" fill="#00745c">③ 한 칸 슬라이딩</text>
+        <circle cx="298" cy="112" r="8" fill="#00a884" />
+        <circle cx="326" cy="112" r="8" fill="#00a884" />
+        <circle cx="354" cy="112" r="8" fill="#00a884" />
+        <circle cx="380" cy="112" r="8" fill="#ff7828" />
+        <path d="M 298 128 L 368 128" stroke="#009e7e" stroke-width="2.2" marker-end="${a.mint}" />
+        <path d="M 380 100 C 370 80 308 80 298 98" fill="none" stroke="#ff7828" stroke-width="2" stroke-dasharray="3 3" marker-end="${a.orange}" />
+        <text x="336" y="166" text-anchor="middle" font-size="10" fill="#546a67">옆으로 한 칸씩 밀고</text>
+        <text x="336" y="180" text-anchor="middle" font-size="10" fill="#546a67">끝 친구는 반대쪽으로!</text>
+
+        <!-- 4. 파도타기(카논) -->
+        <rect x="406" y="44" width="118" height="150" rx="14" fill="#fff7f1" stroke="#ffd5b8" />
+        <text x="465" y="66" text-anchor="middle" font-size="11.5" font-weight="800" fill="#c8520b">④ 파도타기(카논)</text>
+        <rect x="420" y="124" width="18" height="24" rx="6" fill="#00a884" />
+        <text x="429" y="118" text-anchor="middle" font-size="9.5" font-weight="800" fill="#00745c">1박</text>
+        <rect x="444" y="108" width="18" height="40" rx="6" fill="#00a884" opacity="0.88" />
+        <text x="453" y="102" text-anchor="middle" font-size="9.5" font-weight="800" fill="#00745c">2박</text>
+        <rect x="468" y="92" width="18" height="56" rx="6" fill="#ff7828" opacity="0.9" />
+        <text x="477" y="86" text-anchor="middle" font-size="9.5" font-weight="800" fill="#c8520b">3박</text>
+        <rect x="492" y="78" width="18" height="70" rx="6" fill="#ff7828" />
+        <text x="501" y="74" text-anchor="middle" font-size="9.5" font-weight="800" fill="#c8520b">4박</text>
+        <text x="465" y="166" text-anchor="middle" font-size="10" fill="#546a67">1박씩 차례대로</text>
+        <text x="465" y="180" text-anchor="middle" font-size="10" fill="#546a67">도미노·물결 표현!</text>
+      </svg>
+    `;
+  }
+
+  // 27. 대형 바꿀 때 실수 줄이는 4가지 약속
+  function formationRulesSvg() {
+    const a = makeArrows();
+    return `
+      <svg viewBox="0 0 540 205" role="img" aria-label="대형 이동 실수 방지 4가지 약속 도식">
+        ${a.defs}
+        <text x="20" y="28" font-size="11.5" font-weight="800" fill="#00745c">발표 날 우왕좌왕하지 않는 4가지 대형 이동 약속</text>
+
+        <!-- 약속 1 -->
+        <rect x="16" y="44" width="120" height="146" rx="14" fill="#f3fcf9" stroke="#cdebe3" />
+        <text x="76" y="66" text-anchor="middle" font-size="11.5" font-weight="800" fill="#00745c">1. 박자 약속</text>
+        <rect x="28" y="82" width="96" height="24" rx="8" fill="#ff7828" />
+        <text x="76" y="98" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">1~4박: 이동!</text>
+        <rect x="28" y="114" width="96" height="24" rx="8" fill="#00a884" />
+        <text x="76" y="130" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">5~8박: 스텝!</text>
+        <text x="76" y="164" text-anchor="middle" font-size="10" fill="#546a67">도착 박자를 미리</text>
+        <text x="76" y="178" text-anchor="middle" font-size="10" fill="#546a67">숫자로 약속해요</text>
+
+        <!-- 약속 2 -->
+        <rect x="146" y="44" width="120" height="146" rx="14" fill="#fff7f1" stroke="#ffd5b8" />
+        <text x="206" y="66" text-anchor="middle" font-size="11.5" font-weight="800" fill="#c8520b">2. 당당히 걷기</text>
+        <circle cx="176" cy="110" r="14" fill="#ffe4d1" />
+        <text x="176" y="114" text-anchor="middle" font-size="11" font-weight="800" fill="#c8520b">뛰기 X</text>
+        <path d="M 194 110 L 214 110" stroke="#ff7828" stroke-width="2.2" marker-end="${a.orange}" />
+        <circle cx="236" cy="110" r="16" fill="#00a884" />
+        <text x="236" y="114" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">걷기 O</text>
+        <text x="206" y="164" text-anchor="middle" font-size="10" fill="#546a67">박자에 맞춰 리듬감</text>
+        <text x="206" y="178" text-anchor="middle" font-size="10" fill="#546a67">있게 걸어 이동!</text>
+
+        <!-- 약속 3 -->
+        <rect x="276" y="44" width="120" height="146" rx="14" fill="#f3fcf9" stroke="#cdebe3" />
+        <text x="336" y="66" text-anchor="middle" font-size="11.5" font-weight="800" fill="#00745c">3. 바닥 기준점</text>
+        <line x1="294" y1="112" x2="378" y2="112" stroke="#00a884" stroke-width="2.2" stroke-dasharray="5 3" />
+        <rect x="304" y="102" width="16" height="16" rx="4" fill="#ff7828" />
+        <rect x="352" y="102" width="16" height="16" rx="4" fill="#ff7828" />
+        <text x="336" y="140" text-anchor="middle" font-size="10" font-weight="800" fill="#c8520b">체육관 선 · 콘 활용</text>
+        <text x="336" y="164" text-anchor="middle" font-size="10" fill="#546a67">내 자리 기준선을</text>
+        <text x="336" y="178" text-anchor="middle" font-size="10" fill="#546a67">눈으로 기억해요</text>
+
+        <!-- 약속 4 -->
+        <rect x="406" y="44" width="118" height="146" rx="14" fill="#fff7f1" stroke="#ffd5b8" />
+        <text x="465" y="66" text-anchor="middle" font-size="11.5" font-weight="800" fill="#c8520b">4. 거울 겹침 체크</text>
+        <rect x="424" y="76" width="82" height="10" rx="4" fill="#b2e6db" />
+        <circle cx="445" cy="108" r="8" fill="#00a884" />
+        <circle cx="485" cy="108" r="8" fill="#00a884" />
+        <circle cx="465" cy="134" r="8" fill="#ff7828" />
+        <path d="M 465 124 L 465 92" stroke="#ff7828" stroke-width="2" stroke-dasharray="3 2" marker-end="${a.orange}" />
+        <text x="465" y="164" text-anchor="middle" font-size="10" fill="#546a67">건강해짐 거울에서</text>
+        <text x="465" y="178" text-anchor="middle" font-size="10" fill="#546a67">모두의 얼굴 확인!</text>
+      </svg>
+    `;
+  }
+
   window.LINEDANCE_DIAGRAMS = {
     "grapevine": grapevineSvg,
     "heel-toe": heelToeSvg,
@@ -866,6 +1079,10 @@
     "stomp-strut": stompStrutSvg,
     "coaster-step": coasterStepSvg,
     "mambo-step": mamboStepSvg,
-    "chasse-step": chasseStepSvg
+    "chasse-step": chasseStepSvg,
+    "formation-4": formation4Svg,
+    "formation-5": formation5Svg,
+    "formation-moves": formationMovesSvg,
+    "formation-rules": formationRulesSvg
   };
 })();
