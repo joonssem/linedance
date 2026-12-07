@@ -2119,3 +2119,1098 @@ html, body {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ============================================================
+ * 추가 개선: 평가 기준 · 필수 조건 · 대형 가이드 · 작품 구성 도구
+ * ============================================================ */
+
+.today-card-btns {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.header-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* 체육관용 큰 글자 핵심 필수 조건 카드 (홈) */
+.must-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 26px;
+}
+
+.must-card {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.must-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary);
+  box-shadow: var(--shadow-md);
+}
+
+.must-card-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--primary-dark);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.must-card-top .material-symbols-rounded {
+  font-size: 22px;
+  color: var(--primary);
+}
+
+.must-card-headline {
+  font-family: var(--font-display);
+  font-size: 1.28rem;
+  line-height: 1.3;
+  color: var(--text);
+  margin: 2px 0;
+}
+
+.must-card-sub {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+/* 모둠별 연습 방법 10단계 */
+.practice-guide-card {
+  margin-bottom: 26px;
+}
+
+.slow-practice-tip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: #fff8ec;
+  border: 1px solid #ffd8a8;
+  color: #7c4700;
+  font-size: 0.94rem;
+  margin-bottom: 16px;
+}
+
+.slow-practice-tip .material-symbols-rounded {
+  color: var(--accent);
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.practice-steps-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.practice-steps-grid li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+
+.practice-step-num {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* 모둠장 역할 & 활동 약속 */
+.leader-promises-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.leader-role-intro {
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  font-weight: 700;
+  font-size: 0.93rem;
+}
+
+/* ================= TAB: 평가·조건 ================= */
+.eval-highlight-banner {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.eval-highlight-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  background: var(--primary-soft);
+  border: 1px solid #bce8dd;
+  color: var(--primary-dark);
+}
+
+.eval-highlight-item.accent-box {
+  background: var(--accent-soft);
+  border-color: #ffd4b8;
+  color: #8c3800;
+}
+
+.eval-highlight-item .material-symbols-rounded {
+  font-size: 28px;
+  flex-shrink: 0;
+}
+
+.eval-highlight-item strong {
+  display: block;
+  font-size: 1rem;
+  margin-bottom: 4px;
+}
+
+.eval-highlight-item p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+/* 100점 배점 시각화 */
+.total-score-pill {
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  white-space: nowrap;
+}
+
+.scoring-stacked-bar {
+  display: flex;
+  width: 100%;
+  height: 44px;
+  border-radius: 14px;
+  overflow: hidden;
+  margin: 14px 0 20px;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.score-seg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.86rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0 6px;
+}
+
+.score-seg.primary { background: #009e7e; }
+.score-seg.accent { background: #ff7828; }
+.score-seg.teal { background: #0ea5a0; }
+.score-seg.amber { background: #e89b1c; }
+.score-seg.slate { background: #64748b; }
+
+.scoring-visual-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.scoring-item-card {
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 16px 18px;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.scoring-item-card.is-top {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, #e8faf5 0%, #ffffff 100%);
+  border: 2px solid var(--primary);
+}
+
+.scoring-item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.scoring-item-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.08rem;
+  font-weight: 800;
+}
+
+.scoring-top-tag {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+.scoring-pts-badge {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--primary-dark);
+}
+
+.scoring-item-card.is-top .scoring-pts-badge {
+  font-size: 1.6rem;
+  color: var(--primary);
+}
+
+.scoring-sub-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.scoring-sub-chip {
+  padding: 5px 11px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.scoring-item-tip {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+/* 필수 조건 요약표 & 상세 카드 */
+.req-table th,
+.req-table td {
+  vertical-align: top;
+}
+
+.req-key-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 10px;
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  font-weight: 800;
+  font-size: 0.94rem;
+}
+
+.requirements-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.req-detail-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.req-detail-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.req-detail-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+.req-detail-head h4 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.req-big-pill {
+  display: inline-block;
+  padding: 7px 14px;
+  border-radius: 12px;
+  background: #fff4ec;
+  border: 1px solid #ffd5b8;
+  color: #a84300;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+}
+
+.req-detail-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.91rem;
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* 방향 전환 vs 대형 변화 비교 */
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.compare-panel {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px 18px;
+}
+
+.compare-panel h4 {
+  margin: 8px 0 12px;
+  font-size: 1.04rem;
+}
+
+.compare-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.compare-badge.mint {
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+}
+
+.compare-badge.orange {
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+}
+
+.compare-svg-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 10px;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: center;
+}
+
+.compare-svg-box svg {
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+}
+
+@keyframes turnRotateDemo {
+  0%, 20% { transform: rotate(0deg); }
+  35%, 55% { transform: rotate(90deg); }
+  70%, 90% { transform: rotate(180deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.anim-turn-dancer {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: turnRotateDemo 5.2s ease-in-out infinite;
+}
+
+@keyframes moveFormA {
+  0%, 30% { transform: translate(0px, 0px); }
+  55%, 85% { transform: translate(0px, 26px); }
+  100% { transform: translate(0px, 0px); }
+}
+
+@keyframes moveFormB {
+  0%, 30% { transform: translate(0px, 0px); }
+  55%, 85% { transform: translate(0px, -22px); }
+  100% { transform: translate(0px, 0px); }
+}
+
+.anim-form-down {
+  animation: moveFormA 5.2s ease-in-out infinite;
+}
+
+.anim-form-up {
+  animation: moveFormB 5.2s ease-in-out infinite;
+}
+
+/* 4인/5인 대형 상세 가이드 */
+.formation-guide-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.formation-guide-links {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.formation-guide-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.fguide-card {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fguide-card h4 {
+  margin: 0;
+  font-size: 1.02rem;
+  color: var(--primary-dark);
+}
+
+.fguide-svg-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 8px;
+  display: flex;
+  justify-content: center;
+}
+
+.fguide-svg-wrap svg {
+  width: 100%;
+  max-width: 260px;
+  height: auto;
+}
+
+.fguide-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.88rem;
+}
+
+.fguide-meta div strong {
+  color: var(--text);
+}
+
+/* 학교 평가계획서 접이식 본문 */
+.school-plan-body {
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 0.92rem;
+}
+
+.school-plan-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.school-plan-meta span {
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-weight: 700;
+}
+
+.school-levels-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.school-level-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.school-level-card strong {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  margin-bottom: 6px;
+}
+
+/* ================= 자료실 브리지 바 & 스텝 선택 ================= */
+.resource-bridge-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 2px solid var(--primary-soft);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 16px;
+}
+
+.bridge-status {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.bridge-status .material-symbols-rounded {
+  font-size: 28px;
+  color: var(--primary);
+}
+
+.bridge-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.step-meta-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.step-meta-chip {
+  padding: 3px 9px;
+  border-radius: 8px;
+  background: var(--surface-alt);
+  color: var(--primary-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.step-select-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.step-select-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary-dark);
+}
+
+.step-select-btn.selected {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.modal-step-meta {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.9rem;
+}
+
+.modal-step-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 14px 0 8px;
+}
+
+/* ================= 모둠별 작품 구성 도구 & 자동 점검 ================= */
+.composer-section {
+  margin-bottom: 28px;
+}
+
+.composer-card {
+  border: 2px solid #cbe9e2;
+  background: linear-gradient(180deg, #f8fdfb 0%, #ffffff 100%);
+}
+
+.composer-form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.composer-form-grid.two-col {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.composer-form-grid.three-col {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.duration-inputs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.duration-inputs input {
+  width: 76px;
+  text-align: center;
+}
+
+.bpm-inline-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.bpm-inline-row input {
+  width: 96px;
+}
+
+.pill-btn.sm {
+  min-height: 38px;
+  padding: 6px 12px;
+  font-size: 0.82rem;
+}
+
+.composer-subbox {
+  margin-top: 12px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.composer-subbox-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.composer-subbox-head strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.95rem;
+  color: var(--primary-dark);
+}
+
+.step-picker-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.step-pick-chip {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.83rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.13s ease;
+}
+
+.step-pick-chip:hover {
+  border-color: var(--primary);
+}
+
+.step-pick-chip.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.step-count-summary {
+  margin-top: 10px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.step-count-pill {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.step-count-pill.ok {
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+}
+
+.step-count-pill.warn {
+  background: #fff1e6;
+  color: #b84b00;
+}
+
+/* 작품 구성표 */
+.composer-table-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 20px 0 10px;
+}
+
+.composer-table-head h3 {
+  margin: 0 0 2px;
+}
+
+.composer-table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.composer-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.composer-table th {
+  background: var(--surface-alt);
+  color: var(--primary-dark);
+  font-weight: 800;
+  text-align: left;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.composer-table td {
+  padding: 7px 6px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.composer-table tr:last-child td {
+  border-bottom: none;
+}
+
+.composer-table input,
+.composer-table select {
+  width: 100%;
+  min-height: 38px;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-family: var(--font-body);
+  font-size: 0.86rem;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.composer-table input:focus,
+.composer-table select:focus {
+  outline: none;
+  border-color: var(--primary);
+  background: var(--surface);
+}
+
+.row-del-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.row-del-btn:hover {
+  background: #ffe7e3;
+  color: #c93822;
+  border-color: #f5b9af;
+}
+
+/* 계산 요약 바 */
+.calc-summary-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.calc-stat {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.calc-stat.accent {
+  background: var(--accent-soft);
+  border-color: #ffd5b8;
+}
+
+.calc-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.calc-stat strong {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--primary-dark);
+}
+
+.calc-stat.accent strong {
+  color: var(--accent-dark);
+}
+
+.calc-disclaimer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0 0;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.calc-disclaimer .material-symbols-rounded {
+  font-size: 18px;
+  color: var(--accent);
+}
+
+/* 자동 점검 패널 */
+.auto-check-box {
+  margin-top: 20px;
+  padding: 18px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+}
+
+.auto-check-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.auto-check-head h3 {
+  margin: 0 0 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.auto-check-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.auto-check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 13px;
+  border-radius: 13px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.auto-check-item.pass {
+  background: #edfbf7;
+  border-color: #a6e3d3;
+}
+
+.auto-check-item.fail {
+  background: #fff7f2;
+  border-color: #ffd0b5;
+}
+
+.auto-check-item .material-symbols-rounded {
+  font-size: 22px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.auto-check-item.pass .material-symbols-rounded {
+  color: var(--primary);
+}
+
+.auto-check-item.fail .material-symbols-rounded {
+  color: var(--accent);
+}
+
+.auto-check-item strong {
+  display: block;
+  font-size: 0.92rem;
+}
+
+.auto-check-item span {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.manual-check-box {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.auto-check-advice {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #fff8ec;
+  border: 1px solid #ffe0b2;
+  color: #7c4700;
+  font-size: 0.9rem;
+}
+
+.auto-check-advice.all-done {
+  background: var(--primary-soft);
+  border-color: #9de0cf;
+  color: var(--primary-dark);
+}
+
+.auto-check-advice ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+
+/* ================= 추가 반응형 대응 (아이패드 세로 & 모바일) ================= */
+@media (max-width: 1120px) {
+  .must-summary-grid,
+  .composer-form-grid,
+  .composer-form-grid.three-col {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .eval-highlight-banner,
+  .scoring-visual-list,
+  .requirements-cards-grid,
+  .compare-grid,
+  .formation-guide-grid,
+  .leader-promises-grid,
+  .practice-steps-grid,
+  .school-levels-grid,
+  .auto-check-grid,
+  .calc-summary-bar,
+  .composer-form-grid,
+  .composer-form-grid.two-col,
+  .composer-form-grid.three-col {
+    grid-template-columns: 1fr;
+  }
+
+  .must-summary-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .score-seg {
+    font-size: 0.74rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .must-summary-grid {
+    grid-template-columns: 1fr;
+  }
+}

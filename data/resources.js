@@ -28,7 +28,15 @@ window.LINEDANCE_RESOURCES = [
     difficulty: 1,
     type: "text",
     diagramKey: "touch-tap",
-    duration: "교과서 기본 1·2",
+    duration: "교과서 기본 1·2 · 2박자",
+    stepMeta: {
+      shortName: "터치 & 탭 (Touch & Tap)",
+      beats: 2,
+      beatUnit: "2박자(오른발·왼발 1세트) = 1회",
+      footOrder: "지지발 고정 → 반대발 앞꿈치/뒤꿈치 가볍게 대고 떼기(터치) 또는 발끝 톡톡(탭)",
+      connectTip: "터치·탭하는 발에 체중을 싣지 않아야 다음 스텝을 바로 그 발로 시작할 수 있어요.",
+      videoResourceId: "res-03"
+    },
     summary: "체중을 싣지 않고 발을 바닥에 가볍게 댔다 떼는 '터치'와 발끝으로 경쾌하게 톡톡 치는 '탭' 동작입니다.",
     url: "",
     textBody: [
@@ -47,7 +55,15 @@ window.LINEDANCE_RESOURCES = [
     difficulty: 1,
     type: "text",
     diagramKey: "kick-hook",
-    duration: "교과서 기본 3·5",
+    duration: "교과서 기본 3·5 · 2박자",
+    stepMeta: {
+      shortName: "킥 & 훅 (Kick & Hook)",
+      beats: 2,
+      beatUnit: "2박자(앞으로 킥 또는 정강이 앞 훅 1세트) = 1회",
+      footOrder: "지지발 균형 → 반대발 앞으로 가볍게 킥(1박) → 반대 정강이 앞으로 훅 교차(2박)",
+      connectTip: "너무 높게 차면 중심이 흔들려 다음 스텝 박자를 놓치기 쉬워요. 리듬에 맞춰 가볍게 차세요.",
+      videoResourceId: "res-03"
+    },
     summary: "한 발을 앞으로 경쾌하게 차는 '킥'과 반대쪽 정강이 앞으로 고리처럼 걸어 교차하는 '훅' 동작입니다.",
     url: "",
     textBody: [
@@ -66,7 +82,15 @@ window.LINEDANCE_RESOURCES = [
     difficulty: 1,
     type: "text",
     diagramKey: "shimmy",
-    duration: "교과서 기본 4",
+    duration: "교과서 기본 4 · 4박자",
+    stepMeta: {
+      shortName: "시미 (Shimmy · 어깨 흔들기)",
+      beats: 4,
+      beatUnit: "4박자 동안 양어깨 번갈아 흔들기 = 1회",
+      footOrder: "두 발 어깨너비 고정(무릎 살짝 굽힘) → 오른어깨·왼어깨 앞뒤로 빠르게 교대",
+      connectTip: "4박자가 끝날 때 체중을 다음 스텝의 지지발 쪽으로 살짝 모아 주면 이동 스텝으로 자연스럽게 이어져요.",
+      videoResourceId: "res-03"
+    },
     summary: "두 발을 안정적으로 디딘 상태에서 양쪽 어깨를 앞뒤로 빠르게 번갈아 흔들며 신나는 느낌을 표현합니다.",
     url: "",
     textBody: [
@@ -85,7 +109,15 @@ window.LINEDANCE_RESOURCES = [
     difficulty: 2,
     type: "text",
     diagramKey: "triple-step",
-    duration: "교과서 기본 6",
+    duration: "교과서 기본 6 · 2박자(1-&-2)",
+    stepMeta: {
+      shortName: "트리플 스텝 (Triple Step)",
+      beats: 2,
+      beatUnit: "2박자(1-&-2, 세 걸음) = 1회",
+      footOrder: "오른발(1) → 왼발(&) → 오른발(2) (반대쪽은 왼-오-왼)",
+      connectTip: "보폭을 너무 크게 하면 엇박자(&)가 밀려요. 작고 가볍게 밟아 다음 동작과 박자를 맞추세요.",
+      videoResourceId: "res-03"
+    },
     summary: "두 박자(1-&-2) 안에 오른발-왼발-오른발(또는 왼-오-왼) 세 걸음을 빠르게 밟는 교과서 핵심 스텝입니다.",
     url: "",
     textBody: [
@@ -145,7 +177,15 @@ window.LINEDANCE_RESOURCES = [
     difficulty: 1,
     type: "text",
     diagramKey: "scuff-hitch",
-    duration: "베이직 챌린지",
+    duration: "베이직 챌린지 · 2박자",
+    stepMeta: {
+      shortName: "스커프 & 히치 (Scuff & Hitch)",
+      beats: 2,
+      beatUnit: "2박자(바닥 스치기 → 무릎 들기 1세트) = 1회",
+      footOrder: "뒤꿈치로 바닥 앞쪽 스치기(1박) → 같은 다리 무릎 들어 중심 잡기(2박)",
+      connectTip: "히치로 무릎을 들었을 때 상체가 뒤로 젖혀지지 않게 코어에 힘을 주면 다음 착지가 안정돼요.",
+      videoResourceId: "res-03"
+    },
     summary: "발로 바닥을 부드럽게 스쳐 지나가는 '스커프'와 무릎을 가볍게 들어 중심을 잡는 '히치' 기본 스텝입니다.",
     url: "",
     textBody: [
@@ -165,7 +205,15 @@ window.LINEDANCE_RESOURCES = [
     difficulty: 2,
     type: "text",
     diagramKey: "flick-hop",
-    duration: "베이직 챌린지",
+    duration: "베이직 챌린지 · 2박자",
+    stepMeta: {
+      shortName: "플릭 & 홉 (Flick & Hop)",
+      beats: 2,
+      beatUnit: "2박자(뒤로 차올리기 → 가볍게 뛰기 1세트) = 1회",
+      footOrder: "한 발 뒤로 경쾌하게 플릭(1박) → 지지발로 낮고 부드럽게 홉 착지(2박)",
+      connectTip: "높이 뛰지 말고 낮게 착지해야 무릎에 무리가 없고 다음 스텝의 1박자를 정확히 밟을 수 있어요.",
+      videoResourceId: "res-03"
+    },
     summary: "발을 뒤로 경쾌하게 차올리는 '플릭'과 한 발로 가볍게 뛰어 이동하는 '홉' 마무리 스텝입니다.",
     url: "",
     textBody: [
@@ -207,6 +255,14 @@ window.LINEDANCE_RESOURCES = [
     type: "text",
     diagramKey: "grapevine",
     duration: "4박자 · 입문",
+    stepMeta: {
+      shortName: "그레이프바인 (Grapevine)",
+      beats: 4,
+      beatUnit: "4박자(옆-뒤교차-옆-터치 1방향 완료) = 1회",
+      footOrder: "오른발 옆(1) → 왼발 뒤 교차(2) → 오른발 옆(3) → 왼발 옆 터치(4)",
+      connectTip: "4박자 터치한 발에 체중을 싣지 않아야 바로 반대 방향 그레이프바인이나 다음 스텝으로 자연스럽게 연결돼요.",
+      videoResourceId: "res-03"
+    },
     summary: "옆으로 4박자 이동하며 발을 뒤로 교차하는 가장 대표적인 라인댄스 기본 스텝입니다.",
     url: "",
     textBody: [
@@ -228,6 +284,14 @@ window.LINEDANCE_RESOURCES = [
     type: "text",
     diagramKey: "heel-toe",
     duration: "4박자 · 입문",
+    stepMeta: {
+      shortName: "힐-토 (Heel-Toe)",
+      beats: 4,
+      beatUnit: "4박자(뒤꿈치-발끝 찍기 1세트) = 1회",
+      footOrder: "오른발 뒤꿈치 앞(1) → 발끝 뒤/옆(2) → 제자리·왼발 교대(3~4)",
+      connectTip: "찍는 발에 체중이 실리면 다음 이동 스텝이 꼬여요. 지지발 무릎을 살짝 굽혀 탄력을 유지하세요.",
+      videoResourceId: "res-03"
+    },
     summary: "발뒤꿈치(Heel)와 발끝(Toe)을 번갈아 바닥에 찍으며 박자를 타는 경쾌한 스텝입니다.",
     url: "",
     textBody: [
@@ -348,6 +412,14 @@ window.LINEDANCE_RESOURCES = [
     type: "text",
     diagramKey: "step-touch",
     duration: "4박자 · 입문",
+    stepMeta: {
+      shortName: "스텝 터치 (Step Touch)",
+      beats: 4,
+      beatUnit: "4박자(오른쪽 2박 + 왼쪽 2박 왕복 1세트) = 1회",
+      footOrder: "오른발 옆(1) → 왼발 붙이며 터치(2) → 왼발 옆(3) → 오른발 붙이며 터치(4)",
+      connectTip: "가장 안정적인 연결 스텝이에요. 대형 이동 직전이나 어려운 스텝 사이에 넣으면 박자를 정리하기 좋아요.",
+      videoResourceId: "res-03"
+    },
     summary: "스파크 댄스 첫 시간에 가장 많이 쓰는 동작! 옆으로 한 걸음 딛고 반대쪽 발을 가볍게 붙이며 박자를 탑니다.",
     url: "",
     textBody: [
@@ -369,6 +441,14 @@ window.LINEDANCE_RESOURCES = [
     type: "text",
     diagramKey: "rock-step",
     duration: "4박자 · 입문",
+    stepMeta: {
+      shortName: "락 스텝 (Rock Step)",
+      beats: 4,
+      beatUnit: "4박자(앞 락·복귀 + 뒤 락·복귀 1세트) = 1회",
+      footOrder: "오른발 앞 체중(1) → 왼발 복귀(2) → 오른발 뒤 체중(3) → 왼발 복귀(4)",
+      connectTip: "앞뒤로 중심을 옮길 때 상체가 너무 숙여지지 않게 하면 바로 90°/180° 방향 전환으로 잇기 좋아요.",
+      videoResourceId: "res-03"
+    },
     summary: "한 발에 체중을 앞·뒤로 살짝 실었다가 반대발로 되돌아오는(Rock & Recover) 기본 리듬 스텝입니다.",
     url: "",
     textBody: [
@@ -390,6 +470,14 @@ window.LINEDANCE_RESOURCES = [
     type: "text",
     diagramKey: "jazz-box",
     duration: "4박자 · 보통",
+    stepMeta: {
+      shortName: "재즈 박스 (Jazz Box)",
+      beats: 4,
+      beatUnit: "4박자(앞교차-뒤-옆-모으기 네모 1회) = 1회",
+      footOrder: "오른발 앞 교차(1) → 왼발 뒤(2) → 오른발 옆(3) → 왼발 모으기(4)",
+      connectTip: "3박자(옆)에서 몸을 90도 돌리면 아주 깔끔한 '재즈 박스 90° 턴'으로 방향 전환과 바로 연결돼요!",
+      videoResourceId: "res-03"
+    },
     summary: "네 박자 동안 발자국으로 바닥에 사각형(네모)을 그리며 추는 라인댄스 대표 중급 스텝입니다.",
     url: "",
     textBody: [
@@ -410,7 +498,15 @@ window.LINEDANCE_RESOURCES = [
     difficulty: 1,
     type: "text",
     diagramKey: "stomp-strut",
-    duration: "스파크 댄스 연계",
+    duration: "스파크 댄스 연계 · 4박자",
+    stepMeta: {
+      shortName: "스톰프 & 힐 스트럿 (Stomp & Heel Strut)",
+      beats: 4,
+      beatUnit: "4박자(스톰프 또는 힐 스트럿 2걸음 1세트) = 1회",
+      footOrder: "발바닥 전체 힘차게 쿵(스톰프) 또는 뒤꿈치 앞(1)→발바닥 내림(2) 반복(힐 스트럿)",
+      connectTip: "스톰프 후 체중을 남길지(Stomp) 떼고 이동할지(Stomp Up) 모둠원과 미리 약속해야 다음 발이 맞아요.",
+      videoResourceId: "res-03"
+    },
     summary: "발을 바닥에 힘차게 구르는 '스톰프'와 뒤꿈치부터 멋지게 걸어 나가는 '힐 스트럿' 기본 스텝입니다.",
     url: "",
     textBody: [
@@ -430,6 +526,14 @@ window.LINEDANCE_RESOURCES = [
     type: "text",
     diagramKey: "coaster-step",
     duration: "2박자(1-&-2) · 보통",
+    stepMeta: {
+      shortName: "코스터 스텝 (Coaster Step)",
+      beats: 2,
+      beatUnit: "2박자(1-&-2, 뒤-모으고-앞) = 1회",
+      footOrder: "오른발 뒤(1) → 왼발 옆으로 모으기(&) → 오른발 앞(2)",
+      connectTip: "뒤로 걷는 동작에서 앞으로 전진하는 스텝으로 방향을 매끄럽게 바꿀 때 연결 고리로 쓰기 딱 좋아요.",
+      videoResourceId: "res-03"
+    },
     summary: "뒤로 걷다가 앞으로 방향을 부드럽게 전환하는 핵심 스텝! 교과서 작품 '콘티넨털 폴카' 3단계에 꼭 쓰입니다.",
     url: "",
     textBody: [
@@ -450,6 +554,14 @@ window.LINEDANCE_RESOURCES = [
     type: "text",
     diagramKey: "mambo-step",
     duration: "2박자(1-&-2) · 보통",
+    stepMeta: {
+      shortName: "맘보 스텝 (Mambo Step)",
+      beats: 2,
+      beatUnit: "2박자(1-&-2, 앞-복귀-모으기) = 1회",
+      footOrder: "오른발 앞 체중(1) → 왼발 빠르게 복귀(&) → 오른발 제자리 모으기(2)",
+      connectTip: "2박자에 오른발을 모으면서 체중을 확실히 딛어야 다음 3박자에 왼발로 바로 반대쪽 맘보를 이어갈 수 있어요.",
+      videoResourceId: "res-03"
+    },
     summary: "락 스텝의 업그레이드 버전! 앞·뒤·옆으로 체중을 빠르게 옮겼다 돌아오며 경쾌한 라틴 리듬을 탑니다.",
     url: "",
     textBody: [
@@ -469,7 +581,15 @@ window.LINEDANCE_RESOURCES = [
     difficulty: 2,
     type: "text",
     diagramKey: "chasse-step",
-    duration: "3주제 핵심 이동",
+    duration: "3주제 핵심 이동 · 2박자(1-&-2)",
+    stepMeta: {
+      shortName: "샤세 (Chassé · 옆 연속 이동)",
+      beats: 2,
+      beatUnit: "2박자(1-&-2, 옆-따라붙기-옆) = 1회",
+      footOrder: "오른발 옆(1) → 왼발 빠르게 따라붙기(&) → 오른발 옆(2)",
+      connectTip: "옆으로 이동하는 거리가 커지므로 대형을 바꿀 때 옆 친구와 간격을 먼저 확인하며 연결하세요.",
+      videoResourceId: "res-03"
+    },
     summary: "한 발을 옆으로 이동한 뒤 반대발이 따라붙으며 옆으로 미끄러지듯 연속 이동하는 스텝입니다. (셔플은 앞뒤, 샤세는 옆 이동!)",
     url: "",
     textBody: [
@@ -490,6 +610,14 @@ window.LINEDANCE_RESOURCES = [
     type: "text",
     diagramKey: "shuffle",
     duration: "2박자(1-&-2) · 보통",
+    stepMeta: {
+      shortName: "셔플 스텝 (Shuffle)",
+      beats: 2,
+      beatUnit: "2박자(1-&-2, 앞-끌어오기-앞) = 1회",
+      footOrder: "오른발 앞 발끝(1) → 왼발 뒤로 끌어오기(&) → 오른발 앞(2)",
+      connectTip: "뒤꿈치부터 딛지 말고 발끝으로 가볍게 시작해야 다음 셔플이나 피벗 턴으로 매끄럽게 이어져요.",
+      videoResourceId: "res-03"
+    },
     summary: "한 발을 내딛고 뒤따르는 발을 빠르게 끌어오며 3걸음을 밟는 이동 스텝입니다. 뒤꿈치가 아닌 발끝(토)으로 시작하세요!",
     url: "",
     textBody: [
@@ -511,6 +639,14 @@ window.LINEDANCE_RESOURCES = [
     type: "text",
     diagramKey: "weave",
     duration: "4~8박자 · 보통",
+    stepMeta: {
+      shortName: "위브 스텝 (Weave)",
+      beats: 4,
+      beatUnit: "4박자(옆-앞교차-옆-뒤교차 1세트) = 1회",
+      footOrder: "오른발 옆(1) → 왼발 앞 교차(2) → 오른발 옆(3) → 왼발 뒤 교차(4)",
+      connectTip: "그레이프바인보다 옆 이동 폭이 크니 모둠원 모두 보폭을 비슷하게 맞춰야 줄이 흐트러지지 않아요.",
+      videoResourceId: "res-03"
+    },
     summary: "그레이프바인에서 한 단계 업그레이드! 옆-앞교차-옆-뒤교차로 발을 엮으며 매끄럽게 옆으로 이동합니다.",
     url: "",
     textBody: [
@@ -532,6 +668,14 @@ window.LINEDANCE_RESOURCES = [
     type: "text",
     diagramKey: "vstep-pivot",
     duration: "8박자 · 보통",
+    stepMeta: {
+      shortName: "브이 스텝 & 피벗 턴 (V-Step & Pivot Turn)",
+      beats: 8,
+      beatUnit: "브이 스텝 4박자 = 1회 / 피벗 턴 4박자 = 1회 (연결 8박자)",
+      footOrder: "브이(오앞-왼앞-오뒤-왼뒤 4박) → 피벗(오른발 앞 딛고 두 발끝 축으로 180° 회전 4박)",
+      connectTip: "피벗 턴을 할 때 고개를 먼저 돌리고 시선을 고정하면 어지럽지 않고 모든 모둠원이 같은 박자에 돌 수 있어요.",
+      videoResourceId: "res-07"
+    },
     summary: "알파벳 V자 모양으로 발을 벌렸다 모으고, 방향을 90도·180도 전환하는 중급 핵심 스텝입니다.",
     url: "",
     textBody: [

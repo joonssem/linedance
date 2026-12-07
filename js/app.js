@@ -71,6 +71,38 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+  // 기본 스텝 목록 (자료실에 정의된 18개 기본 스텝 그대로 사용)
+  function getBasicSteps() {
+    return resources.filter((r) => r.topic === "기본 스텝" && r.type === "text" && r.stepMeta);
+  }
+
+  function getCurrentGroupObject() {
+    const groups = unit.groups || [];
+    return groups.find((g) => g.id === currentGroupId) || groups[0] || null;
+  }
+
+  function openResourcesWithFilter(topic, type) {
+    filterState.topic = topic || "all";
+    filterState.type = type || "all";
+    filterState.difficulty = "all";
+    filterState.query = "";
+    const searchEl = document.getElementById("resource-search");
+    if (searchEl) searchEl.value = "";
+
+    document.querySelectorAll("#topic-chips .chip").forEach((c) => {
+      c.classList.toggle("active", c.dataset.topic === filterState.topic);
+    });
+    document.querySelectorAll("#type-chips .chip").forEach((c) => {
+      c.classList.toggle("active", c.dataset.type === filterState.type);
+    });
+    document.querySelectorAll("#difficulty-chips .chip").forEach((c) => {
+      c.classList.toggle("active", c.dataset.diff === "all");
+    });
+
+    switchTab("resources");
+    renderResources();
+  }
+
   function initNavigation() {
     document.querySelectorAll(".nav-btn").forEach((btn) => {
       btn.addEventListener("click", () => switchTab(btn.dataset.tab));
@@ -78,6 +110,20 @@
 
     document.querySelectorAll("[data-goto]").forEach((btn) => {
       btn.addEventListener("click", () => switchTab(btn.dataset.goto));
+    });
+
+    document.querySelectorAll("[data-goto-composer]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        switchTab("groups");
+        setTimeout(() => {
+          const el = document.getElementById("composer-section");
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 120);
+      });
+    });
+
+    document.querySelectorAll("[data-goto-steps]").forEach((btn) => {
+      btn.addEventListener("click", () => openResourcesWithFilter("기본 스텝", "text"));
     });
 
     const quickCounterBtn = document.getElementById("btn-quick-counter");
@@ -142,6 +188,70 @@
         .map((pt) => `<li>${escapeHtml(pt)}</li>`)
         .join("");
       document.getElementById("about-source").textContent = `출처: ${unit.aboutLineDance.source}`;
+    }
+
+    // 홈: 체육관용 큰 글자 핵심 필수 조건 카드
+    const mustGrid = document.getElementById("home-must-grid");
+    if (mustGrid && Array.isArray(unit.minimumRequirements)) {
+      mustGrid.innerHTML = unit.minimumRequirements
+        .map(
+          (req) => `
+          <article class="must-card" data-goto-criteria="true" tabindex="0" role="button" aria-label="${escapeHtml(req.title)} 자세히 보기">
+            <div class="must-card-top">
+              <span class="material-symbols-rounded">${escapeHtml(req.icon || "check_circle")}</span>
+              <span>${escapeHtml(req.title)}</span>
+            </div>
+            <div class="must-card-headline">${escapeHtml(req.bigHeadline)}</div>
+            <p class="must-card-sub">${escapeHtml(req.shortRule)}</p>
+          </article>
+        `
+        )
+        .join("");
+      mustGrid.querySelectorAll("[data-goto-criteria]").forEach((el) => {
+        el.addEventListener("click", () => switchTab("criteria"));
+        el.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            switchTab("criteria");
+          }
+        });
+      });
+    }
+
+    // 홈: 모둠별 연습 방법 10단계
+    const steps10El = document.getElementById("practice-steps-10");
+    if (steps10El && Array.isArray(unit.practiceSteps10)) {
+      steps10El.innerHTML = unit.practiceSteps10
+        .map(
+          (text, idx) => `
+          <li>
+            <span class="practice-step-num">${idx + 1}</span>
+            <span>${escapeHtml(text)}</span>
+          </li>
+        `
+        )
+        .join("");
+    }
+
+    // 홈: 모둠장의 역할과 활동 약속
+    const lpGrid = document.getElementById("leader-promises-grid");
+    if (lpGrid && unit.leaderAndPromises) {
+      const lp = unit.leaderAndPromises;
+      lpGrid.innerHTML = `
+        <article class="card mint-tint">
+          <h3><span class="material-symbols-rounded">workspace_premium</span> 모둠장의 역할</h3>
+          <p class="leader-role-intro">${escapeHtml(lp.leaderIntro || "")}</p>
+          <ul class="styled-list">
+            ${(lp.leaderRoles || []).map((r) => `<li>${escapeHtml(r)}</li>`).join("")}
+          </ul>
+        </article>
+        <article class="card orange-tint">
+          <h3><span class="material-symbols-rounded">favorite</span> 모둠원 모두가 지켜야 할 약속</h3>
+          <ul class="styled-list">
+            ${(lp.memberPromises || []).map((p) => `<li>${escapeHtml(p)}</li>`).join("")}
+          </ul>
+        </article>
+      `;
     }
   }
 
@@ -247,6 +357,21 @@
             ? `<div class="card-diagram-preview" data-open-text="${escapeHtml(item.id)}" title="크게 보기">${diagrams[item.diagramKey]()}</div>`
             : "";
 
+        const isBasicStep = Boolean(item.stepMeta);
+        const isSelected = isBasicStep && isStepSelectedInComposer(item.id);
+        const stepMetaHtml = isBasicStep
+          ? `<div class="step-meta-chips">
+               <span class="step-meta-chip">${escapeHtml(item.stepMeta.beats)}박자</span>
+               <span class="step-meta-chip">${escapeHtml(item.stepMeta.beatUnit)}</span>
+             </div>`
+          : "";
+        const selectBtnHtml = isBasicStep
+          ? `<button class="step-select-btn ${isSelected ? "selected" : ""}" type="button" data-toggle-step="${escapeHtml(item.id)}">
+               <span class="material-symbols-rounded" style="font-size:18px;">${isSelected ? "check_circle" : "add_circle_outline"}</span>
+               <span>${isSelected ? "작품에 선택됨" : "작품에 사용"}</span>
+             </button>`
+          : "";
+
         return `
           <article class="resource-card">
             <div class="card-badges">
@@ -256,11 +381,13 @@
             </div>
 
             <h3 class="resource-title">${escapeHtml(item.title)}</h3>
+            ${stepMetaHtml}
             ${diagramHtml}
             <p class="resource-summary">${escapeHtml(item.summary)}</p>
 
             <div class="resource-action">
               ${actionBtn}
+              ${selectBtnHtml}
               <span class="duration-tag">${escapeHtml(item.duration || "")}</span>
             </div>
 
@@ -279,6 +406,14 @@
         if (found) openTextModal(found);
       });
     });
+
+    grid.querySelectorAll("[data-toggle-step]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        toggleStepInComposer(btn.dataset.toggleStep);
+      });
+    });
+
+    updateResourceBridgeBar();
   }
 
   function initResourceControls() {
@@ -347,6 +482,22 @@
     document.getElementById("modal-title").textContent = item.title;
     document.getElementById("modal-summary").textContent = item.summary;
 
+    // 기본 스텝 상세 메타 정보 (박자, 1회 기준, 발 순서, 연결 시 주의점)
+    const metaBox = document.getElementById("modal-step-meta");
+    if (metaBox) {
+      if (item.stepMeta) {
+        metaBox.innerHTML = `
+          <div><strong>필요 박자 및 1회 기준:</strong> ${escapeHtml(item.stepMeta.beatUnit)}</div>
+          <div><strong>발의 움직임 순서:</strong> ${escapeHtml(item.stepMeta.footOrder)}</div>
+          <div><strong>다른 스텝과 연결할 때 주의할 점:</strong> ${escapeHtml(item.stepMeta.connectTip)}</div>
+        `;
+        metaBox.hidden = false;
+      } else {
+        metaBox.innerHTML = "";
+        metaBox.hidden = true;
+      }
+    }
+
     const diagramBox = document.getElementById("modal-diagram");
     const diagrams = window.LINEDANCE_DIAGRAMS || {};
     if (diagramBox && item.diagramKey && typeof diagrams[item.diagramKey] === "function") {
@@ -360,6 +511,66 @@
     document.getElementById("modal-steps").innerHTML = (item.textBody || [])
       .map((line) => `<li>${escapeHtml(line)}</li>`)
       .join("");
+
+    // 모달 하단 액션 (작품 스텝 선택 / 관련 영상 / 작품 구성 도구 바로가기)
+    const actionsBox = document.getElementById("modal-step-actions");
+    if (actionsBox) {
+      const btns = [];
+      if (item.stepMeta) {
+        const selected = isStepSelectedInComposer(item.id);
+        btns.push(`
+          <button class="pill-btn ${selected ? "primary" : "accent"}" type="button" id="modal-btn-toggle-step">
+            <span class="material-symbols-rounded">${selected ? "check_circle" : "add_circle"}</span>
+            <span>${selected ? "우리 모둠 작품에 선택됨 (해제)" : "우리 모둠 작품 스텝으로 선택"}</span>
+          </button>
+        `);
+        if (item.stepMeta.videoResourceId) {
+          const vid = resources.find((r) => r.id === item.stepMeta.videoResourceId);
+          if (vid && vid.url) {
+            btns.push(`
+              <a class="pill-btn ghost" href="${escapeHtml(vid.url)}" target="_blank" rel="noopener noreferrer">
+                <span class="material-symbols-rounded">smart_display</span>
+                <span>참고 연습 영상 보기</span>
+              </a>
+            `);
+          }
+        }
+      }
+      if (["res-35", "res-36", "res-37", "res-38"].includes(item.id) || item.stepMeta) {
+        btns.push(`
+          <button class="pill-btn ghost" type="button" id="modal-btn-goto-composer">
+            <span class="material-symbols-rounded">edit_calendar</span>
+            <span>작품 구성 도구로 이동</span>
+          </button>
+        `);
+      }
+      if (btns.length > 0) {
+        actionsBox.innerHTML = btns.join("");
+        actionsBox.hidden = false;
+        const toggleBtn = document.getElementById("modal-btn-toggle-step");
+        if (toggleBtn) {
+          toggleBtn.addEventListener("click", () => {
+            toggleStepInComposer(item.id);
+            openTextModal(item);
+          });
+        }
+        const gotoBtn = document.getElementById("modal-btn-goto-composer");
+        if (gotoBtn) {
+          gotoBtn.addEventListener("click", () => {
+            modal.hidden = true;
+            switchTab("groups");
+            setTimeout(() => {
+              const el = document.getElementById("composer-section");
+              if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+            }, 120);
+          });
+        }
+      } else {
+        actionsBox.innerHTML = "";
+        actionsBox.hidden = true;
+      }
+    }
+
     document.getElementById("modal-source-text").textContent = `출처: ${item.source}`;
 
     modal.hidden = false;
@@ -469,6 +680,9 @@
     memoInput.value = state.memo || "";
 
     renderChecklist(group, state);
+    renderComposerForCurrentGroup();
+    updateResourceBridgeBar();
+    renderResources();
   }
 
   function renderChecklist(group, state) {
@@ -1449,13 +1663,961 @@
     renderSelfEval();
   }
 
+  // ================= TAB 2: 평가·필수 조건 & 4인/5인 대형 가이드 =================
+  function buildTurnCompareSvg() {
+    return `
+      <svg viewBox="0 0 320 140" role="img" aria-label="방향 전환 예시: 제자리에서 90도, 180도 회전">
+        <rect x="4" y="4" width="312" height="132" rx="14" fill="#f7fbfa" stroke="#dce8e5" />
+        <text x="160" y="24" text-anchor="middle" font-size="11.5" font-weight="800" fill="#007d64">자리는 그대로! 바라보는 방향만 90° · 180° 회전</text>
+        ${[70, 130, 190, 250]
+          .map(
+            (cx, i) => `
+          <g class="anim-turn-dancer">
+            <circle cx="${cx}" cy="78" r="17" fill="#009e7e" stroke="#00745c" stroke-width="2" />
+            <polygon points="${cx},52 ${cx - 6},62 ${cx + 6},62" fill="#ff7828" />
+            <text x="${cx}" y="82" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">${i + 1}</text>
+          </g>
+        `
+          )
+          .join("")}
+        <text x="160" y="124" text-anchor="middle" font-size="10.5" font-weight="700" fill="#546a67">주황색 화살표 = 바라보는 방향 (모두 같은 박자에 회전!)</text>
+      </svg>
+    `;
+  }
+
+  function buildFormationCompareSvg() {
+    return `
+      <svg viewBox="0 0 320 140" role="img" aria-label="대형 변화 예시: 일렬에서 V자 대형으로 실제 이동">
+        <rect x="4" y="4" width="312" height="132" rx="14" fill="#fffaf6" stroke="#ffd8be" />
+        <text x="160" y="24" text-anchor="middle" font-size="11.5" font-weight="800" fill="#c8520b">음악을 멈추지 않고 실제로 걸어서 대형 모양 바꾸기!</text>
+        <line x1="56" y1="74" x2="264" y2="74" stroke="#ffd5b8" stroke-dasharray="4 4" stroke-width="1.5" />
+        <g class="anim-form-up">
+          <circle cx="70" cy="74" r="15" fill="#ff7828" stroke="#c8520b" stroke-width="2" />
+          <text x="70" y="78" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">1</text>
+        </g>
+        <g class="anim-form-down">
+          <circle cx="130" cy="74" r="15" fill="#009e7e" stroke="#00745c" stroke-width="2" />
+          <text x="130" y="78" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">2</text>
+        </g>
+        <g class="anim-form-down">
+          <circle cx="190" cy="74" r="15" fill="#009e7e" stroke="#00745c" stroke-width="2" />
+          <text x="190" y="78" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">3</text>
+        </g>
+        <g class="anim-form-up">
+          <circle cx="250" cy="74" r="15" fill="#ff7828" stroke="#c8520b" stroke-width="2" />
+          <text x="250" y="78" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">4</text>
+        </g>
+        <text x="160" y="124" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7c4700">예: 일자 대형(1열) ↔ 브이(V) / 2열 대형으로 자리 이동</text>
+      </svg>
+    `;
+  }
+
+  function buildFormationGuideSvg(item) {
+    const dots = (item.positions || [])
+      .map((p) => {
+        const cx = Math.round((p.x / 100) * 240);
+        const cy = Math.round((p.y / 100) * 120) + 14;
+        const fill = p.isCenter ? "#ff7828" : "#009e7e";
+        const stroke = p.isCenter ? "#c8520b" : "#00745c";
+        return `
+          <g>
+            <polygon points="${cx},${cy - 20} ${cx - 5},${cy - 12} ${cx + 5},${cy - 12}" fill="#ff7828" />
+            <circle cx="${cx}" cy="${cy}" r="13" fill="${fill}" stroke="${stroke}" stroke-width="1.8" />
+            <text x="${cx}" y="${cy + 4}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">${escapeHtml(p.id)}</text>
+          </g>
+        `;
+      })
+      .join("");
+
+    return `
+      <svg viewBox="0 0 240 144" role="img" aria-label="${escapeHtml(item.name)}">
+        <rect x="4" y="4" width="232" height="136" rx="12" fill="#f7fbfa" stroke="#dce8e5" />
+        <text x="120" y="17" text-anchor="middle" font-size="10" font-weight="800" fill="#546a67">▲ 정면 (관객 / 선생님 방향)</text>
+        ${dots}
+      </svg>
+    `;
+  }
+
+  function renderCriteriaTab() {
+    const assess = unit.assessment;
+    if (!assess) return;
+
+    const schedEl = document.getElementById("criteria-schedule-text");
+    const indivEl = document.getElementById("criteria-individual-text");
+    const noteEl = document.getElementById("criteria-class-note");
+    if (schedEl) schedEl.textContent = assess.schedule || "";
+    if (indivEl) indivEl.textContent = assess.individualNotice || "";
+    if (noteEl) noteEl.textContent = assess.classRuleNote || "";
+
+    // 100점 배점 스택 바
+    const barEl = document.getElementById("scoring-stacked-bar");
+    if (barEl && Array.isArray(assess.scoring)) {
+      barEl.innerHTML = assess.scoring
+        .map(
+          (s) => `
+          <div class="score-seg ${escapeHtml(s.color)}" style="width: ${s.points}%;" title="${escapeHtml(s.name)} ${s.points}점">
+            ${escapeHtml(s.name)} ${s.points}
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    // 100점 배점 상세 카드
+    const listEl = document.getElementById("scoring-visual-list");
+    if (listEl && Array.isArray(assess.scoring)) {
+      listEl.innerHTML = assess.scoring
+        .map(
+          (s) => `
+          <article class="scoring-item-card ${s.highlight ? "is-top" : ""}">
+            <div class="scoring-item-head">
+              <div class="scoring-item-title">
+                <span>${escapeHtml(s.name)}</span>
+                ${s.highlight ? `<span class="scoring-top-tag">가장 큰 배점!</span>` : ""}
+              </div>
+              <span class="scoring-pts-badge">${s.points}점</span>
+            </div>
+            <div class="scoring-sub-chips">
+              ${(s.details || [])
+                .map((d) => `<span class="scoring-sub-chip">${escapeHtml(d.label)} ${d.pts}점</span>`)
+                .join("")}
+            </div>
+            <p class="scoring-item-tip">${escapeHtml(s.tip || "")}</p>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    // 필수 조건 요약표
+    const reqTable = document.getElementById("requirements-summary-table");
+    const reqCards = document.getElementById("requirements-cards-grid");
+    const reqs = unit.minimumRequirements || [];
+    if (reqTable) {
+      reqTable.innerHTML = reqs
+        .map(
+          (r) => `
+          <tr>
+            <td><strong>${escapeHtml(r.title)}</strong></td>
+            <td><span class="req-key-badge">${escapeHtml(r.bigHeadline)}</span></td>
+            <td>${escapeHtml(r.shortRule)}</td>
+          </tr>
+        `
+        )
+        .join("");
+    }
+    if (reqCards) {
+      reqCards.innerHTML = reqs
+        .map(
+          (r) => `
+          <article class="req-detail-card">
+            <div class="req-detail-head">
+              <span class="req-detail-icon material-symbols-rounded">${escapeHtml(r.icon || "check_circle")}</span>
+              <h4>${escapeHtml(r.title)}</h4>
+            </div>
+            <div class="req-big-pill">${escapeHtml(r.bigHeadline)}</div>
+            <ul class="req-detail-list">
+              ${(r.details || []).map((d) => `<li>${escapeHtml(d)}</li>`).join("")}
+            </ul>
+            ${
+              r.linkAction
+                ? `<div style="margin-top:auto;padding-top:6px;">
+                     <button class="pill-btn ghost sm" type="button" data-req-link-topic="${escapeHtml(r.linkAction.topic)}">
+                       <span class="material-symbols-rounded">open_in_new</span>
+                       <span>${escapeHtml(r.linkAction.label)}</span>
+                     </button>
+                   </div>`
+                : ""
+            }
+          </article>
+        `
+        )
+        .join("");
+
+      reqCards.querySelectorAll("[data-req-link-topic]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          openResourcesWithFilter(btn.dataset.reqLinkTopic, "text");
+        });
+      });
+    }
+
+    // 방향 전환 vs 대형 변화 SVG
+    const turnBox = document.getElementById("svg-compare-turn");
+    const formBox = document.getElementById("svg-compare-formation");
+    if (turnBox) turnBox.innerHTML = buildTurnCompareSvg();
+    if (formBox) formBox.innerHTML = buildFormationCompareSvg();
+
+    // 4인 / 5인 대형 상세 가이드
+    let activeFormationKey = "group4";
+    const fGrid = document.getElementById("formation-guide-grid");
+    const btnOpenRes = document.getElementById("btn-open-formation-resource");
+    const btnOpenMoves = document.getElementById("btn-open-formation-moves");
+
+    function renderFormationGuide(key) {
+      activeFormationKey = key;
+      const guide = unit.formationGuides && unit.formationGuides[key];
+      if (!guide || !fGrid) return;
+      fGrid.innerHTML = (guide.items || [])
+        .map(
+          (it) => `
+          <article class="fguide-card">
+            <h4>${escapeHtml(it.name)}</h4>
+            <div class="fguide-svg-wrap">${buildFormationGuideSvg(it)}</div>
+            <div class="fguide-meta">
+              <div><strong>바라보는 방향:</strong> ${escapeHtml(it.facing)}</div>
+              <div><strong>다음 대형 이동 방법:</strong> ${escapeHtml(it.moveHow)}</div>
+              <div><strong>충돌 방지 주의 사항:</strong> ${escapeHtml(it.safety)}</div>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    document.querySelectorAll("[data-fguide]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-fguide]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderFormationGuide(btn.dataset.fguide);
+      });
+    });
+
+    if (btnOpenRes) {
+      btnOpenRes.addEventListener("click", () => {
+        const guide = unit.formationGuides && unit.formationGuides[activeFormationKey];
+        const found = guide && resources.find((r) => r.id === guide.resourceId);
+        if (found) openTextModal(found);
+      });
+    }
+    if (btnOpenMoves) {
+      btnOpenMoves.addEventListener("click", () => {
+        const found = resources.find((r) => r.id === "res-37");
+        if (found) openTextModal(found);
+      });
+    }
+    renderFormationGuide("group4");
+
+    // 학교 평가계획서 기준
+    const schoolEl = document.getElementById("school-plan-body");
+    if (schoolEl && assess.schoolPlan) {
+      const sp = assess.schoolPlan;
+      schoolEl.innerHTML = `
+        <div class="school-plan-meta">
+          <span>단원: ${escapeHtml(sp.unit)}</span>
+          <span>평가 방법: ${escapeHtml(sp.method)}</span>
+        </div>
+        <div><strong>평가 요소:</strong> ${escapeHtml(sp.element)}</div>
+        <div>
+          <strong>성취기준:</strong>
+          <ul class="styled-list" style="margin-top:6px;">
+            ${(sp.standards || []).map((st) => `<li>${escapeHtml(st)}</li>`).join("")}
+          </ul>
+        </div>
+        <div>
+          <strong>성취수준 (상 · 중 · 하):</strong>
+          <div class="school-levels-grid" style="margin-top:8px;">
+            ${(sp.levels || [])
+              .map(
+                (lv) => `
+                <div class="school-level-card">
+                  <strong>${escapeHtml(lv.grade)}</strong>
+                  <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">${escapeHtml(lv.desc)}</p>
+                </div>
+              `
+              )
+              .join("")}
+          </div>
+        </div>
+      `;
+    }
+  }
+
+  // ================= 모둠별 작품 구성 도구 & 필수 조건 자동 점검 =================
+  const DIRECTION_OPTIONS = ["정면 (앞)", "오른쪽 (90°)", "뒤쪽 (180°)", "왼쪽 (270°)", "자유 전환"];
+
+  function getComposerStorageKey(groupId) {
+    return `linedance_v2_composer_${groupId}`;
+  }
+
+  function createDefaultComposerState(group) {
+    return {
+      alias: group ? group.name : "",
+      musicTitle: group && group.musicTitle && group.musicTitle !== "음악 선정 전" ? group.musicTitle : "",
+      musicRange: "",
+      durationMin: "",
+      durationSec: "",
+      bpm: "",
+      routineRepeats: 2,
+      selectedSteps: [],
+      appliedMoves: "",
+      turnPlan: "",
+      formStart: "",
+      formMid: "",
+      formEnd: "",
+      startMove: "",
+      endMove: "",
+      rows: [
+        { label: "시작", beats: 8, stepId: "", applied: "", direction: "정면 (앞)", formation: "", repeats: 1, isCore: false },
+        { label: "안무 1", beats: 4, stepId: "", applied: "", direction: "정면 (앞)", formation: "", repeats: 2, isCore: true },
+        { label: "안무 2", beats: 4, stepId: "", applied: "", direction: "정면 (앞)", formation: "", repeats: 2, isCore: true },
+        { label: "안무 3", beats: 4, stepId: "", applied: "", direction: "오른쪽 (90°)", formation: "", repeats: 2, isCore: true },
+        { label: "안무 4", beats: 4, stepId: "", applied: "", direction: "정면 (앞)", formation: "", repeats: 2, isCore: true },
+        { label: "마무리", beats: 8, stepId: "", applied: "", direction: "정면 (앞)", formation: "", repeats: 1, isCore: false }
+      ],
+      manualChecks: {
+        allParticipate: false,
+        noPadding: false,
+        rhythmKeep: false
+      }
+    };
+  }
+
+  function loadComposerState(group) {
+    if (!group) return createDefaultComposerState(null);
+    try {
+      const raw = localStorage.getItem(getComposerStorageKey(group.id));
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        const def = createDefaultComposerState(group);
+        return Object.assign(def, parsed, {
+          selectedSteps: Array.isArray(parsed.selectedSteps) ? parsed.selectedSteps : [],
+          rows: Array.isArray(parsed.rows) && parsed.rows.length > 0 ? parsed.rows : def.rows,
+          manualChecks: Object.assign(def.manualChecks, parsed.manualChecks || {})
+        });
+      }
+    } catch (_) {}
+    return createDefaultComposerState(group);
+  }
+
+  function saveComposerState(groupId, state) {
+    try {
+      localStorage.setItem(getComposerStorageKey(groupId), JSON.stringify(state));
+      const badge = document.getElementById("composer-save-status");
+      if (badge) {
+        badge.innerHTML = `<span class="material-symbols-rounded">tablet_mac</span> 자동 저장됨`;
+      }
+    } catch (_) {}
+  }
+
+  function isStepSelectedInComposer(stepId) {
+    const group = getCurrentGroupObject();
+    if (!group) return false;
+    const st = loadComposerState(group);
+    return Array.isArray(st.selectedSteps) && st.selectedSteps.includes(stepId);
+  }
+
+  function toggleStepInComposer(stepId) {
+    const group = getCurrentGroupObject();
+    if (!group) return;
+    const st = loadComposerState(group);
+    const idx = st.selectedSteps.indexOf(stepId);
+    if (idx >= 0) {
+      st.selectedSteps.splice(idx, 1);
+      showToast(`${group.name} 선택 스텝에서 해제했어요.`);
+    } else {
+      st.selectedSteps.push(stepId);
+      showToast(`${group.name} 작품 스텝으로 선택했어요! (${st.selectedSteps.length}개)`);
+    }
+    saveComposerState(group.id, st);
+    renderComposerForCurrentGroup();
+    updateResourceBridgeBar();
+    renderResources();
+  }
+
+  function updateResourceBridgeBar() {
+    const sumEl = document.getElementById("resource-selected-steps-summary");
+    const listEl = document.getElementById("resource-selected-steps-list");
+    if (!sumEl || !listEl) return;
+    const group = getCurrentGroupObject();
+    if (!group) return;
+    const st = loadComposerState(group);
+    const basicSteps = getBasicSteps();
+    const names = st.selectedSteps
+      .map((id) => basicSteps.find((b) => b.id === id))
+      .filter(Boolean)
+      .map((b) => b.stepMeta.shortName.split(" (")[0]);
+
+    sumEl.textContent = `${group.name} 선택 기본 스텝: ${names.length} / 5가지 이상`;
+    listEl.textContent =
+      names.length > 0
+        ? `선택한 스텝: ${names.join(", ")}`
+        : "기본 스텝 카드에서 [작품에 사용] 버튼을 눌러 5가지 이상 골라 보세요.";
+  }
+
+  function calculateComposerMetrics(st) {
+    const routineReps = Math.max(1, Number(st.routineRepeats) || 1);
+    let introOutroBeats = 0;
+    let coreOneCycleBeats = 0;
+    const stepCounts = {};
+
+    (st.rows || []).forEach((row) => {
+      const b = Math.max(0, Number(row.beats) || 0);
+      const rep = Math.max(0, Number(row.repeats) || 0);
+      const isCore = row.isCore !== undefined ? row.isCore : !(row.label === "시작" || row.label === "마무리");
+      const rowBeats = b * rep;
+
+      if (isCore) {
+        coreOneCycleBeats += rowBeats;
+      } else {
+        introOutroBeats += rowBeats;
+      }
+
+      if (row.stepId) {
+        const effectiveReps = isCore ? rep * routineReps : rep;
+        stepCounts[row.stepId] = (stepCounts[row.stepId] || 0) + effectiveReps;
+      }
+    });
+
+    const oneCycleTotal = introOutroBeats + coreOneCycleBeats;
+    const totalBeats = introOutroBeats + coreOneCycleBeats * routineReps;
+    const bpm = Number(st.bpm) || 0;
+    const estSeconds = bpm >= 60 && bpm <= 200 && totalBeats > 0 ? Math.round((totalBeats / bpm) * 60) : 0;
+
+    return { oneCycleTotal, totalBeats, estSeconds, stepCounts, routineReps };
+  }
+
+  function formatMinSec(totalSec) {
+    const m = Math.floor(totalSec / 60);
+    const s = totalSec % 60;
+    return `${m}분 ${String(s).padStart(2, "0")}초`;
+  }
+
+  function evaluateRequirements(st, metrics) {
+    const basicSteps = getBasicSteps();
+    const inputMin = Number(st.durationMin) || 0;
+    const inputSec = Number(st.durationSec) || 0;
+    const manualTotalSec = inputMin * 60 + inputSec;
+    const effectiveSec = Math.max(manualTotalSec, metrics.estSeconds);
+
+    // 서로 다른 기본 스텝 (선택된 스텝 ∪ 구성표에 사용된 스텝)
+    const usedStepIds = new Set([...(st.selectedSteps || []), ...Object.keys(metrics.stepCounts)]);
+    const uniqueStepCount = usedStepIds.size;
+
+    // 선택한 각 스텝 최소 2회 수행 여부
+    const targetStepIds = Array.from(usedStepIds);
+    const underRepeatedSteps = targetStepIds
+      .filter((id) => (metrics.stepCounts[id] || 0) < 2)
+      .map((id) => {
+        const found = basicSteps.find((b) => b.id === id);
+        return found ? found.stepMeta.shortName.split(" (")[0] : id;
+      });
+    const allStepsRepeated2 = targetStepIds.length >= 5 && underRepeatedSteps.length === 0;
+
+    // 응용 동작 고유 개수
+    const appliedSet = new Set();
+    (st.appliedMoves || "")
+      .split(/[,/\n]+/)
+      .map((v) => v.trim())
+      .filter(Boolean)
+      .forEach((v) => appliedSet.add(v));
+    (st.rows || []).forEach((r) => {
+      const v = (r.applied || "").trim();
+      if (v) appliedSet.add(v);
+    });
+
+    // 방향 전환 횟수 (구성표 연속 행 방향 변화)
+    let tableDirChanges = 0;
+    let prevDir = "";
+    (st.rows || []).forEach((r) => {
+      const d = (r.direction || "").trim();
+      if (d) {
+        if (prevDir && d !== prevDir) tableDirChanges += 1;
+        prevDir = d;
+      }
+    });
+    const planTurns = (st.turnPlan || "").trim().length >= 6 ? 1 : 0;
+    const totalTurns = Math.max(tableDirChanges * metrics.routineReps >= 2 && tableDirChanges >= 1 ? tableDirChanges * metrics.routineReps : tableDirChanges, tableDirChanges + (planTurns && tableDirChanges === 1 ? 1 : 0));
+
+    // 서로 다른 대형 & 대형 변화 횟수
+    const formSet = new Set();
+    [st.formStart, st.formMid, st.formEnd]
+      .map((v) => (v || "").trim())
+      .filter(Boolean)
+      .forEach((v) => formSet.add(v));
+
+    let tableFormChanges = 0;
+    let prevForm = "";
+    (st.rows || []).forEach((r) => {
+      const f = (r.formation || "").trim();
+      if (f) {
+        formSet.add(f);
+        if (prevForm && f !== prevForm) tableFormChanges += 1;
+        prevForm = f;
+      }
+    });
+    const presetFormChanges =
+      (st.formStart || "").trim() && (st.formMid || "").trim() && st.formStart.trim() !== st.formMid.trim() ? 1 : 0;
+    const presetFormChanges2 =
+      (st.formMid || "").trim() && (st.formEnd || "").trim() && st.formMid.trim() !== st.formEnd.trim() ? 1 : 0;
+    const formChanges = Math.max(tableFormChanges, presetFormChanges + presetFormChanges2);
+
+    // 시작 동작 & 마무리 동작
+    const startRow = (st.rows || []).find((r) => r.label === "시작");
+    const endRow = (st.rows || []).find((r) => r.label === "마무리");
+    const hasStart = Boolean((st.startMove || "").trim() || (startRow && ((startRow.applied || "").trim() || startRow.stepId)));
+    const hasEnd = Boolean((st.endMove || "").trim() || (endRow && ((endRow.applied || "").trim() || endRow.stepId)));
+    const allPart = Boolean(st.manualChecks && st.manualChecks.allParticipate);
+
+    return [
+      {
+        label: "작품 길이 2분 이상",
+        pass: effectiveSec >= 120,
+        status: effectiveSec > 0 ? `현재 ${formatMinSec(effectiveSec)} (목표: 2분 이상)` : "예상 길이 또는 BPM을 입력해 주세요.",
+        advice: "실제 춤추는 시간이 2분 이상(권장 2~3분)이 되도록 안무 구간이나 반복 횟수를 구성하고 예상 길이를 입력해 보세요."
+      },
+      {
+        label: "기본 스텝 5가지 이상",
+        pass: uniqueStepCount >= 5,
+        status: `현재 ${uniqueStepCount}가지 선택됨 (목표: 5가지 이상)`,
+        advice: `기본 스텝을 ${Math.max(1, 5 - uniqueStepCount)}가지 더 골라 보세요. 모든 모둠원이 정확하게 출 수 있는 스텝을 추천해요!`
+      },
+      {
+        label: "선택한 각 스텝 최소 2회 수행",
+        pass: allStepsRepeated2,
+        status:
+          targetStepIds.length === 0
+            ? "아직 선택한 기본 스텝이 없어요."
+            : underRepeatedSteps.length === 0
+            ? "모든 선택 스텝이 2회 이상 들어가 있어요!"
+            : `2회 미만 스텝: ${underRepeatedSteps.slice(0, 4).join(", ")}${underRepeatedSteps.length > 4 ? " 등" : ""}`,
+        advice:
+          underRepeatedSteps.length > 0
+            ? `작품 구성표에서 '${underRepeatedSteps.slice(0, 3).join(", ")}' 스텝이 각각 최소 2회 이상 나오도록 배치해 보세요.`
+            : "먼저 기본 스텝 5가지 이상을 고르고 구성표에 각 2회 이상 배치해 보세요."
+      },
+      {
+        label: "기본 안무 구간 2회 이상 반복",
+        pass: metrics.routineReps >= 2,
+        status: `현재 ${metrics.routineReps}회 반복 (목표: 2회 이상)`,
+        advice: "기본 안무 구간 반복 횟수를 2회 이상으로 설정해 보세요."
+      },
+      {
+        label: "응용 동작 2가지 이상",
+        pass: appliedSet.size >= 2,
+        status: `현재 ${appliedSet.size}가지 입력됨 (목표: 2가지 이상)`,
+        advice: "손·팔 움직임, 높낮이 변화 등 서로 다른 응용 동작을 2가지 이상 적어 보세요."
+      },
+      {
+        label: "방향 전환 2회 이상",
+        pass: totalTurns >= 2,
+        status: `현재 구성표 방향 전환 ${tableDirChanges}회 (반복 반영 ${totalTurns}회)`,
+        advice: "구성표의 '바라보는 방향'을 정면 → 오른쪽(90°) · 뒤쪽(180°) 등으로 최소 2회 이상 바뀌게 구성해 보세요."
+      },
+      {
+        label: "서로 다른 대형 3가지 이상",
+        pass: formSet.size >= 3,
+        status: `현재 ${formSet.size}가지 대형 (목표: 시작 포함 3가지 이상)`,
+        advice: "시작 대형 · 중간 대형 · 최종 대형에 서로 다른 대형 3가지 이상을 적어 보세요."
+      },
+      {
+        label: "대형 변화 2회 이상",
+        pass: formChanges >= 2,
+        status: `현재 대형 이동 ${formChanges}회 (목표: 2회 이상)`,
+        advice: "제자리 회전이 아닌, 실제로 자리를 이동해 대형을 바꾸는 구간을 최소 2회 이상 넣어 보세요."
+      },
+      {
+        label: "시작 동작 구성",
+        pass: hasStart,
+        status: hasStart ? "모둠만의 시작 동작이 입력되었어요." : "시작 동작을 아직 적지 않았어요.",
+        advice: "모둠원 모두가 함께 시작하는 '모둠만의 시작 동작'을 적어 보세요."
+      },
+      {
+        label: "마무리 동작 구성",
+        pass: hasEnd,
+        status: hasEnd ? "모둠만의 마무리 동작이 입력되었어요." : "마무리 동작을 아직 적지 않았어요.",
+        advice: "작품을 멋지게 끝맺는 '모둠만의 마무리 동작'을 적어 보세요."
+      },
+      {
+        label: "모든 모둠원 참여 (직접 확인)",
+        pass: allPart,
+        status: allPart ? "모둠원 모두가 처음부터 끝까지 참여 확인!" : "아래 체크박스로 직접 확인해 주세요.",
+        advice: "실제 연습에서 어려워하는 친구를 배제하지 않고 모두가 함께 참여하는지 확인한 뒤 체크해 주세요."
+      }
+    ];
+  }
+
+  function renderComposerCalcAndChecks(st) {
+    const metrics = calculateComposerMetrics(st);
+    const oneEl = document.getElementById("calc-one-cycle-beats");
+    const totEl = document.getElementById("calc-total-beats");
+    const estEl = document.getElementById("calc-est-time");
+    if (oneEl) oneEl.textContent = `${metrics.oneCycleTotal}박자`;
+    if (totEl) totEl.textContent = `${metrics.totalBeats}박자 (안무 ${metrics.routineReps}회 반복)`;
+    if (estEl) {
+      estEl.textContent =
+        metrics.estSeconds > 0
+          ? `약 ${formatMinSec(metrics.estSeconds)} (추정치)`
+          : "BPM(60~180)을 입력하면 추정해요";
+    }
+
+    // 선택 스텝별 반복 횟수 뱃지
+    const countEl = document.getElementById("comp-step-counts");
+    if (countEl) {
+      const basicSteps = getBasicSteps();
+      const ids = Array.from(new Set([...(st.selectedSteps || []), ...Object.keys(metrics.stepCounts)]));
+      if (ids.length === 0) {
+        countEl.innerHTML = `<span class="muted-text">위에서 우리 모둠이 쓸 기본 스텝을 5가지 이상 클릭해 보세요.</span>`;
+      } else {
+        countEl.innerHTML = ids
+          .map((id) => {
+            const found = basicSteps.find((b) => b.id === id);
+            const name = found ? found.stepMeta.shortName.split(" (")[0] : id;
+            const cnt = metrics.stepCounts[id] || 0;
+            const ok = cnt >= 2;
+            return `<span class="step-count-pill ${ok ? "ok" : "warn"}">${escapeHtml(name)}: ${cnt}회 ${ok ? "✓" : "(2회↑ 필요)"}</span>`;
+          })
+          .join("");
+      }
+    }
+
+    // 11개 자동 점검 렌더링
+    const checks = evaluateRequirements(st, metrics);
+    const passCount = checks.filter((c) => c.pass).length;
+    const pillEl = document.getElementById("auto-check-score-pill");
+    if (pillEl) pillEl.textContent = `${passCount} / ${checks.length} 충족`;
+
+    const gridEl = document.getElementById("auto-check-grid");
+    if (gridEl) {
+      gridEl.innerHTML = checks
+        .map(
+          (c) => `
+          <div class="auto-check-item ${c.pass ? "pass" : "fail"}">
+            <span class="material-symbols-rounded">${c.pass ? "check_circle" : "error_outline"}</span>
+            <div>
+              <strong>${escapeHtml(c.label)}</strong>
+              <span>${escapeHtml(c.status)}</span>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    const adviceEl = document.getElementById("auto-check-advice");
+    if (adviceEl) {
+      const fails = checks.filter((c) => !c.pass);
+      if (fails.length === 0) {
+        adviceEl.className = "auto-check-advice all-done";
+        adviceEl.innerHTML = `<strong>모든 최소 필수 조건(11개)을 충족했어요!</strong> 이제 실제 음악에 맞춰 천천히 → 원래 속도로 연습하고, 아이패드로 촬영해 동작의 정확성과 표정을 더 멋지게 다듬어 보세요.`;
+      } else {
+        adviceEl.className = "auto-check-advice";
+        adviceEl.innerHTML = `
+          <strong>아직 보완이 필요한 부분 (${fails.length}개):</strong>
+          <ul>
+            ${fails.map((f) => `<li><strong>${escapeHtml(f.label)}:</strong> ${escapeHtml(f.advice)}</li>`).join("")}
+          </ul>
+        `;
+      }
+    }
+  }
+
+  function renderComposerTable(group, st) {
+    const tbody = document.getElementById("composer-table-body");
+    if (!tbody) return;
+    const basicSteps = getBasicSteps();
+
+    const stepOptionsHtml = (selectedId) => {
+      const opts = [`<option value="">-- 스텝 선택 --</option>`];
+      basicSteps.forEach((b) => {
+        const sel = b.id === selectedId ? "selected" : "";
+        opts.push(`<option value="${escapeHtml(b.id)}" ${sel}>${escapeHtml(b.stepMeta.shortName)} (${b.stepMeta.beats}박)</option>`);
+      });
+      return opts.join("");
+    };
+
+    const dirOptionsHtml = (selectedDir) =>
+      DIRECTION_OPTIONS.map((d) => `<option value="${escapeHtml(d)}" ${d === selectedDir ? "selected" : ""}>${escapeHtml(d)}</option>`).join("");
+
+    tbody.innerHTML = (st.rows || [])
+      .map(
+        (row, idx) => `
+        <tr data-row-idx="${idx}">
+          <td><input type="text" data-col="label" value="${escapeHtml(row.label)}" aria-label="순서" /></td>
+          <td><input type="number" min="0" max="64" data-col="beats" value="${escapeHtml(row.beats)}" aria-label="박자" /></td>
+          <td><select data-col="stepId" aria-label="기본 스텝">${stepOptionsHtml(row.stepId)}</select></td>
+          <td><input type="text" data-col="applied" value="${escapeHtml(row.applied)}" placeholder="예: 팔 흔들기" aria-label="응용 동작" /></td>
+          <td><select data-col="direction" aria-label="바라보는 방향">${dirOptionsHtml(row.direction)}</select></td>
+          <td><input type="text" list="formation-preset-list" data-col="formation" value="${escapeHtml(row.formation)}" placeholder="예: 일자/V자" aria-label="대형" /></td>
+          <td><input type="number" min="0" max="20" data-col="repeats" value="${escapeHtml(row.repeats)}" aria-label="반복 횟수" /></td>
+          <td style="text-align:center;">
+            <button class="row-del-btn" type="button" data-del-row="${idx}" title="행 삭제" aria-label="행 삭제">
+              <span class="material-symbols-rounded" style="font-size:18px;">delete</span>
+            </button>
+          </td>
+        </tr>
+      `
+      )
+      .join("");
+
+    tbody.querySelectorAll("input, select").forEach((el) => {
+      const eventName = el.tagName === "SELECT" ? "change" : "input";
+      el.addEventListener(eventName, () => {
+        const tr = el.closest("tr");
+        const rIdx = Number(tr.dataset.rowIdx);
+        const col = el.dataset.col;
+        const latest = loadComposerState(group);
+        if (!latest.rows[rIdx]) return;
+
+        if (col === "beats" || col === "repeats") {
+          latest.rows[rIdx][col] = Number(el.value) || 0;
+        } else {
+          latest.rows[rIdx][col] = el.value;
+        }
+
+        // 스텝을 선택하면 기본 박자 수 자동 반영 & 선택 스텝 목록에 자동 포함
+        if (col === "stepId" && el.value) {
+          const found = basicSteps.find((b) => b.id === el.value);
+          if (found && found.stepMeta) {
+            latest.rows[rIdx].beats = found.stepMeta.beats;
+            const beatsInput = tr.querySelector('[data-col="beats"]');
+            if (beatsInput) beatsInput.value = found.stepMeta.beats;
+            if (!latest.selectedSteps.includes(found.id)) {
+              latest.selectedSteps.push(found.id);
+              renderComposerStepPicker(group, latest);
+              updateResourceBridgeBar();
+              renderResources();
+            }
+          }
+        }
+
+        saveComposerState(group.id, latest);
+        renderComposerCalcAndChecks(latest);
+      });
+    });
+
+    tbody.querySelectorAll("[data-del-row]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const rIdx = Number(btn.dataset.delRow);
+        const latest = loadComposerState(group);
+        if (latest.rows.length <= 2) {
+          showToast("최소 2개 이상의 구간은 남겨 두세요.");
+          return;
+        }
+        latest.rows.splice(rIdx, 1);
+        saveComposerState(group.id, latest);
+        renderComposerTable(group, latest);
+        renderComposerCalcAndChecks(latest);
+      });
+    });
+  }
+
+  function renderComposerStepPicker(group, st) {
+    const picker = document.getElementById("comp-step-picker");
+    if (!picker) return;
+    const basicSteps = getBasicSteps();
+    picker.innerHTML = basicSteps
+      .map((b) => {
+        const active = (st.selectedSteps || []).includes(b.id);
+        const shortLabel = b.stepMeta.shortName.split(" (")[0];
+        return `<button class="step-pick-chip ${active ? "active" : ""}" type="button" data-pick-step="${escapeHtml(b.id)}">${active ? "✓ " : ""}${escapeHtml(shortLabel)}</button>`;
+      })
+      .join("");
+
+    picker.querySelectorAll("[data-pick-step]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        toggleStepInComposer(btn.dataset.pickStep);
+      });
+    });
+  }
+
+  function renderComposerForCurrentGroup() {
+    const group = getCurrentGroupObject();
+    if (!group) return;
+    const st = loadComposerState(group);
+
+    const badgeEl = document.getElementById("composer-group-badge");
+    if (badgeEl) badgeEl.textContent = group.name;
+
+    const fieldMap = {
+      "comp-group-alias": st.alias,
+      "comp-music-title": st.musicTitle,
+      "comp-music-range": st.musicRange,
+      "comp-duration-min": st.durationMin,
+      "comp-duration-sec": st.durationSec,
+      "comp-bpm": st.bpm,
+      "comp-routine-repeats": st.routineRepeats,
+      "comp-applied-moves": st.appliedMoves,
+      "comp-turn-plan": st.turnPlan,
+      "comp-form-start": st.formStart,
+      "comp-form-mid": st.formMid,
+      "comp-form-end": st.formEnd,
+      "comp-start-move": st.startMove,
+      "comp-end-move": st.endMove
+    };
+
+    Object.entries(fieldMap).forEach(([id, val]) => {
+      const el = document.getElementById(id);
+      if (el) el.value = val ?? "";
+    });
+
+    const cbAll = document.getElementById("comp-check-all-participate");
+    const cbPad = document.getElementById("comp-check-no-padding");
+    const cbRhy = document.getElementById("comp-check-rhythm-keep");
+    if (cbAll) cbAll.checked = Boolean(st.manualChecks && st.manualChecks.allParticipate);
+    if (cbPad) cbPad.checked = Boolean(st.manualChecks && st.manualChecks.noPadding);
+    if (cbRhy) cbRhy.checked = Boolean(st.manualChecks && st.manualChecks.rhythmKeep);
+
+    renderComposerStepPicker(group, st);
+    renderComposerTable(group, st);
+    renderComposerCalcAndChecks(st);
+  }
+
+  function initComposer() {
+    const inputBindings = [
+      ["comp-group-alias", "alias"],
+      ["comp-music-title", "musicTitle"],
+      ["comp-music-range", "musicRange"],
+      ["comp-duration-min", "durationMin"],
+      ["comp-duration-sec", "durationSec"],
+      ["comp-bpm", "bpm"],
+      ["comp-routine-repeats", "routineRepeats"],
+      ["comp-applied-moves", "appliedMoves"],
+      ["comp-turn-plan", "turnPlan"],
+      ["comp-form-start", "formStart"],
+      ["comp-form-mid", "formMid"],
+      ["comp-form-end", "formEnd"],
+      ["comp-start-move", "startMove"],
+      ["comp-end-move", "endMove"]
+    ];
+
+    inputBindings.forEach(([elId, key]) => {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      el.addEventListener("input", () => {
+        const group = getCurrentGroupObject();
+        if (!group) return;
+        const st = loadComposerState(group);
+        st[key] = el.value;
+        saveComposerState(group.id, st);
+        renderComposerCalcAndChecks(st);
+      });
+    });
+
+    const manualBindings = [
+      ["comp-check-all-participate", "allParticipate"],
+      ["comp-check-no-padding", "noPadding"],
+      ["comp-check-rhythm-keep", "rhythmKeep"]
+    ];
+    manualBindings.forEach(([elId, key]) => {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      el.addEventListener("change", () => {
+        const group = getCurrentGroupObject();
+        if (!group) return;
+        const st = loadComposerState(group);
+        st.manualChecks[key] = el.checked;
+        saveComposerState(group.id, st);
+        renderComposerCalcAndChecks(st);
+      });
+    });
+
+    const btnSyncBpm = document.getElementById("btn-sync-counter-bpm");
+    if (btnSyncBpm) {
+      btnSyncBpm.addEventListener("click", () => {
+        const slider = document.getElementById("bpm-slider");
+        const bpmInput = document.getElementById("comp-bpm");
+        const group = getCurrentGroupObject();
+        if (!slider || !bpmInput || !group) return;
+        bpmInput.value = slider.value;
+        const st = loadComposerState(group);
+        st.bpm = slider.value;
+        saveComposerState(group.id, st);
+        renderComposerCalcAndChecks(st);
+        showToast(`8박자 카운터 BPM(${slider.value})을 적용했어요!`);
+      });
+    }
+
+    const btnAddRow = document.getElementById("btn-add-section-row");
+    if (btnAddRow) {
+      btnAddRow.addEventListener("click", () => {
+        const group = getCurrentGroupObject();
+        if (!group) return;
+        const st = loadComposerState(group);
+        const coreCount = st.rows.filter((r) => r.label.startsWith("안무")).length;
+        const newRow = {
+          label: `안무 ${coreCount + 1}`,
+          beats: 4,
+          stepId: "",
+          applied: "",
+          direction: "정면 (앞)",
+          formation: "",
+          repeats: 2,
+          isCore: true
+        };
+        const endIdx = st.rows.findIndex((r) => r.label === "마무리");
+        if (endIdx >= 0) {
+          st.rows.splice(endIdx, 0, newRow);
+        } else {
+          st.rows.push(newRow);
+        }
+        saveComposerState(group.id, st);
+        renderComposerTable(group, st);
+        renderComposerCalcAndChecks(st);
+        showToast(`'${newRow.label}' 구간을 추가했어요!`);
+      });
+    }
+
+    const btnCopy = document.getElementById("btn-copy-composer");
+    if (btnCopy) {
+      btnCopy.addEventListener("click", () => {
+        const group = getCurrentGroupObject();
+        if (!group) return;
+        const st = loadComposerState(group);
+        const basicSteps = getBasicSteps();
+        const metrics = calculateComposerMetrics(st);
+        const rowLines = (st.rows || []).map((r) => {
+          const found = basicSteps.find((b) => b.id === r.stepId);
+          const sName = found ? found.stepMeta.shortName.split(" (")[0] : "(미선택)";
+          return `  · ${r.label} | ${r.beats}박×${r.repeats}회 | 스텝: ${sName} | 응용: ${r.applied || "-"} | 방향: ${r.direction} | 대형: ${r.formation || "-"}`;
+        });
+        const text = [
+          `[라인댄스 작품 구성표 - ${st.alias || group.name}]`,
+          `- 음악: ${st.musicTitle || "미정"} (구간: ${st.musicRange || "미정"})`,
+          `- 예상 길이: ${st.durationMin || 0}분 ${st.durationSec || 0}초 / BPM: ${st.bpm || "미입력"} / 안무 반복: ${metrics.routineReps}회`,
+          `- 대형 흐름: ${st.formStart || "미정"} → ${st.formMid || "미정"} → ${st.formEnd || "미정"}`,
+          `- 시작 동작: ${st.startMove || "미정"}`,
+          `- 마무리 동작: ${st.endMove || "미정"}`,
+          `- 작품 구성표:`,
+          ...rowLines
+        ].join("\n");
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            () => showToast("작품 구성표를 복사했어요!"),
+            () => showToast("복사에 실패했어요.")
+          );
+        }
+      });
+    }
+
+    const btnReset = document.getElementById("btn-reset-composer");
+    if (btnReset) {
+      btnReset.addEventListener("click", () => {
+        const group = getCurrentGroupObject();
+        if (!group) return;
+        if (!window.confirm(`${group.name}의 작품 구성표와 선택 스텝을 모두 초기화할까요?`)) return;
+        try {
+          localStorage.removeItem(getComposerStorageKey(group.id));
+        } catch (_) {}
+        renderComposerForCurrentGroup();
+        updateResourceBridgeBar();
+        renderResources();
+        showToast(`${group.name} 작품 구성표를 초기화했어요.`);
+      });
+    }
+
+    renderComposerForCurrentGroup();
+  }
+
   // ================= 초기화 =================
   function init() {
     initNavigation();
     renderHome();
+    renderCriteriaTab();
     initResourceControls();
     initModal();
     initGroups();
+    initComposer();
     initPersonalLog();
     initBeatCounter();
     renderPresentation();
