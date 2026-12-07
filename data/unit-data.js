@@ -124,11 +124,13 @@ window.LINEDANCE_UNIT = {
       zone: "월: 체육관 구역 1 / 목: 건강해짐(교실 2칸 · 양 끝 거울 교대)",
       leader: "12번",
       members: ["12번", "4번", "11번", "14번"],
-      musicTitle: "음악 선정 전",
-      musicUrl: "",
-      musicSource: "",
+      musicTitle: "아메또꼬씨따 (Dame Tu Cosita)",
+      musicUrl: "https://www.youtube.com/watch?v=FzG4uDgje3M",
+      musicSource: "YouTube · Ultra Records (El Chombo)",
+      musicBpm: 110,
+      musicBpmNote: "보통 빠르기 · 기본 스텝을 맞추기 좋은 템포",
       formation: "일렬 → V자",
-      defaultSong: ""
+      defaultSong: "아메또꼬씨따 (Dame Tu Cosita)"
     },
     {
       id: "group-2",
@@ -139,6 +141,8 @@ window.LINEDANCE_UNIT = {
       musicTitle: "강남스타일 (Gangnam Style Dance)",
       musicUrl: "https://www.youtube.com/watch?v=Zfg1-iKDzx8",
       musicSource: "YouTube · DJ Raphi",
+      musicBpm: 132,
+      musicBpmNote: "빠르고 신나는 템포 · 처음엔 110 BPM으로 천천히 연습 추천",
       formation: "V자 (센터 1명)",
       defaultSong: "강남스타일 (Gangnam Style Dance)"
     },
@@ -148,11 +152,13 @@ window.LINEDANCE_UNIT = {
       zone: "월: 체육관 구역 3 / 목: 건강해짐(교실 2칸 · 양 끝 거울 교대)",
       leader: "7번",
       members: ["7번", "5번", "6번", "9번"],
-      musicTitle: "음악 선정 전",
-      musicUrl: "",
-      musicSource: "",
+      musicTitle: "예뻤어 (DAY6)",
+      musicUrl: "https://www.youtube.com/watch?v=Ejc__vhP2U8",
+      musicSource: "YouTube · 웅키 (DAY6)",
+      musicBpm: 84,
+      musicBpmNote: "느리고 부드러운 템포 (원곡 더블타임 168 BPM · 춤 카운트 84 BPM)",
       formation: "2열 교차",
-      defaultSong: ""
+      defaultSong: "예뻤어 (DAY6)"
     },
     {
       id: "group-4",
@@ -163,6 +169,8 @@ window.LINEDANCE_UNIT = {
       musicTitle: "음악 선정 전",
       musicUrl: "",
       musicSource: "",
+      musicBpm: null,
+      musicBpmNote: "",
       formation: "일렬 → 지그재그",
       defaultSong: ""
     },
@@ -172,11 +180,13 @@ window.LINEDANCE_UNIT = {
       zone: "월: 체육관 구역 5 / 목: 건강해짐(교실 2칸 · 양 끝 거울 교대)",
       leader: "20번",
       members: ["20번", "10번", "13번", "16번"],
-      musicTitle: "음악 선정 전",
-      musicUrl: "",
-      musicSource: "",
+      musicTitle: "첫 눈 (EXO)",
+      musicUrl: "https://www.youtube.com/watch?v=mHe3amVvtVo",
+      musicSource: "YouTube · 웅키 (EXO)",
+      musicBpm: 83,
+      musicBpmNote: "느리고 포근한 템포 (원곡 더블타임 166 BPM · 춤 카운트 83 BPM)",
       formation: "자유 대형",
-      defaultSong: ""
+      defaultSong: "첫 눈 (EXO)"
     }
   ],
 
@@ -220,11 +230,11 @@ window.LINEDANCE_UNIT = {
     // - 각 모둠은 자기 차례와 발표 직전(준비 차례)·직후(정리 차례) 모둠을 피해 2개 모둠을 공정하게 관찰합니다.
     orderGroupIds: ["group-1", "group-2", "group-3", "group-4", "group-5"],
     order: [
-      { order: 1, groupName: "1모둠 (4명)", song: "발표 전 확정", formation: "일렬 → V자" },
+      { order: 1, groupName: "1모둠 (4명)", song: "아메또꼬씨따 (Dame Tu Cosita)", formation: "일렬 → V자" },
       { order: 2, groupName: "2모둠 (5명)", song: "강남스타일 (Gangnam Style Dance)", formation: "V자 (센터 1명)" },
-      { order: 3, groupName: "3모둠 (4명)", song: "발표 전 확정", formation: "2열 교차" },
+      { order: 3, groupName: "3모둠 (4명)", song: "예뻤어 (DAY6)", formation: "2열 교차" },
       { order: 4, groupName: "4모둠 (4명)", song: "발표 전 확정", formation: "일렬 → 지그재그" },
-      { order: 5, groupName: "5모둠 (4명)", song: "발표 전 확정", formation: "자유 대형" }
+      { order: 5, groupName: "5모둠 (4명)", song: "첫 눈 (EXO)", formation: "자유 대형" }
     ],
     formations: [
       {

@@ -654,16 +654,52 @@
     if (musicBox) {
       if (group.musicUrl) {
         const sourceText = group.musicSource ? `출처: ${escapeHtml(group.musicSource)}` : "교사 등록 모둠 음악 링크";
+        const bpmValue = Number(group.musicBpm);
+        const bpmHtml = bpmValue
+          ? `
+            <div class="group-music-bpm">
+              <div class="group-music-bpm-text">
+                <span class="material-symbols-rounded">speed</span>
+                <strong>권장 박자: ${bpmValue} BPM</strong>
+                ${group.musicBpmNote ? `<span class="bpm-note">${escapeHtml(group.musicBpmNote)}</span>` : ""}
+              </div>
+              <button class="bpm-sync-btn" type="button" data-sync-bpm="${bpmValue}">
+                <span class="material-symbols-rounded">graphic_eq</span>
+                <span>카운터에 맞추기</span>
+              </button>
+            </div>
+          `
+          : "";
         musicBox.innerHTML = `
-          <div class="group-music-info">
-            <strong><span class="material-symbols-rounded">music_video</span> ${escapeHtml(group.musicTitle || "우리 모둠 발표 음악")}</strong>
-            <p>${sourceText}</p>
+          <div class="group-music-top">
+            <div class="group-music-info">
+              <strong><span class="material-symbols-rounded">music_video</span> ${escapeHtml(group.musicTitle || "우리 모둠 발표 음악")}</strong>
+              <p>${sourceText}</p>
+            </div>
+            <a class="pill-btn accent" href="${escapeHtml(group.musicUrl)}" target="_blank" rel="noopener noreferrer">
+              <span class="material-symbols-rounded">smart_display</span>
+              <span>우리 모둠 음악 열기</span>
+            </a>
           </div>
-          <a class="pill-btn accent" href="${escapeHtml(group.musicUrl)}" target="_blank" rel="noopener noreferrer">
-            <span class="material-symbols-rounded">smart_display</span>
-            <span>우리 모둠 음악 열기</span>
-          </a>
+          ${bpmHtml}
         `;
+        const syncBtn = musicBox.querySelector("[data-sync-bpm]");
+        if (syncBtn) {
+          syncBtn.addEventListener("click", () => {
+            const targetBpm = Number(syncBtn.dataset.syncBpm);
+            const slider = document.getElementById("bpm-slider");
+            const bpmVal = document.getElementById("bpm-value");
+            if (slider && bpmVal && targetBpm) {
+              const clamped = Math.max(70, Math.min(140, targetBpm));
+              slider.value = clamped;
+              bpmVal.textContent = clamped;
+              if (beatTimer) startBeatCounter();
+              showToast(`8박자 카운터를 ${clamped} BPM으로 맞췄어요!`);
+              const counterEl = document.getElementById("beat-counter-card");
+              if (counterEl) counterEl.scrollIntoView({ behavior: "smooth", block: "center" });
+            }
+          });
+        }
       } else {
         musicBox.innerHTML = `
           <div class="group-music-info">
@@ -1059,17 +1095,21 @@
           groupName: g.name,
           song: g.musicTitle || "음악 선정 전",
           musicUrl: g.musicUrl || "",
+          musicBpm: g.musicBpm || null,
           formation: g.formation || "자유 대형"
         }))
       : (pres.order || []);
 
     document.getElementById("presentation-order-body").innerHTML = rows
       .map((row) => {
+        const bpmTag = row.musicBpm
+          ? `<div class="table-music-bpm"><span class="material-symbols-rounded">speed</span><span>${Number(row.musicBpm)} BPM</span></div>`
+          : "";
         const songCell = row.musicUrl
           ? `<a class="table-music-link" href="${escapeHtml(row.musicUrl)}" target="_blank" rel="noopener noreferrer">
                <span class="material-symbols-rounded">smart_display</span>
                <span>${escapeHtml(row.song)}</span>
-             </a>`
+             </a>${bpmTag}`
           : escapeHtml(row.song);
 
         return `
@@ -1946,7 +1986,7 @@
       musicRange: "",
       durationMin: "",
       durationSec: "",
-      bpm: "",
+      bpm: group && group.musicBpm ? String(group.musicBpm) : "",
       routineRepeats: 2,
       selectedSteps: [],
       appliedMoves: "",
