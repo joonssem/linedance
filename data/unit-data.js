@@ -136,11 +136,11 @@ window.LINEDANCE_UNIT = {
       zone: "월: 체육관 구역 2 / 목: 건강해짐(교실 2칸 · 양 끝 거울 교대)",
       leader: "19번",
       members: ["19번", "1번", "3번", "18번", "21번"],
-      musicTitle: "음악 선정 전",
-      musicUrl: "",
-      musicSource: "",
+      musicTitle: "강남스타일 (Gangnam Style Dance)",
+      musicUrl: "https://www.youtube.com/watch?v=Zfg1-iKDzx8",
+      musicSource: "YouTube · DJ Raphi",
       formation: "V자 (센터 1명)",
-      defaultSong: ""
+      defaultSong: "강남스타일 (Gangnam Style Dance)"
     },
     {
       id: "group-3",
@@ -221,7 +221,7 @@ window.LINEDANCE_UNIT = {
     orderGroupIds: ["group-1", "group-2", "group-3", "group-4", "group-5"],
     order: [
       { order: 1, groupName: "1모둠 (4명)", song: "발표 전 확정", formation: "일렬 → V자" },
-      { order: 2, groupName: "2모둠 (5명)", song: "발표 전 확정", formation: "V자 (센터 1명)" },
+      { order: 2, groupName: "2모둠 (5명)", song: "강남스타일 (Gangnam Style Dance)", formation: "V자 (센터 1명)" },
       { order: 3, groupName: "3모둠 (4명)", song: "발표 전 확정", formation: "2열 교차" },
       { order: 4, groupName: "4모둠 (4명)", song: "발표 전 확정", formation: "일렬 → 지그재그" },
       { order: 5, groupName: "5모둠 (4명)", song: "발표 전 확정", formation: "자유 대형" }
