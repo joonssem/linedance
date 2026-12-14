@@ -2001,6 +2001,7 @@
       bpm: group && group.musicBpm ? String(group.musicBpm) : "",
       routineRepeats: 2,
       selectedSteps: [],
+      customSteps: [],
       appliedMoves: "",
       turnPlan: "",
       formStart: "",
@@ -2045,6 +2046,83 @@
     );
   }
 
+  function normalizeCustomSteps(list) {
+    if (!Array.isArray(list)) return [];
+    return list
+      .filter((c) => c && c.id && String(c.name || "").trim())
+      .map((c) => ({
+        id: String(c.id),
+        name: String(c.name).trim(),
+        beats: Math.max(1, Math.min(32, Number(c.beats) || 4))
+      }));
+  }
+
+  function getAllStepsForState(st) {
+    const builtIn = getBasicSteps().map((b) => Object.assign({ isCustom: false }, b));
+    const customs = normalizeCustomSteps(st && st.customSteps).map((c) => ({
+      id: c.id,
+      isCustom: true,
+      stepMeta: {
+        shortName: c.name,
+        beats: c.beats,
+        footOrder: "스파크 영상 등 우리 모둠이 직접 추가한 기본 스텝 (영상을 보며 발 순서를 맞춰 연습해요!)"
+      }
+    }));
+    return [...builtIn, ...customs];
+  }
+
+  function addCustomStepToGroup(name, beats) {
+    const group = getCurrentGroupObject();
+    if (!group) return null;
+    const cleanName = String(name || "").trim();
+    if (!cleanName) {
+      showToast("추가할 스텝 이름을 먼저 적어 주세요! (예: 스파크 파타파타 스텝)");
+      return null;
+    }
+    const cleanBeats = Math.max(1, Math.min(32, Number(beats) || 4));
+    const st = loadComposerState(group);
+    const existing = st.customSteps.find((c) => c.name === cleanName);
+    if (existing) {
+      if (!st.selectedSteps.includes(existing.id)) st.selectedSteps.push(existing.id);
+      saveComposerState(group.id, st);
+      renderComposerForCurrentGroup();
+      updateResourceBridgeBar();
+      showToast(`'${cleanName}' 스텝이 이미 있어 선택해 두었어요!`);
+      return existing;
+    }
+    const newStep = {
+      id: `custom-step-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+      name: cleanName,
+      beats: cleanBeats
+    };
+    st.customSteps.push(newStep);
+    if (!st.selectedSteps.includes(newStep.id)) {
+      st.selectedSteps.push(newStep.id);
+    }
+    saveComposerState(group.id, st);
+    renderComposerForCurrentGroup();
+    updateResourceBridgeBar();
+    showToast(`'${cleanName}' (${cleanBeats}박) 기본 스텝을 추가했어요!`);
+    return newStep;
+  }
+
+  function removeCustomStepFromGroup(stepId) {
+    const group = getCurrentGroupObject();
+    if (!group) return;
+    const st = loadComposerState(group);
+    const target = st.customSteps.find((c) => c.id === stepId);
+    if (!target) return;
+    st.customSteps = st.customSteps.filter((c) => c.id !== stepId);
+    st.selectedSteps = st.selectedSteps.filter((id) => id !== stepId);
+    st.rows.forEach((r) => {
+      if (r.stepId === stepId) r.stepId = "";
+    });
+    saveComposerState(group.id, st);
+    renderComposerForCurrentGroup();
+    updateResourceBridgeBar();
+    showToast(`직접 추가한 '${target.name}' 스텝을 삭제했어요.`);
+  }
+
   function loadComposerState(group) {
     if (!group) return createDefaultComposerState(null);
     try {
@@ -2056,6 +2134,7 @@
         const normalizedRows = rawRows.map((r) => Object.assign({ lyrics: "" }, r));
         return Object.assign(def, parsed, {
           selectedSteps: Array.isArray(parsed.selectedSteps) ? parsed.selectedSteps : [],
+          customSteps: normalizeCustomSteps(parsed.customSteps),
           rows: normalizedRows,
           lyricSheet: normalizeLyricSheetRows(parsed.lyricSheet),
           manualChecks: Object.assign(def.manualChecks, parsed.manualChecks || {})
@@ -2107,9 +2186,9 @@
     const group = getCurrentGroupObject();
     if (!group) return;
     const st = loadComposerState(group);
-    const basicSteps = getBasicSteps();
+    const allSteps = getAllStepsForState(st);
     const names = st.selectedSteps
-      .map((id) => basicSteps.find((b) => b.id === id))
+      .map((id) => allSteps.find((b) => b.id === id))
       .filter(Boolean)
       .map((b) => b.stepMeta.shortName.split(" (")[0]);
 
@@ -2159,7 +2238,7 @@
   }
 
   function evaluateRequirements(st, metrics) {
-    const basicSteps = getBasicSteps();
+    const basicSteps = getAllStepsForState(st);
     const inputMin = Number(st.durationMin) || 0;
     const inputSec = Number(st.durationSec) || 0;
     const manualTotalSec = inputMin * 60 + inputSec;
@@ -2329,7 +2408,7 @@
     // 선택 스텝별 반복 횟수 뱃지
     const countEl = document.getElementById("comp-step-counts");
     if (countEl) {
-      const basicSteps = getBasicSteps();
+      const basicSteps = getAllStepsForState(st);
       const ids = Array.from(new Set([...(st.selectedSteps || []), ...Object.keys(metrics.stepCounts)]));
       if (ids.length === 0) {
         countEl.innerHTML = `<span class="muted-text">위에서 우리 모둠이 쓸 기본 스텝을 5가지 이상 클릭해 보세요.</span>`;
@@ -2390,14 +2469,27 @@
   function renderComposerTable(group, st) {
     const tbody = document.getElementById("composer-table-body");
     if (!tbody) return;
-    const basicSteps = getBasicSteps();
+    const allSteps = getAllStepsForState(st);
+    const builtInSteps = allSteps.filter((b) => !b.isCustom);
+    const customSteps = allSteps.filter((b) => b.isCustom);
 
     const stepOptionsHtml = (selectedId) => {
       const opts = [`<option value="">-- 스텝 선택 --</option>`];
-      basicSteps.forEach((b) => {
+      if (customSteps.length > 0) {
+        opts.push(`<optgroup label="★ 직접 추가한 스텝 (스파크 영상 등)">`);
+        customSteps.forEach((b) => {
+          const sel = b.id === selectedId ? "selected" : "";
+          opts.push(`<option value="${escapeHtml(b.id)}" ${sel}>★ ${escapeHtml(b.stepMeta.shortName)} (${b.stepMeta.beats}박)</option>`);
+        });
+        opts.push(`</optgroup>`);
+      }
+      opts.push(`<optgroup label="자료실 기본 스텝">`);
+      builtInSteps.forEach((b) => {
         const sel = b.id === selectedId ? "selected" : "";
         opts.push(`<option value="${escapeHtml(b.id)}" ${sel}>${escapeHtml(b.stepMeta.shortName)} (${b.stepMeta.beats}박)</option>`);
       });
+      opts.push(`</optgroup>`);
+      opts.push(`<option value="__ADD_CUSTOM__">+ 스파크 등 새 스텝 직접 입력...</option>`);
       return opts.join("");
     };
 
@@ -2434,6 +2526,27 @@
         const latest = loadComposerState(group);
         if (!latest.rows[rIdx]) return;
 
+        // 드롭다운에서 '+ 스파크 등 새 스텝 직접 입력...' 선택 시 즉시 입력받아 추가
+        if (col === "stepId" && el.value === "__ADD_CUSTOM__") {
+          const inputName = window.prompt("스파크 영상 등에서 추가할 기본 스텝 이름을 적어 주세요.\n(예: 스파크 파타파타 스텝, 5-6-7-8 힐터치)");
+          if (!inputName || !inputName.trim()) {
+            el.value = latest.rows[rIdx].stepId || "";
+            return;
+          }
+          const inputBeatsRaw = window.prompt(`'${inputName.trim()}' 스텝의 1회 박자 수를 적어 주세요. (보통 2, 4, 8박자)`, "4");
+          const created = addCustomStepToGroup(inputName.trim(), inputBeatsRaw || 4);
+          if (created) {
+            const refreshed = loadComposerState(group);
+            if (refreshed.rows[rIdx]) {
+              refreshed.rows[rIdx].stepId = created.id;
+              refreshed.rows[rIdx].beats = created.beats;
+              saveComposerState(group.id, refreshed);
+              renderComposerForCurrentGroup();
+            }
+          }
+          return;
+        }
+
         if (col === "beats" || col === "repeats") {
           latest.rows[rIdx][col] = Number(el.value) || 0;
         } else {
@@ -2442,7 +2555,7 @@
 
         // 스텝을 선택하면 기본 박자 수 자동 반영 & 선택 스텝 목록에 자동 포함
         if (col === "stepId" && el.value) {
-          const found = basicSteps.find((b) => b.id === el.value);
+          const found = getAllStepsForState(latest).find((b) => b.id === el.value);
           if (found && found.stepMeta) {
             latest.rows[rIdx].beats = found.stepMeta.beats;
             const beatsInput = tr.querySelector('[data-col="beats"]');
@@ -2481,9 +2594,9 @@
     });
   }
 
-  function getStepShortNameById(stepId) {
+  function getStepShortNameById(stepId, st) {
     if (!stepId) return "";
-    const found = getBasicSteps().find((b) => b.id === stepId);
+    const found = getAllStepsForState(st).find((b) => b.id === stepId);
     return found ? found.stepMeta.shortName.split(" (")[0] : "";
   }
 
@@ -2523,14 +2636,25 @@
           <td><select data-lcol="direction" aria-label="방향">${dirOptionsHtml(row.direction)}</select></td>
           <td><input type="text" list="formation-preset-list" data-lcol="formation" value="${escapeHtml(row.formation)}" placeholder="예: 일자/V자" aria-label="대형" /></td>
           <td style="text-align:center;">
-            <button class="row-del-btn" type="button" data-del-lrow="${idx}" title="가사 구간 삭제" aria-label="가사 구간 삭제">
-              <span class="material-symbols-rounded" style="font-size:18px;">delete</span>
-            </button>
+            <div class="row-action-group">
+              <button class="row-ins-btn" type="button" data-ins-lrow="${idx}" title="바로 아래에 새 구간 삽입" aria-label="바로 아래에 새 구간 삽입">
+                <span class="material-symbols-rounded" style="font-size:17px;">add</span>
+              </button>
+              <button class="row-del-btn" type="button" data-del-lrow="${idx}" title="가사 구간 삭제" aria-label="가사 구간 삭제">
+                <span class="material-symbols-rounded" style="font-size:17px;">delete</span>
+              </button>
+            </div>
           </td>
         </tr>
       `
       )
       .join("");
+
+    const countBadge = document.getElementById("lyric-sheet-row-count");
+    if (countBadge) {
+      const totalSheetBeats = lyricRows.reduce((acc, r) => acc + Math.max(0, Number(r.beats) || 0), 0);
+      countBadge.textContent = `현재 총 ${lyricRows.length}개 구간 · 합계 ${totalSheetBeats}박`;
+    }
 
     tbody.querySelectorAll("input, select").forEach((el) => {
       const eventName = el.tagName === "SELECT" ? "change" : "input";
@@ -2552,7 +2676,7 @@
           const matched = (latest.rows || []).find((r) => (r.label || "").trim() === el.value);
           if (matched) {
             const totalRowBeats = Math.max(0, Number(matched.beats) || 0) * Math.max(1, Number(matched.repeats) || 1);
-            const stepShort = getStepShortNameById(matched.stepId);
+            const stepShort = getStepShortNameById(matched.stepId, latest);
             const fallbackMove =
               matched.label === "시작"
                 ? (latest.startMove || "").trim()
@@ -2577,6 +2701,27 @@
       });
     });
 
+    tbody.querySelectorAll("[data-ins-lrow]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const rIdx = Number(btn.dataset.insLrow);
+        const latest = loadComposerState(group);
+        latest.lyricSheet.splice(rIdx + 1, 0, {
+          part: `구간 ${rIdx + 2}`,
+          timeCue: "",
+          lyrics: "",
+          beats: 8,
+          sectionRef: "",
+          stepText: "",
+          applied: "",
+          direction: "정면 (앞)",
+          formation: ""
+        });
+        saveComposerState(group.id, latest);
+        renderLyricSheetTable(group, latest);
+        showToast("선택한 줄 바로 아래에 새 가사 구간을 넣었어요!");
+      });
+    });
+
     tbody.querySelectorAll("[data-del-lrow]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const rIdx = Number(btn.dataset.delLrow);
@@ -2595,14 +2740,27 @@
   function renderComposerStepPicker(group, st) {
     const picker = document.getElementById("comp-step-picker");
     if (!picker) return;
-    const basicSteps = getBasicSteps();
-    picker.innerHTML = basicSteps
+    const allSteps = getAllStepsForState(st);
+    picker.innerHTML = allSteps
       .map((b) => {
         const active = (st.selectedSteps || []).includes(b.id);
         const shortLabel = b.stepMeta.shortName.split(" (")[0];
+        if (b.isCustom) {
+          return `<button class="step-pick-chip is-custom ${active ? "active" : ""}" type="button" data-pick-step="${escapeHtml(b.id)}">
+            <span>${active ? "✓ " : ""}★ ${escapeHtml(shortLabel)} (${b.stepMeta.beats}박)</span>
+            <span class="custom-step-del" data-del-custom-step="${escapeHtml(b.id)}" title="직접 추가한 스텝 삭제" aria-label="스텝 삭제">×</span>
+          </button>`;
+        }
         return `<button class="step-pick-chip ${active ? "active" : ""}" type="button" data-pick-step="${escapeHtml(b.id)}">${active ? "✓ " : ""}${escapeHtml(shortLabel)}</button>`;
       })
       .join("");
+
+    picker.querySelectorAll("[data-del-custom-step]").forEach((delBtn) => {
+      delBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        removeCustomStepFromGroup(delBtn.dataset.delCustomStep);
+      });
+    });
 
     picker.querySelectorAll("[data-pick-step]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -2751,12 +2909,11 @@
       });
     }
 
-    const btnAddLyricRow = document.getElementById("btn-add-lyric-row");
-    if (btnAddLyricRow) {
-      btnAddLyricRow.addEventListener("click", () => {
-        const group = getCurrentGroupObject();
-        if (!group) return;
-        const st = loadComposerState(group);
+    function appendLyricRows(count) {
+      const group = getCurrentGroupObject();
+      if (!group) return;
+      const st = loadComposerState(group);
+      for (let i = 0; i < count; i += 1) {
         st.lyricSheet.push({
           part: `구간 ${st.lyricSheet.length + 1}`,
           timeCue: "",
@@ -2768,10 +2925,43 @@
           direction: "정면 (앞)",
           formation: ""
         });
-        saveComposerState(group.id, st);
-        renderLyricSheetTable(group, st);
-        showToast("새 가사 구간을 추가했어요!");
+      }
+      saveComposerState(group.id, st);
+      renderLyricSheetTable(group, st);
+      showToast(count > 1 ? `가사 구간 ${count}줄을 한 번에 추가했어요!` : "새 가사 구간을 추가했어요!");
+    }
+
+    const btnAddCustomStep = document.getElementById("btn-add-custom-step");
+    const customStepNameInput = document.getElementById("comp-custom-step-name");
+    const customStepBeatsInput = document.getElementById("comp-custom-step-beats");
+    if (btnAddCustomStep && customStepNameInput) {
+      const handleAddCustom = () => {
+        const created = addCustomStepToGroup(customStepNameInput.value, customStepBeatsInput ? customStepBeatsInput.value : 4);
+        if (created) {
+          customStepNameInput.value = "";
+          if (customStepBeatsInput) customStepBeatsInput.value = "4";
+        }
+      };
+      btnAddCustomStep.addEventListener("click", handleAddCustom);
+      customStepNameInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          handleAddCustom();
+        }
       });
+    }
+
+    const btnAddLyricRow = document.getElementById("btn-add-lyric-row");
+    if (btnAddLyricRow) {
+      btnAddLyricRow.addEventListener("click", () => appendLyricRows(1));
+    }
+    const btnAddLyricRowBottom = document.getElementById("btn-add-lyric-row-bottom");
+    if (btnAddLyricRowBottom) {
+      btnAddLyricRowBottom.addEventListener("click", () => appendLyricRows(1));
+    }
+    const btnAddLyricRowMulti = document.getElementById("btn-add-lyric-row-multi");
+    if (btnAddLyricRowMulti) {
+      btnAddLyricRowMulti.addEventListener("click", () => appendLyricRows(4));
     }
 
     const btnAutoFillLyric = document.getElementById("btn-autofill-lyric-sheet");
@@ -2792,7 +2982,7 @@
           const idx = expanded.length;
           const prev = prevSheet[idx] || {};
           const totalRowBeats = Math.max(0, Number(r.beats) || 0) * Math.max(1, Number(r.repeats) || 1);
-          const stepShort = getStepShortNameById(r.stepId);
+          const stepShort = getStepShortNameById(r.stepId, st);
           const fallbackMove =
             r.label === "시작"
               ? (st.startMove || "").trim()
@@ -2838,7 +3028,7 @@
         const group = getCurrentGroupObject();
         if (!group) return;
         const st = loadComposerState(group);
-        const basicSteps = getBasicSteps();
+        const basicSteps = getAllStepsForState(st);
         const metrics = calculateComposerMetrics(st);
         const rowLines = (st.rows || []).map((r) => {
           const found = basicSteps.find((b) => b.id === r.stepId);
@@ -2957,7 +3147,7 @@
   }
 
   function buildPrintSheetHtml(group, st) {
-    const basicSteps = getBasicSteps();
+    const basicSteps = getAllStepsForState(st);
     const metrics = calculateComposerMetrics(st);
     const checks = evaluateRequirements(st, metrics);
     const passCount = checks.filter((c) => c.pass).length;
@@ -2992,7 +3182,7 @@
       const fallbackRows = [];
       const addFrom2 = (r, partName) => {
         const totalB = Math.max(0, Number(r.beats) || 0) * Math.max(1, Number(r.repeats) || 1);
-        const stepShort = getStepShortNameById(r.stepId);
+        const stepShort = getStepShortNameById(r.stepId, st);
         fallbackRows.push({
           part: partName,
           timeCue: "",
@@ -3233,6 +3423,7 @@
         const rawRows = Array.isArray(parsed.data.rows) && parsed.data.rows.length > 0 ? parsed.data.rows : def.rows;
         const merged = Object.assign(def, parsed.data, {
           selectedSteps: Array.isArray(parsed.data.selectedSteps) ? parsed.data.selectedSteps : [],
+          customSteps: normalizeCustomSteps(parsed.data.customSteps),
           rows: rawRows.map((r) => Object.assign({ lyrics: "" }, r)),
           lyricSheet: normalizeLyricSheetRows(parsed.data.lyricSheet),
           manualChecks: Object.assign(def.manualChecks, parsed.data.manualChecks || {})

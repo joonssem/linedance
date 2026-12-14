@@ -3316,6 +3316,123 @@ html, body {
   flex-wrap: wrap;
 }
 
+.custom-step-adder {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #fff9f2;
+  border: 1.5px dashed #f5b982;
+}
+
+.custom-step-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: #9a3412;
+  white-space: nowrap;
+}
+
+.custom-step-label .material-symbols-rounded {
+  font-size: 19px;
+  color: var(--accent);
+}
+
+.custom-step-adder input[type="text"] {
+  flex: 1 1 210px;
+  min-width: 170px;
+  padding: 7px 11px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  font-size: 0.88rem;
+  background: #ffffff;
+}
+
+.custom-step-beats-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.custom-step-beats-wrap input[type="number"] {
+  width: 58px;
+  padding: 7px 8px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  font-size: 0.88rem;
+  text-align: center;
+  background: #ffffff;
+}
+
+.step-pick-chip.is-custom {
+  border-style: dashed;
+  border-color: #f59e0b;
+  background: #fffbeb;
+  color: #92400e;
+}
+
+.step-pick-chip.is-custom.active {
+  background: #ff7828;
+  border-style: solid;
+  border-color: #e06114;
+  color: #ffffff;
+}
+
+.custom-step-del {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 5px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.14);
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.lyric-sheet-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.row-action-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.row-ins-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid #bce8dd;
+  border-radius: 8px;
+  background: #edfbf7;
+  color: var(--primary-dark);
+  cursor: pointer;
+  transition: background 0.14s ease;
+}
+
+.row-ins-btn:hover {
+  background: var(--primary);
+  color: #ffffff;
+}
+
 .lyric-sheet-table select[data-lcol="sectionRef"] {
   font-weight: 700;
   color: var(--primary-dark);

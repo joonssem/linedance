@@ -510,6 +510,21 @@
                 <button class="text-btn" data-goto-steps="true" type="button">자료실에서 발자국 보며 고르기 →</button>
               </div>
               <div id="comp-step-picker" class="step-picker-chips" role="group" aria-label="기본 스텝 선택"></div>
+              <div class="custom-step-adder">
+                <span class="custom-step-label">
+                  <span class="material-symbols-rounded">add_circle</span>
+                  <span>스파크 영상 스텝 직접 추가:</span>
+                </span>
+                <input id="comp-custom-step-name" type="text" placeholder="예: 스파크 파타파타 스텝, 5-6-7-8 힐터치 등" aria-label="직접 추가할 기본 스텝 이름" />
+                <div class="custom-step-beats-wrap">
+                  <input id="comp-custom-step-beats" type="number" min="1" max="32" value="4" aria-label="스텝 1회 박자" />
+                  <span>박자</span>
+                </div>
+                <button id="btn-add-custom-step" class="pill-btn primary sm" type="button">
+                  <span class="material-symbols-rounded">add</span>
+                  <span>스텝 추가</span>
+                </button>
+              </div>
               <div id="comp-step-counts" class="step-count-summary"></div>
             </div>
 
@@ -680,11 +695,23 @@
                       <th style="min-width:125px;">응용 동작</th>
                       <th style="min-width:112px;">방향</th>
                       <th style="min-width:115px;">대형</th>
-                      <th style="min-width:44px;">삭제</th>
+                      <th style="min-width:72px;">삽입·삭제</th>
                     </tr>
                   </thead>
                   <tbody id="lyric-sheet-table-body"></tbody>
                 </table>
+              </div>
+
+              <div class="lyric-sheet-footer-actions">
+                <button id="btn-add-lyric-row-bottom" class="pill-btn primary sm" type="button">
+                  <span class="material-symbols-rounded">add</span>
+                  <span>가사 구간 1줄 더 추가</span>
+                </button>
+                <button id="btn-add-lyric-row-multi" class="pill-btn ghost sm" type="button">
+                  <span class="material-symbols-rounded">playlist_add</span>
+                  <span>4구간 한 번에 추가</span>
+                </button>
+                <span id="lyric-sheet-row-count" class="muted-text" style="font-size:0.84rem;margin-left:auto;"></span>
               </div>
             </div>
 
