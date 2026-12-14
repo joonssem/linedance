@@ -3291,3 +3291,405 @@ html, body {
     grid-template-columns: 1fr;
   }
 }
+
+/* ============================================================
+ * 4단계: 연습용 종이 안무 시트 출력 & 제출 코드 불러오기
+ * ============================================================ */
+.sheet-export-box {
+  margin-top: 18px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #eefaf7 0%, #fffaf5 100%);
+  border: 1.5px solid #bfe6db;
+}
+
+.sheet-export-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.sheet-export-head .material-symbols-rounded {
+  font-size: 26px;
+  color: var(--primary);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.sheet-export-head strong {
+  display: block;
+  font-size: 1rem;
+  color: var(--text);
+  margin-bottom: 3px;
+}
+
+.sheet-export-head p {
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+.import-modal-dialog {
+  max-width: 620px;
+}
+
+.import-modal-dialog textarea {
+  width: 100%;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  resize: vertical;
+}
+
+.print-preview-dialog {
+  max-width: 1120px;
+  width: 96vw;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.print-preview-header {
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 14px;
+}
+
+.print-preview-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.print-sheet-preview-body {
+  overflow-y: auto;
+  padding: 14px;
+  background: #edf2f1;
+  border-radius: 14px;
+}
+
+/* 실제 인쇄 전용 루트 (화면에서는 숨김) */
+.print-sheet-root {
+  display: none;
+}
+
+/* ================= 초등 5학년 맞춤형 A4 가로 안무 시트 ================= */
+.dance-sheet {
+  background: #ffffff;
+  color: #111827;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 18px 20px;
+  font-family: var(--font-sans);
+  line-height: 1.42;
+}
+
+.ds-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 10px;
+  border-bottom: 2.5px solid #0f766e;
+  margin-bottom: 10px;
+}
+
+.ds-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ds-kicker {
+  font-size: 11px;
+  font-weight: 800;
+  color: #0f766e;
+  letter-spacing: 0.02em;
+}
+
+.ds-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: #0f172a;
+  line-height: 1.2;
+}
+
+.ds-members {
+  font-size: 12.5px;
+  color: #334155;
+  font-weight: 600;
+}
+
+.ds-music-box {
+  background: #f0fdfa;
+  border: 1.5px solid #5eead4;
+  border-radius: 10px;
+  padding: 8px 12px;
+  min-width: 260px;
+  text-align: right;
+}
+
+.ds-music-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 3px;
+}
+
+.ds-music-meta {
+  font-size: 11.5px;
+  color: #334155;
+  font-weight: 600;
+}
+
+.ds-overview-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.ds-overview-card {
+  border: 1.5px solid #cbd5e1;
+  border-radius: 9px;
+  padding: 7px 10px;
+  background: #f8fafc;
+}
+
+.ds-overview-card strong {
+  display: block;
+  font-size: 11px;
+  color: #0f766e;
+  margin-bottom: 2px;
+}
+
+.ds-overview-card span {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.ds-section-title {
+  margin: 12px 0 6px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #0f172a;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ds-section-sub {
+  font-size: 11px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.ds-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.ds-table th {
+  background: #e6f6f2;
+  color: #0f172a;
+  font-weight: 800;
+  text-align: left;
+  padding: 7px 8px;
+  border: 1.5px solid #64748b;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.ds-table td {
+  padding: 7px 8px;
+  border: 1px solid #94a3b8;
+  vertical-align: middle;
+  color: #0f172a;
+}
+
+.ds-table tbody tr:nth-child(even) {
+  background: #f8fafc;
+}
+
+.ds-table tbody tr.ds-row-edge {
+  background: #fffbeb;
+}
+
+.ds-row-label {
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.ds-row-tag {
+  display: inline-block;
+  margin-top: 2px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.ds-row-edge .ds-row-tag {
+  background: #fde68a;
+  color: #92400e;
+}
+
+.ds-lyrics-cell {
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.ds-lyrics-empty {
+  color: #94a3b8;
+  font-weight: 500;
+  font-size: 11.5px;
+}
+
+.ds-beats-main {
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.ds-beats-sub {
+  display: block;
+  font-size: 10.5px;
+  color: #475569;
+  font-weight: 600;
+}
+
+.ds-step-name {
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.ds-check-boxes {
+  text-align: center;
+  font-size: 15px;
+  letter-spacing: 3px;
+  color: #334155;
+  white-space: nowrap;
+}
+
+/* 하단 기본 스텝 발 순서 요약 (치트시트) */
+.ds-steps-cheat {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px 10px;
+  margin-top: 6px;
+}
+
+.ds-step-card {
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 6px 9px;
+  background: #ffffff;
+  break-inside: avoid;
+}
+
+.ds-step-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 2px;
+}
+
+.ds-step-card-head strong {
+  font-size: 12px;
+  color: #0f766e;
+}
+
+.ds-step-card-head span {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #475569;
+  background: #f1f5f9;
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+
+.ds-step-card p {
+  margin: 0;
+  font-size: 11.5px;
+  color: #1e293b;
+  line-height: 1.35;
+}
+
+/* 연습 메모칸 */
+.ds-memo-box {
+  margin-top: 10px;
+  border: 1.5px dashed #94a3b8;
+  border-radius: 9px;
+  padding: 8px 10px;
+  break-inside: avoid;
+}
+
+.ds-memo-box strong {
+  display: block;
+  font-size: 11.5px;
+  color: #334155;
+  margin-bottom: 6px;
+}
+
+.ds-memo-line {
+  height: 20px;
+  border-bottom: 1px dotted #cbd5e1;
+}
+
+/* ================= A4 가로 인쇄 전용 스타일 ================= */
+@page {
+  size: A4 landscape;
+  margin: 10mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .app-shell,
+  .modal-backdrop,
+  .toast {
+    display: none !important;
+  }
+
+  .print-sheet-root {
+    display: block !important;
+    width: 100% !important;
+  }
+
+  .dance-sheet {
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+  }
+
+  .ds-table tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .ds-steps-cheat,
+  .ds-memo-box {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

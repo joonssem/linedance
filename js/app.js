@@ -1997,12 +1997,12 @@
       startMove: "",
       endMove: "",
       rows: [
-        { label: "시작", beats: 8, stepId: "", applied: "", direction: "정면 (앞)", formation: "", repeats: 1, isCore: false },
-        { label: "안무 1", beats: 4, stepId: "", applied: "", direction: "정면 (앞)", formation: "", repeats: 2, isCore: true },
-        { label: "안무 2", beats: 4, stepId: "", applied: "", direction: "정면 (앞)", formation: "", repeats: 2, isCore: true },
-        { label: "안무 3", beats: 4, stepId: "", applied: "", direction: "오른쪽 (90°)", formation: "", repeats: 2, isCore: true },
-        { label: "안무 4", beats: 4, stepId: "", applied: "", direction: "정면 (앞)", formation: "", repeats: 2, isCore: true },
-        { label: "마무리", beats: 8, stepId: "", applied: "", direction: "정면 (앞)", formation: "", repeats: 1, isCore: false }
+        { label: "시작", lyrics: "", beats: 8, stepId: "", applied: "", direction: "정면 (앞)", formation: "", repeats: 1, isCore: false },
+        { label: "안무 1", lyrics: "", beats: 4, stepId: "", applied: "", direction: "정면 (앞)", formation: "", repeats: 2, isCore: true },
+        { label: "안무 2", lyrics: "", beats: 4, stepId: "", applied: "", direction: "정면 (앞)", formation: "", repeats: 2, isCore: true },
+        { label: "안무 3", lyrics: "", beats: 4, stepId: "", applied: "", direction: "오른쪽 (90°)", formation: "", repeats: 2, isCore: true },
+        { label: "안무 4", lyrics: "", beats: 4, stepId: "", applied: "", direction: "정면 (앞)", formation: "", repeats: 2, isCore: true },
+        { label: "마무리", lyrics: "", beats: 8, stepId: "", applied: "", direction: "정면 (앞)", formation: "", repeats: 1, isCore: false }
       ],
       manualChecks: {
         allParticipate: false,
@@ -2019,9 +2019,11 @@
       if (raw) {
         const parsed = JSON.parse(raw);
         const def = createDefaultComposerState(group);
+        const rawRows = Array.isArray(parsed.rows) && parsed.rows.length > 0 ? parsed.rows : def.rows;
+        const normalizedRows = rawRows.map((r) => Object.assign({ lyrics: "" }, r));
         return Object.assign(def, parsed, {
           selectedSteps: Array.isArray(parsed.selectedSteps) ? parsed.selectedSteps : [],
-          rows: Array.isArray(parsed.rows) && parsed.rows.length > 0 ? parsed.rows : def.rows,
+          rows: normalizedRows,
           manualChecks: Object.assign(def.manualChecks, parsed.manualChecks || {})
         });
       }
@@ -2373,6 +2375,7 @@
         (row, idx) => `
         <tr data-row-idx="${idx}">
           <td><input type="text" data-col="label" value="${escapeHtml(row.label)}" aria-label="순서" /></td>
+          <td><input type="text" data-col="lyrics" value="${escapeHtml(row.lyrics || "")}" placeholder="예: 0:15 &quot;첫 소절 가사&quot;" aria-label="가사 또는 시작 신호" /></td>
           <td><input type="number" min="0" max="64" data-col="beats" value="${escapeHtml(row.beats)}" aria-label="박자" /></td>
           <td><select data-col="stepId" aria-label="기본 스텝">${stepOptionsHtml(row.stepId)}</select></td>
           <td><input type="text" data-col="applied" value="${escapeHtml(row.applied)}" placeholder="예: 팔 흔들기" aria-label="응용 동작" /></td>
@@ -2576,6 +2579,7 @@
         const coreCount = st.rows.filter((r) => r.label.startsWith("안무")).length;
         const newRow = {
           label: `안무 ${coreCount + 1}`,
+          lyrics: "",
           beats: 4,
           stepId: "",
           applied: "",
@@ -2608,7 +2612,8 @@
         const rowLines = (st.rows || []).map((r) => {
           const found = basicSteps.find((b) => b.id === r.stepId);
           const sName = found ? found.stepMeta.shortName.split(" (")[0] : "(미선택)";
-          return `  · ${r.label} | ${r.beats}박×${r.repeats}회 | 스텝: ${sName} | 응용: ${r.applied || "-"} | 방향: ${r.direction} | 대형: ${r.formation || "-"}`;
+          const lyricPart = (r.lyrics || "").trim() ? ` | 가사·신호: ${r.lyrics.trim()}` : "";
+          return `  · ${r.label}${lyricPart} | ${r.beats}박×${r.repeats}회 | 스텝: ${sName} | 응용: ${r.applied || "-"} | 방향: ${r.direction} | 대형: ${r.formation || "-"}`;
         });
         const text = [
           `[라인댄스 작품 구성표 - ${st.alias || group.name}]`,
@@ -2649,6 +2654,367 @@
     renderComposerForCurrentGroup();
   }
 
+  // ================= 4단계: 제출 코드 복사·불러오기 & 초등 5학년 A4 연습 시트 인쇄 =================
+  function copyTextRobust(text, onSuccess, onFail) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(onSuccess, () => fallbackCopy(text, onSuccess, onFail));
+    } else {
+      fallbackCopy(text, onSuccess, onFail);
+    }
+  }
+
+  function fallbackCopy(text, onSuccess, onFail) {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      if (ok) onSuccess();
+      else onFail();
+    } catch (_) {
+      onFail();
+    }
+  }
+
+  function encodeUtf8ToBase64(str) {
+    const bytes = new TextEncoder().encode(str);
+    let binary = "";
+    for (let i = 0; i < bytes.length; i += 1) {
+      binary += String.fromCharCode(bytes[i]);
+    }
+    return btoa(binary);
+  }
+
+  function decodeBase64ToUtf8(b64) {
+    const binary = atob(b64);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i += 1) {
+      bytes[i] = binary.charCodeAt(i);
+    }
+    return new TextDecoder().decode(bytes);
+  }
+
+  function encodeComposerShareCode(group, st) {
+    const payload = {
+      v: 2,
+      groupId: group.id,
+      groupName: group.name,
+      data: st
+    };
+    const token = `LD5:${encodeUtf8ToBase64(JSON.stringify(payload))}`;
+    return `[${group.name} 라인댄스 작품 제출 코드]\n${token}`;
+  }
+
+  function decodeComposerShareCode(rawText) {
+    const text = String(rawText || "").trim();
+    const match = text.match(/LD5:([A-Za-z0-9+/=]+)/);
+    if (!match) {
+      throw new Error("올바른 제출 코드(LD5:...)를 찾지 못했습니다.");
+    }
+    const jsonStr = decodeBase64ToUtf8(match[1]);
+    const parsed = JSON.parse(jsonStr);
+    if (!parsed || !parsed.data || typeof parsed.data !== "object") {
+      throw new Error("제출 코드 안의 작품 데이터가 올바르지 않습니다.");
+    }
+    return parsed;
+  }
+
+  function buildPrintSheetHtml(group, st) {
+    const basicSteps = getBasicSteps();
+    const metrics = calculateComposerMetrics(st);
+    const checks = evaluateRequirements(st, metrics);
+    const passCount = checks.filter((c) => c.pass).length;
+
+    const membersText = (group.members || [])
+      .map((m) => (group.leader && m === group.leader ? `★${m}(모둠장)` : m))
+      .join(" · ");
+
+    const musicTitle = (st.musicTitle || group.musicTitle || "음악 미정").trim();
+    const bpmText = st.bpm ? `${st.bpm} BPM` : group.musicBpm ? `${group.musicBpm} BPM` : "BPM 미입력";
+    const rangeText = (st.musicRange || "").trim() || "전체(또는 연습 구간)";
+    const inputSec = (Number(st.durationMin) || 0) * 60 + (Number(st.durationSec) || 0);
+    const timeText = inputSec > 0 ? formatMinSec(inputSec) : metrics.estSeconds > 0 ? `약 ${formatMinSec(metrics.estSeconds)}` : "연습 시 측정";
+
+    const formationFlow = [st.formStart, st.formMid, st.formEnd]
+      .map((v) => (v || "").trim())
+      .filter(Boolean)
+      .join("  →  ") || "시작 대형 → 중간 대형 → 최종 대형 (미입력)";
+
+    let runningBeat = 0;
+    const rowsHtml = (st.rows || [])
+      .map((r) => {
+        const b = Math.max(0, Number(r.beats) || 0);
+        const rep = Math.max(0, Number(r.repeats) || 0);
+        const rowTotal = b * rep;
+        const startBeat = runningBeat + 1;
+        const endBeat = runningBeat + rowTotal;
+        runningBeat = endBeat;
+
+        const isCore = r.isCore !== undefined ? r.isCore : !(r.label === "시작" || r.label === "마무리");
+        const foundStep = basicSteps.find((s) => s.id === r.stepId);
+        const stepName = foundStep ? foundStep.stepMeta.shortName.split(" (")[0] : "—";
+        const lyricsVal = (r.lyrics || "").trim();
+        const lyricsHtml = lyricsVal
+          ? `<span class="ds-lyrics-cell">${escapeHtml(lyricsVal)}</span>`
+          : `<span class="ds-lyrics-empty">(가사·타이밍 적기)</span>`;
+
+        const beatSummary = rowTotal > 0 ? `${b}박 × ${rep}회 = ${rowTotal}박` : `${b}박`;
+        const countRange = rowTotal > 0 ? `${startBeat}~${endBeat}박` : "";
+
+        return `
+          <tr class="${isCore ? "" : "ds-row-edge"}">
+            <td class="ds-row-label">
+              <div>${escapeHtml(r.label || "")}</div>
+              <span class="ds-row-tag">${isCore ? "기본 안무" : "시작·마무리"}</span>
+            </td>
+            <td>${lyricsHtml}</td>
+            <td>
+              <span class="ds-beats-main">${escapeHtml(beatSummary)}</span>
+              ${countRange ? `<span class="ds-beats-sub">카운트 ${escapeHtml(countRange)}</span>` : ""}
+            </td>
+            <td class="ds-step-name">${escapeHtml(stepName)}</td>
+            <td>${escapeHtml((r.applied || "").trim() || "—")}</td>
+            <td style="white-space:nowrap;">${escapeHtml(r.direction || "정면 (앞)")}</td>
+            <td>${escapeHtml((r.formation || "").trim() || "—")}</td>
+            <td class="ds-check-boxes">☐ ☐ ☐</td>
+          </tr>
+        `;
+      })
+      .join("");
+
+    // 선택한 기본 스텝 + 구성표에 쓰인 기본 스텝 발 순서 요약 (치트시트)
+    const usedIds = Array.from(new Set([...(st.selectedSteps || []), ...Object.keys(metrics.stepCounts)]));
+    const cheatCardsHtml = usedIds
+      .map((id) => basicSteps.find((b) => b.id === id))
+      .filter(Boolean)
+      .map((b) => {
+        const shortTitle = b.stepMeta.shortName.split(" (")[0];
+        const cnt = metrics.stepCounts[b.id] || 0;
+        return `
+          <div class="ds-step-card">
+            <div class="ds-step-card-head">
+              <strong>${escapeHtml(shortTitle)}</strong>
+              <span>${escapeHtml(b.stepMeta.beats)}박자 · 총 ${cnt}회</span>
+            </div>
+            <p>${escapeHtml(b.stepMeta.footOrder)}</p>
+          </div>
+        `;
+      })
+      .join("");
+
+    return `
+      <article class="dance-sheet">
+        <header class="ds-header">
+          <div class="ds-title-wrap">
+            <span class="ds-kicker">5학년 체육 라인댄스 프로젝트 · 모둠 연습용 안무 시트 (필수 조건 ${passCount}/${checks.length} 충족)</span>
+            <h2 class="ds-title">${escapeHtml((st.alias || group.name).trim())} 안무 연습 시트</h2>
+            <div class="ds-members">모둠원: ${escapeHtml(membersText || "출석번호 미등록")}</div>
+          </div>
+          <div class="ds-music-box">
+            <div class="ds-music-title">♪ ${escapeHtml(musicTitle)}</div>
+            <div class="ds-music-meta">${escapeHtml(bpmText)} · 구간: ${escapeHtml(rangeText)}</div>
+            <div class="ds-music-meta">예상 길이: ${escapeHtml(timeText)} · 기본 안무 ${metrics.routineReps}회 반복 (총 ${metrics.totalBeats}박)</div>
+          </div>
+        </header>
+
+        <section class="ds-overview-grid">
+          <div class="ds-overview-card">
+            <strong>대형 변화 흐름 (3가지 이상)</strong>
+            <span>${escapeHtml(formationFlow)}</span>
+          </div>
+          <div class="ds-overview-card">
+            <strong>우리 모둠 시작 동작</strong>
+            <span>${escapeHtml((st.startMove || "").trim() || "(미입력)")}</span>
+          </div>
+          <div class="ds-overview-card">
+            <strong>우리 모둠 마무리 동작</strong>
+            <span>${escapeHtml((st.endMove || "").trim() || "(미입력)")}</span>
+          </div>
+        </section>
+
+        <div class="ds-section-title">
+          <span>1. 가사 · 박자 · 동작 순서표 (기본 안무 구간은 총 ${metrics.routineReps}회 반복!)</span>
+          <span class="ds-section-sub">연습 성공할 때마다 오른쪽 ☐에 체크하세요</span>
+        </div>
+        <table class="ds-table">
+          <thead>
+            <tr>
+              <th style="width:9%;">순서</th>
+              <th style="width:19%;">가사 / 시작 신호</th>
+              <th style="width:14%;">박자 · 카운트</th>
+              <th style="width:14%;">기본 스텝</th>
+              <th style="width:15%;">응용 동작</th>
+              <th style="width:10%;">방향</th>
+              <th style="width:11%;">대형</th>
+              <th style="width:8%;text-align:center;">연습</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rowsHtml}
+          </tbody>
+        </table>
+
+        ${
+          cheatCardsHtml
+            ? `
+              <div class="ds-section-title">
+                <span>2. 우리 모둠 기본 스텝 발 순서 한눈에 보기</span>
+                <span class="ds-section-sub">발이 헷갈릴 때 아래 순서를 보고 맞춰 보세요!</span>
+              </div>
+              <div class="ds-steps-cheat">${cheatCardsHtml}</div>
+            `
+            : ""
+        }
+
+        <div class="ds-memo-box">
+          <strong>3. 연습하면서 발견한 고칠 점 · 우리 모둠 약속 메모</strong>
+          <div class="ds-memo-line"></div>
+          <div class="ds-memo-line"></div>
+        </div>
+      </article>
+    `;
+  }
+
+  function openComposerPrintPreview() {
+    const group = getCurrentGroupObject();
+    if (!group) return;
+    const st = loadComposerState(group);
+    const html = buildPrintSheetHtml(group, st);
+
+    const previewBody = document.getElementById("print-sheet-preview-body");
+    const printRoot = document.getElementById("print-sheet-root");
+    const modal = document.getElementById("print-preview-modal");
+    if (previewBody) previewBody.innerHTML = html;
+    if (printRoot) printRoot.innerHTML = html;
+    if (modal) modal.hidden = false;
+  }
+
+  function initComposerPrintAndShare() {
+    const btnExport = document.getElementById("btn-export-composer-code");
+    const btnPrint = document.getElementById("btn-print-composer-sheet");
+    const btnOpenImport = document.getElementById("btn-open-import-code");
+
+    const importModal = document.getElementById("import-code-modal");
+    const importClose = document.getElementById("import-modal-close");
+    const importTextarea = document.getElementById("import-code-textarea");
+    const btnImportAndPrint = document.getElementById("btn-confirm-import-print");
+    const btnImportOnly = document.getElementById("btn-confirm-import-only");
+
+    const printModal = document.getElementById("print-preview-modal");
+    const printClose = document.getElementById("print-preview-close");
+    const btnTriggerPrint = document.getElementById("btn-trigger-print");
+
+    if (btnExport) {
+      btnExport.addEventListener("click", () => {
+        const group = getCurrentGroupObject();
+        if (!group) return;
+        const st = loadComposerState(group);
+        try {
+          const codeText = encodeComposerShareCode(group, st);
+          copyTextRobust(
+            codeText,
+            () => showToast(`${group.name} 제출 코드를 복사했어요! 선생님께 붙여넣어 보내세요.`),
+            () => showToast("복사에 실패했어요. 다시 한 번 눌러 주세요.")
+          );
+        } catch (_) {
+          showToast("제출 코드를 만드는 중 오류가 발생했어요.");
+        }
+      });
+    }
+
+    if (btnPrint) {
+      btnPrint.addEventListener("click", openComposerPrintPreview);
+    }
+
+    if (btnOpenImport && importModal) {
+      btnOpenImport.addEventListener("click", () => {
+        if (importTextarea) importTextarea.value = "";
+        importModal.hidden = false;
+        if (importTextarea) setTimeout(() => importTextarea.focus(), 60);
+      });
+    }
+
+    function applyImportedCode(openPreviewAfter) {
+      if (!importTextarea) return;
+      const raw = importTextarea.value.trim();
+      if (!raw) {
+        showToast("모둠장이 보낸 제출 코드를 먼저 붙여넣어 주세요.");
+        return;
+      }
+      try {
+        const parsed = decodeComposerShareCode(raw);
+        const groups = unit.groups || [];
+        const targetGroup = groups.find((g) => g.id === parsed.groupId) || getCurrentGroupObject();
+        if (!targetGroup) {
+          showToast("모둠 정보를 찾을 수 없습니다.");
+          return;
+        }
+        const def = createDefaultComposerState(targetGroup);
+        const rawRows = Array.isArray(parsed.data.rows) && parsed.data.rows.length > 0 ? parsed.data.rows : def.rows;
+        const merged = Object.assign(def, parsed.data, {
+          selectedSteps: Array.isArray(parsed.data.selectedSteps) ? parsed.data.selectedSteps : [],
+          rows: rawRows.map((r) => Object.assign({ lyrics: "" }, r)),
+          manualChecks: Object.assign(def.manualChecks, parsed.data.manualChecks || {})
+        });
+
+        saveComposerState(targetGroup.id, merged);
+        currentGroupId = targetGroup.id;
+        renderSelectedGroup();
+        if (importModal) importModal.hidden = true;
+        showToast(`${targetGroup.name} 작품 구성표를 성공적으로 불러왔어요!`);
+        if (openPreviewAfter) {
+          openComposerPrintPreview();
+        }
+      } catch (err) {
+        showToast(err && err.message ? err.message : "제출 코드를 읽을 수 없어요. 전체 코드를 다시 복사해 주세요.");
+      }
+    }
+
+    if (btnImportAndPrint) {
+      btnImportAndPrint.addEventListener("click", () => applyImportedCode(true));
+    }
+    if (btnImportOnly) {
+      btnImportOnly.addEventListener("click", () => applyImportedCode(false));
+    }
+
+    if (importClose && importModal) {
+      importClose.addEventListener("click", () => {
+        importModal.hidden = true;
+      });
+      importModal.addEventListener("click", (e) => {
+        if (e.target === importModal) importModal.hidden = true;
+      });
+    }
+
+    if (printClose && printModal) {
+      printClose.addEventListener("click", () => {
+        printModal.hidden = true;
+      });
+      printModal.addEventListener("click", (e) => {
+        if (e.target === printModal) printModal.hidden = true;
+      });
+    }
+
+    if (btnTriggerPrint) {
+      btnTriggerPrint.addEventListener("click", () => {
+        window.print();
+      });
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (importModal && !importModal.hidden) importModal.hidden = true;
+        if (printModal && !printModal.hidden) printModal.hidden = true;
+      }
+    });
+  }
+
   // ================= 초기화 =================
   function init() {
     initNavigation();
@@ -2658,6 +3024,7 @@
     initModal();
     initGroups();
     initComposer();
+    initComposerPrintAndShare();
     initPersonalLog();
     initBeatCounter();
     renderPresentation();
