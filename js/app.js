@@ -1979,6 +1979,18 @@
     return `linedance_v2_composer_${groupId}`;
   }
 
+  function createDefaultLyricSheet() {
+    return [
+      { part: "전주 (시작)", timeCue: "0:00~", lyrics: "", beats: 8, sectionRef: "", stepText: "", applied: "", direction: "정면 (앞)", formation: "" },
+      { part: "1절 앞", timeCue: "", lyrics: "", beats: 16, sectionRef: "", stepText: "", applied: "", direction: "정면 (앞)", formation: "" },
+      { part: "1절 뒤", timeCue: "", lyrics: "", beats: 16, sectionRef: "", stepText: "", applied: "", direction: "정면 (앞)", formation: "" },
+      { part: "후렴 1", timeCue: "", lyrics: "", beats: 16, sectionRef: "", stepText: "", applied: "", direction: "정면 (앞)", formation: "" },
+      { part: "2절", timeCue: "", lyrics: "", beats: 16, sectionRef: "", stepText: "", applied: "", direction: "정면 (앞)", formation: "" },
+      { part: "후렴 2", timeCue: "", lyrics: "", beats: 16, sectionRef: "", stepText: "", applied: "", direction: "정면 (앞)", formation: "" },
+      { part: "마무리 (끝)", timeCue: "", lyrics: "", beats: 8, sectionRef: "", stepText: "", applied: "", direction: "정면 (앞)", formation: "" }
+    ];
+  }
+
   function createDefaultComposerState(group) {
     return {
       alias: group ? group.name : "",
@@ -2004,12 +2016,33 @@
         { label: "안무 4", lyrics: "", beats: 4, stepId: "", applied: "", direction: "정면 (앞)", formation: "", repeats: 2, isCore: true },
         { label: "마무리", lyrics: "", beats: 8, stepId: "", applied: "", direction: "정면 (앞)", formation: "", repeats: 1, isCore: false }
       ],
+      lyricSheet: createDefaultLyricSheet(),
       manualChecks: {
         allParticipate: false,
         noPadding: false,
         rhythmKeep: false
       }
     };
+  }
+
+  function normalizeLyricSheetRows(rows) {
+    if (!Array.isArray(rows) || rows.length === 0) return createDefaultLyricSheet();
+    return rows.map((r) =>
+      Object.assign(
+        {
+          part: "",
+          timeCue: "",
+          lyrics: "",
+          beats: 8,
+          sectionRef: "",
+          stepText: "",
+          applied: "",
+          direction: "정면 (앞)",
+          formation: ""
+        },
+        r
+      )
+    );
   }
 
   function loadComposerState(group) {
@@ -2024,6 +2057,7 @@
         return Object.assign(def, parsed, {
           selectedSteps: Array.isArray(parsed.selectedSteps) ? parsed.selectedSteps : [],
           rows: normalizedRows,
+          lyricSheet: normalizeLyricSheetRows(parsed.lyricSheet),
           manualChecks: Object.assign(def.manualChecks, parsed.manualChecks || {})
         });
       }
@@ -2375,7 +2409,6 @@
         (row, idx) => `
         <tr data-row-idx="${idx}">
           <td><input type="text" data-col="label" value="${escapeHtml(row.label)}" aria-label="순서" /></td>
-          <td><input type="text" data-col="lyrics" value="${escapeHtml(row.lyrics || "")}" placeholder="예: 0:15 &quot;첫 소절 가사&quot;" aria-label="가사 또는 시작 신호" /></td>
           <td><input type="number" min="0" max="64" data-col="beats" value="${escapeHtml(row.beats)}" aria-label="박자" /></td>
           <td><select data-col="stepId" aria-label="기본 스텝">${stepOptionsHtml(row.stepId)}</select></td>
           <td><input type="text" data-col="applied" value="${escapeHtml(row.applied)}" placeholder="예: 팔 흔들기" aria-label="응용 동작" /></td>
@@ -2425,6 +2458,9 @@
 
         saveComposerState(group.id, latest);
         renderComposerCalcAndChecks(latest);
+        if (col === "label") {
+          renderLyricSheetTable(group, latest);
+        }
       });
     });
 
@@ -2439,7 +2475,119 @@
         latest.rows.splice(rIdx, 1);
         saveComposerState(group.id, latest);
         renderComposerTable(group, latest);
+        renderLyricSheetTable(group, latest);
         renderComposerCalcAndChecks(latest);
+      });
+    });
+  }
+
+  function getStepShortNameById(stepId) {
+    if (!stepId) return "";
+    const found = getBasicSteps().find((b) => b.id === stepId);
+    return found ? found.stepMeta.shortName.split(" (")[0] : "";
+  }
+
+  function renderLyricSheetTable(group, st) {
+    const tbody = document.getElementById("lyric-sheet-table-body");
+    if (!tbody) return;
+
+    const sectionLabels = (st.rows || []).map((r) => (r.label || "").trim()).filter(Boolean);
+    const lyricRows = normalizeLyricSheetRows(st.lyricSheet);
+
+    const sectionOptionsHtml = (selectedRef) => {
+      const opts = [`<option value="">-- 안무 선택 --</option>`];
+      sectionLabels.forEach((lbl) => {
+        const sel = lbl === selectedRef ? "selected" : "";
+        opts.push(`<option value="${escapeHtml(lbl)}" ${sel}>${escapeHtml(lbl)}</option>`);
+      });
+      if (selectedRef && !sectionLabels.includes(selectedRef)) {
+        opts.push(`<option value="${escapeHtml(selectedRef)}" selected>${escapeHtml(selectedRef)}</option>`);
+      }
+      return opts.join("");
+    };
+
+    const dirOptionsHtml = (selectedDir) =>
+      DIRECTION_OPTIONS.map((d) => `<option value="${escapeHtml(d)}" ${d === selectedDir ? "selected" : ""}>${escapeHtml(d)}</option>`).join("");
+
+    tbody.innerHTML = lyricRows
+      .map(
+        (row, idx) => `
+        <tr data-lrow-idx="${idx}">
+          <td><input type="text" data-lcol="part" value="${escapeHtml(row.part)}" placeholder="예: 1절/후렴" aria-label="노래 구간" /></td>
+          <td><input type="text" data-lcol="timeCue" value="${escapeHtml(row.timeCue)}" placeholder="0:15~" aria-label="시간" /></td>
+          <td><input type="text" data-lcol="lyrics" value="${escapeHtml(row.lyrics)}" placeholder="예: 첫 소절 가사 적기" aria-label="노래 가사" /></td>
+          <td><input type="number" min="0" max="128" data-lcol="beats" value="${escapeHtml(row.beats)}" aria-label="박자" /></td>
+          <td><select data-lcol="sectionRef" aria-label="넣을 안무 순서">${sectionOptionsHtml(row.sectionRef)}</select></td>
+          <td><input type="text" data-lcol="stepText" value="${escapeHtml(row.stepText)}" placeholder="자동 채움/직접 입력" aria-label="기본 스텝" /></td>
+          <td><input type="text" data-lcol="applied" value="${escapeHtml(row.applied)}" placeholder="예: 팔 흔들기" aria-label="응용 동작" /></td>
+          <td><select data-lcol="direction" aria-label="방향">${dirOptionsHtml(row.direction)}</select></td>
+          <td><input type="text" list="formation-preset-list" data-lcol="formation" value="${escapeHtml(row.formation)}" placeholder="예: 일자/V자" aria-label="대형" /></td>
+          <td style="text-align:center;">
+            <button class="row-del-btn" type="button" data-del-lrow="${idx}" title="가사 구간 삭제" aria-label="가사 구간 삭제">
+              <span class="material-symbols-rounded" style="font-size:18px;">delete</span>
+            </button>
+          </td>
+        </tr>
+      `
+      )
+      .join("");
+
+    tbody.querySelectorAll("input, select").forEach((el) => {
+      const eventName = el.tagName === "SELECT" ? "change" : "input";
+      el.addEventListener(eventName, () => {
+        const tr = el.closest("tr");
+        const rIdx = Number(tr.dataset.lrowIdx);
+        const col = el.dataset.lcol;
+        const latest = loadComposerState(group);
+        if (!latest.lyricSheet[rIdx]) return;
+
+        if (col === "beats") {
+          latest.lyricSheet[rIdx].beats = Number(el.value) || 0;
+        } else {
+          latest.lyricSheet[rIdx][col] = el.value;
+        }
+
+        // 2단계 안무 순서를 고르면 박자·기본 스텝·응용 동작·방향·대형을 자동으로 채워 줌!
+        if (col === "sectionRef" && el.value) {
+          const matched = (latest.rows || []).find((r) => (r.label || "").trim() === el.value);
+          if (matched) {
+            const totalRowBeats = Math.max(0, Number(matched.beats) || 0) * Math.max(1, Number(matched.repeats) || 1);
+            const stepShort = getStepShortNameById(matched.stepId);
+            const fallbackMove =
+              matched.label === "시작"
+                ? (latest.startMove || "").trim()
+                : matched.label === "마무리"
+                ? (latest.endMove || "").trim()
+                : "";
+
+            if (totalRowBeats > 0) latest.lyricSheet[rIdx].beats = totalRowBeats;
+            latest.lyricSheet[rIdx].stepText = stepShort || (matched.label === "시작" ? "시작 동작" : matched.label === "마무리" ? "마무리 동작" : "");
+            latest.lyricSheet[rIdx].applied = (matched.applied || "").trim() || fallbackMove;
+            latest.lyricSheet[rIdx].direction = matched.direction || "정면 (앞)";
+            latest.lyricSheet[rIdx].formation = (matched.formation || "").trim();
+
+            saveComposerState(group.id, latest);
+            renderLyricSheetTable(group, latest);
+            showToast(`'${el.value}' 동작을 자동으로 채웠어요!`);
+            return;
+          }
+        }
+
+        saveComposerState(group.id, latest);
+      });
+    });
+
+    tbody.querySelectorAll("[data-del-lrow]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const rIdx = Number(btn.dataset.delLrow);
+        const latest = loadComposerState(group);
+        if (latest.lyricSheet.length <= 1) {
+          showToast("최소 1개 이상의 가사 구간은 남겨 두세요.");
+          return;
+        }
+        latest.lyricSheet.splice(rIdx, 1);
+        saveComposerState(group.id, latest);
+        renderLyricSheetTable(group, latest);
       });
     });
   }
@@ -2502,6 +2650,7 @@
 
     renderComposerStepPicker(group, st);
     renderComposerTable(group, st);
+    renderLyricSheetTable(group, st);
     renderComposerCalcAndChecks(st);
   }
 
@@ -2596,8 +2745,90 @@
         }
         saveComposerState(group.id, st);
         renderComposerTable(group, st);
+        renderLyricSheetTable(group, st);
         renderComposerCalcAndChecks(st);
         showToast(`'${newRow.label}' 구간을 추가했어요!`);
+      });
+    }
+
+    const btnAddLyricRow = document.getElementById("btn-add-lyric-row");
+    if (btnAddLyricRow) {
+      btnAddLyricRow.addEventListener("click", () => {
+        const group = getCurrentGroupObject();
+        if (!group) return;
+        const st = loadComposerState(group);
+        st.lyricSheet.push({
+          part: `구간 ${st.lyricSheet.length + 1}`,
+          timeCue: "",
+          lyrics: "",
+          beats: 16,
+          sectionRef: "",
+          stepText: "",
+          applied: "",
+          direction: "정면 (앞)",
+          formation: ""
+        });
+        saveComposerState(group.id, st);
+        renderLyricSheetTable(group, st);
+        showToast("새 가사 구간을 추가했어요!");
+      });
+    }
+
+    const btnAutoFillLyric = document.getElementById("btn-autofill-lyric-sheet");
+    if (btnAutoFillLyric) {
+      btnAutoFillLyric.addEventListener("click", () => {
+        const group = getCurrentGroupObject();
+        if (!group) return;
+        const st = loadComposerState(group);
+        const prevSheet = normalizeLyricSheetRows(st.lyricSheet);
+        const reps = Math.max(1, Number(st.routineRepeats) || 2);
+
+        const startRows = (st.rows || []).filter((r) => r.label === "시작");
+        const endRows = (st.rows || []).filter((r) => r.label === "마무리");
+        const coreRows = (st.rows || []).filter((r) => r.label !== "시작" && r.label !== "마무리");
+
+        const expanded = [];
+        const pushFromRow = (r, defaultPart) => {
+          const idx = expanded.length;
+          const prev = prevSheet[idx] || {};
+          const totalRowBeats = Math.max(0, Number(r.beats) || 0) * Math.max(1, Number(r.repeats) || 1);
+          const stepShort = getStepShortNameById(r.stepId);
+          const fallbackMove =
+            r.label === "시작"
+              ? (st.startMove || "").trim()
+              : r.label === "마무리"
+              ? (st.endMove || "").trim()
+              : "";
+          expanded.push({
+            part: (prev.part || "").trim() || defaultPart,
+            timeCue: prev.timeCue || "",
+            lyrics: prev.lyrics || (r.lyrics || ""),
+            beats: totalRowBeats || Number(r.beats) || 8,
+            sectionRef: r.label || "",
+            stepText: stepShort || (r.label === "시작" ? "시작 동작" : r.label === "마무리" ? "마무리 동작" : ""),
+            applied: (r.applied || "").trim() || fallbackMove,
+            direction: r.direction || "정면 (앞)",
+            formation: (r.formation || "").trim()
+          });
+        };
+
+        startRows.forEach((r) => pushFromRow(r, "전주 (시작)"));
+        for (let c = 1; c <= reps; c += 1) {
+          coreRows.forEach((r, i) => {
+            const label = reps > 1 ? `${c}회차-${i + 1}` : `구간 ${i + 1}`;
+            pushFromRow(r, label);
+          });
+        }
+        endRows.forEach((r) => pushFromRow(r, "마무리 (끝)"));
+
+        if (expanded.length === 0) {
+          showToast("2단계 작품 구성표에 먼저 안무를 입력해 주세요.");
+          return;
+        }
+        st.lyricSheet = expanded;
+        saveComposerState(group.id, st);
+        renderLyricSheetTable(group, st);
+        showToast(`2단계 안무(${reps}회 반복)를 가사 시트에 자동 배치했어요! 이제 노래 가사만 적어 보세요.`);
       });
     }
 
@@ -2746,43 +2977,85 @@
       .filter(Boolean)
       .join("  →  ") || "시작 대형 → 중간 대형 → 최종 대형 (미입력)";
 
+    const lyricRows = normalizeLyricSheetRows(st.lyricSheet);
+    const hasCustomLyricSheet = lyricRows.some(
+      (r) => (r.lyrics || "").trim() || (r.sectionRef || "").trim() || (r.stepText || "").trim() || (r.applied || "").trim()
+    );
+
+    // 4단계 가사·박자 시트가 작성되었으면 그대로 사용, 아직 비어 있으면 2단계 구성표를 자동 확장해 빈 종이 방지
+    let sheetRowsToPrint = lyricRows;
+    if (!hasCustomLyricSheet) {
+      const reps = Math.max(1, Number(st.routineRepeats) || 2);
+      const startRows = (st.rows || []).filter((r) => r.label === "시작");
+      const endRows = (st.rows || []).filter((r) => r.label === "마무리");
+      const coreRows = (st.rows || []).filter((r) => r.label !== "시작" && r.label !== "마무리");
+      const fallbackRows = [];
+      const addFrom2 = (r, partName) => {
+        const totalB = Math.max(0, Number(r.beats) || 0) * Math.max(1, Number(r.repeats) || 1);
+        const stepShort = getStepShortNameById(r.stepId);
+        fallbackRows.push({
+          part: partName,
+          timeCue: "",
+          lyrics: (r.lyrics || "").trim(),
+          beats: totalB || Number(r.beats) || 8,
+          sectionRef: r.label || "",
+          stepText: stepShort || (r.label === "시작" ? "시작 동작" : r.label === "마무리" ? "마무리 동작" : ""),
+          applied: (r.applied || "").trim(),
+          direction: r.direction || "정면 (앞)",
+          formation: (r.formation || "").trim()
+        });
+      };
+      startRows.forEach((r) => addFrom2(r, "전주 (시작)"));
+      for (let c = 1; c <= reps; c += 1) {
+        coreRows.forEach((r, i) => addFrom2(r, reps > 1 ? `${c}회차-${i + 1}` : `구간 ${i + 1}`));
+      }
+      endRows.forEach((r) => addFrom2(r, "마무리 (끝)"));
+      if (fallbackRows.length > 0) sheetRowsToPrint = fallbackRows;
+    }
+
     let runningBeat = 0;
-    const rowsHtml = (st.rows || [])
+    const rowsHtml = sheetRowsToPrint
       .map((r) => {
         const b = Math.max(0, Number(r.beats) || 0);
-        const rep = Math.max(0, Number(r.repeats) || 0);
-        const rowTotal = b * rep;
         const startBeat = runningBeat + 1;
-        const endBeat = runningBeat + rowTotal;
+        const endBeat = runningBeat + b;
         runningBeat = endBeat;
 
-        const isCore = r.isCore !== undefined ? r.isCore : !(r.label === "시작" || r.label === "마무리");
-        const foundStep = basicSteps.find((s) => s.id === r.stepId);
-        const stepName = foundStep ? foundStep.stepMeta.shortName.split(" (")[0] : "—";
+        const partStr = (r.part || "").trim();
+        const isEdge =
+          partStr.includes("전주") ||
+          partStr.includes("시작") ||
+          partStr.includes("마무리") ||
+          r.sectionRef === "시작" ||
+          r.sectionRef === "마무리";
+
         const lyricsVal = (r.lyrics || "").trim();
         const lyricsHtml = lyricsVal
           ? `<span class="ds-lyrics-cell">${escapeHtml(lyricsVal)}</span>`
-          : `<span class="ds-lyrics-empty">(가사·타이밍 적기)</span>`;
+          : `<span class="ds-lyrics-empty">(가사 직접 적기)</span>`;
 
-        const beatSummary = rowTotal > 0 ? `${b}박 × ${rep}회 = ${rowTotal}박` : `${b}박`;
-        const countRange = rowTotal > 0 ? `${startBeat}~${endBeat}박` : "";
+        const countRange = b > 0 ? `${startBeat}~${endBeat}박` : "";
+        const seqBadgeHtml = (r.sectionRef || "").trim()
+          ? `<span class="ds-seq-badge">${escapeHtml(r.sectionRef.trim())}</span>`
+          : `<span class="ds-lyrics-empty">—</span>`;
 
         return `
-          <tr class="${isCore ? "" : "ds-row-edge"}">
+          <tr class="${isEdge ? "ds-row-edge" : ""}">
             <td class="ds-row-label">
-              <div>${escapeHtml(r.label || "")}</div>
-              <span class="ds-row-tag">${isCore ? "기본 안무" : "시작·마무리"}</span>
+              <div>${escapeHtml(partStr || "구간")}</div>
+              ${(r.timeCue || "").trim() ? `<span class="ds-part-time">${escapeHtml(r.timeCue.trim())}</span>` : ""}
             </td>
             <td>${lyricsHtml}</td>
             <td>
-              <span class="ds-beats-main">${escapeHtml(beatSummary)}</span>
-              ${countRange ? `<span class="ds-beats-sub">카운트 ${escapeHtml(countRange)}</span>` : ""}
+              <span class="ds-beats-main">${b > 0 ? `${b}박` : "—"}</span>
+              ${countRange ? `<span class="ds-beats-sub">${escapeHtml(countRange)}</span>` : ""}
             </td>
-            <td class="ds-step-name">${escapeHtml(stepName)}</td>
+            <td>${seqBadgeHtml}</td>
+            <td class="ds-step-name">${escapeHtml((r.stepText || "").trim() || "—")}</td>
             <td>${escapeHtml((r.applied || "").trim() || "—")}</td>
             <td style="white-space:nowrap;">${escapeHtml(r.direction || "정면 (앞)")}</td>
             <td>${escapeHtml((r.formation || "").trim() || "—")}</td>
-            <td class="ds-check-boxes">☐ ☐ ☐</td>
+            <td class="ds-check-boxes">☐☐☐</td>
           </tr>
         `;
       })
@@ -2839,20 +3112,21 @@
         </section>
 
         <div class="ds-section-title">
-          <span>1. 가사 · 박자 · 동작 순서표 (기본 안무 구간은 총 ${metrics.routineReps}회 반복!)</span>
-          <span class="ds-section-sub">연습 성공할 때마다 오른쪽 ☐에 체크하세요</span>
+          <span>1. 가사 · 박자 실전 안무 시트 (노래를 들으며 가사와 박자에 맞춰 춰요!)</span>
+          <span class="ds-section-sub">연습 성공할 때마다 오른쪽 ☐에 체크하세요 (총 ${runningBeat}박)</span>
         </div>
         <table class="ds-table">
           <thead>
             <tr>
-              <th style="width:9%;">순서</th>
-              <th style="width:19%;">가사 / 시작 신호</th>
-              <th style="width:14%;">박자 · 카운트</th>
-              <th style="width:14%;">기본 스텝</th>
-              <th style="width:15%;">응용 동작</th>
+              <th style="width:10%;">노래 구간</th>
+              <th style="width:18%;">노래 가사 (신호)</th>
+              <th style="width:9%;">박자</th>
+              <th style="width:8%;">순서</th>
+              <th style="width:13%;">기본 스텝</th>
+              <th style="width:14%;">응용 동작</th>
               <th style="width:10%;">방향</th>
               <th style="width:11%;">대형</th>
-              <th style="width:8%;text-align:center;">연습</th>
+              <th style="width:7%;text-align:center;">연습</th>
             </tr>
           </thead>
           <tbody>
@@ -2960,6 +3234,7 @@
         const merged = Object.assign(def, parsed.data, {
           selectedSteps: Array.isArray(parsed.data.selectedSteps) ? parsed.data.selectedSteps : [],
           rows: rawRows.map((r) => Object.assign({ lyrics: "" }, r)),
+          lyricSheet: normalizeLyricSheetRows(parsed.data.lyricSheet),
           manualChecks: Object.assign(def.manualChecks, parsed.data.manualChecks || {})
         });
 

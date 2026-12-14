@@ -563,8 +563,8 @@
             <!-- 2단계: 작품 구성표 -->
             <div class="composer-table-head">
               <div>
-                <h3>2단계. 작품 구성표 작성하기 (가사 · 박자 · 동작)</h3>
-                <p class="muted-text">기본 스텝을 고르면 1회 박자가 자동으로 들어가요. <strong>'가사 / 시작 신호'</strong> 칸에 노래 첫 소절이나 시간(예: 0:15 "Baby~")을 적어 두면 종이 시트로 출력해 연습하기 딱 좋아요!</p>
+                <h3>2단계. 작품 구성표 작성하기</h3>
+                <p class="muted-text">기본 스텝을 고르면 1회 기본 박자가 자동으로 들어가요. 여기에서 만든 안무 순서(안무 1, 안무 2...)는 아래 <strong>4단계 가사·박자 시트</strong>에서 버튼 하나로 불러와 넣을 수 있어요!</p>
               </div>
               <button id="btn-add-section-row" class="pill-btn primary" type="button">
                 <span class="material-symbols-rounded">add</span>
@@ -572,23 +572,17 @@
               </button>
             </div>
 
-            <div class="lyrics-student-tip" role="note">
-              <span class="material-symbols-rounded">lightbulb</span>
-              <span><strong>가사 적기 꿀팁:</strong> 긴 가사를 다 적을 필요 없어요! 그 동작이 시작되는 <strong>첫 단어 2~3개</strong>나 <strong>시간</strong>만 짧게 적어 보세요. (예: <code>0:00 전주 끝</code>, <code>0:18 "Baby, baby~"</code>, <code>후렴 시작</code>)</span>
-            </div>
-
             <div class="table-wrap composer-table-wrap">
               <table class="composer-table">
                 <thead>
                   <tr>
                     <th style="min-width:86px;">순서</th>
-                    <th style="min-width:175px;">가사 / 시작 신호</th>
-                    <th style="min-width:86px;">박자(1회)</th>
-                    <th style="min-width:170px;">기본 스텝</th>
-                    <th style="min-width:135px;">응용 동작</th>
-                    <th style="min-width:116px;">바라보는 방향</th>
-                    <th style="min-width:126px;">대형</th>
-                    <th style="min-width:72px;">반복 횟수</th>
+                    <th style="min-width:96px;">박자(1회)</th>
+                    <th style="min-width:175px;">기본 스텝</th>
+                    <th style="min-width:140px;">응용 동작</th>
+                    <th style="min-width:118px;">바라보는 방향</th>
+                    <th style="min-width:130px;">대형</th>
+                    <th style="min-width:74px;">반복 횟수</th>
                     <th style="min-width:48px;">삭제</th>
                   </tr>
                 </thead>
@@ -649,13 +643,58 @@
               <div id="auto-check-advice" class="auto-check-advice"></div>
             </div>
 
-            <!-- 4단계: 종이 안무 시트 출력 & 선생님께 제출 -->
+            <!-- 4단계: 가사 · 박자 기준 실전 안무 시트 작성 & 종이 출력 -->
+            <div class="lyric-sheet-section">
+              <div class="composer-table-head" style="margin-top: 22px;">
+                <div>
+                  <h3><span class="material-symbols-rounded" style="vertical-align:-4px;color:var(--primary);">queue_music</span> 4단계. 가사 · 박자 실전 안무 시트 만들기 (종이 출력용)</h3>
+                  <p class="muted-text">노래가 흘러가는 순서(<strong>전주 → 1절 → 후렴 → 2절 → 마무리</strong>)에 맞춰 <strong>가사와 박자</strong>를 적고, 2단계에서 만든 <strong>안무 순서</strong>를 고르면 기본 스텝·응용 동작·방향·대형이 자동으로 채워져요!</p>
+                </div>
+                <div class="lyric-sheet-head-btns">
+                  <button id="btn-autofill-lyric-sheet" class="pill-btn ghost sm" type="button" title="2단계 안무 순서를 반복 횟수만큼 자동으로 채웁니다">
+                    <span class="material-symbols-rounded">auto_fix_high</span>
+                    <span>2단계 안무 자동 배치</span>
+                  </button>
+                  <button id="btn-add-lyric-row" class="pill-btn primary sm" type="button">
+                    <span class="material-symbols-rounded">add</span>
+                    <span>가사 구간 추가</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="lyrics-student-tip" role="note">
+                <span class="material-symbols-rounded">lightbulb</span>
+                <span><strong>초등 5학년 쉬운 작성법:</strong> ① <strong>노래 가사(첫 소절)</strong>와 <strong>박자</strong>를 적고 → ② <strong>[넣을 안무 순서]</strong>에서 <code>안무 1</code>, <code>안무 2</code> 등을 고르면 기본 스텝·방향·대형이 자동으로 들어가요! (직접 고쳐 쓸 수도 있어요)</span>
+              </div>
+
+              <div class="table-wrap composer-table-wrap">
+                <table class="composer-table lyric-sheet-table">
+                  <thead>
+                    <tr>
+                      <th style="min-width:92px;">노래 구간</th>
+                      <th style="min-width:76px;">시간</th>
+                      <th style="min-width:175px;">노래 가사 (핵심 소절)</th>
+                      <th style="min-width:70px;">박자</th>
+                      <th style="min-width:118px;">넣을 안무 순서</th>
+                      <th style="min-width:130px;">기본 스텝</th>
+                      <th style="min-width:125px;">응용 동작</th>
+                      <th style="min-width:112px;">방향</th>
+                      <th style="min-width:115px;">대형</th>
+                      <th style="min-width:44px;">삭제</th>
+                    </tr>
+                  </thead>
+                  <tbody id="lyric-sheet-table-body"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- 5단계: 종이 안무 시트 출력 & 선생님께 제출 -->
             <div class="sheet-export-box">
               <div class="sheet-export-head">
                 <span class="material-symbols-rounded">print</span>
                 <div>
-                  <strong>4단계. 종이 연습 시트 받기 — 모둠장 따라 하기 안내</strong>
-                  <p class="muted-text">11개 필수 조건을 다 채웠다면, 아래 <strong>3단계 순서</strong>대로 선생님께 보내 보세요! 선생님이 우리 모둠원 모두에게 <strong>A4 종이 연습 시트</strong>로 출력해 나눠 줘요.</p>
+                  <strong>5단계. 완성한 가사·박자 시트 종이로 받기 — 모둠장 따라 하기</strong>
+                  <p class="muted-text">4단계 가사·박자 시트를 완성했다면 아래 <strong>3단계 순서</strong>대로 선생님께 보내세요! 선생님이 우리 모둠원 모두에게 <strong>A4 종이 연습 시트</strong>로 출력해 나눠 줘요.</p>
                 </div>
               </div>
 
@@ -663,8 +702,8 @@
                 <li class="sheet-guide-step">
                   <span class="sheet-guide-num">1</span>
                   <div>
-                    <strong>가사 · 시작 신호 적기</strong>
-                    <p>위 구성표의 <em>가사 / 시작 신호</em> 칸에 동작이 시작되는 첫 소절이나 시간을 짧게 적어요. (미리보기로 확인해 볼 수 있어요!)</p>
+                    <strong>가사 · 박자 시트 확인하기</strong>
+                    <p>위 4단계 표에 노래 가사·박자별로 안무 순서와 동작이 잘 들어갔는지 <strong>[종이 시트 미리보기]</strong>로 확인해요.</p>
                   </div>
                 </li>
                 <li class="sheet-guide-step">
@@ -678,7 +717,7 @@
                   <span class="sheet-guide-num">3</span>
                   <div>
                     <strong>선생님께 붙여넣어 보내기</strong>
-                    <p>선생님이 안내한 제출 공간에 <strong>길게 눌러 [붙여넣기]</strong>로 보내세요. 이상한 영어 글자(<code>LD5:...</code>)가 보여도 정상이에요! 지우지 말고 그대로 보내세요.</p>
+                    <p>선생님이 안내한 제출 공간에 <strong>길게 눌러 [붙여넣기]</strong>로 보내세요. 영어 글자(<code>LD5:...</code>)가 보여도 정상이에요! 지우지 말고 그대로 보내세요.</p>
                   </div>
                 </li>
               </ol>
