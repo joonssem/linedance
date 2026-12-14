@@ -3328,6 +3328,122 @@ html, body {
   font-size: 0.88rem;
 }
 
+.lyrics-student-tip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  margin-bottom: 10px;
+  border-radius: 12px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #78350f;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.lyrics-student-tip .material-symbols-rounded {
+  color: #d97706;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.lyrics-student-tip code {
+  background: #fef3c7;
+  padding: 1px 5px;
+  border-radius: 5px;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.sheet-guide-steps {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.sheet-guide-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: #ffffff;
+  border: 1.5px solid #d5ece5;
+  border-radius: 13px;
+  padding: 11px 12px;
+}
+
+.sheet-guide-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.sheet-guide-step strong {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--text);
+  margin-bottom: 3px;
+}
+
+.sheet-guide-step p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.42;
+}
+
+.sheet-guide-step code {
+  background: #f1f5f9;
+  padding: 1px 4px;
+  border-radius: 4px;
+  font-size: 0.78rem;
+  color: #0f766e;
+  font-weight: 700;
+}
+
+.sheet-teacher-row {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed #b7dfd4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sheet-teacher-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.sheet-teacher-label .material-symbols-rounded {
+  font-size: 18px;
+  color: var(--primary);
+}
+
+@media (max-width: 900px) {
+  .sheet-guide-steps {
+    grid-template-columns: 1fr;
+  }
+}
+
 .import-modal-dialog {
   max-width: 620px;
 }

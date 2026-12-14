@@ -572,6 +572,11 @@
               </button>
             </div>
 
+            <div class="lyrics-student-tip" role="note">
+              <span class="material-symbols-rounded">lightbulb</span>
+              <span><strong>가사 적기 꿀팁:</strong> 긴 가사를 다 적을 필요 없어요! 그 동작이 시작되는 <strong>첫 단어 2~3개</strong>나 <strong>시간</strong>만 짧게 적어 보세요. (예: <code>0:00 전주 끝</code>, <code>0:18 "Baby, baby~"</code>, <code>후렴 시작</code>)</span>
+            </div>
+
             <div class="table-wrap composer-table-wrap">
               <table class="composer-table">
                 <thead>
@@ -649,22 +654,54 @@
               <div class="sheet-export-head">
                 <span class="material-symbols-rounded">print</span>
                 <div>
-                  <strong>4단계. 연습용 종이 안무 시트 만들기 &amp; 선생님께 제출</strong>
-                  <p class="muted-text">모둠장이 <strong>[선생님께 제출 코드 복사]</strong>를 눌러 보내면, 선생님이 PC에서 불러와 모둠원 모두에게 <strong>A4 연습 시트</strong>로 출력해 나눠 줄 수 있어요!</p>
+                  <strong>4단계. 종이 연습 시트 받기 — 모둠장 따라 하기 안내</strong>
+                  <p class="muted-text">11개 필수 조건을 다 채웠다면, 아래 <strong>3단계 순서</strong>대로 선생님께 보내 보세요! 선생님이 우리 모둠원 모두에게 <strong>A4 종이 연습 시트</strong>로 출력해 나눠 줘요.</p>
                 </div>
               </div>
+
+              <ol class="sheet-guide-steps">
+                <li class="sheet-guide-step">
+                  <span class="sheet-guide-num">1</span>
+                  <div>
+                    <strong>가사 · 시작 신호 적기</strong>
+                    <p>위 구성표의 <em>가사 / 시작 신호</em> 칸에 동작이 시작되는 첫 소절이나 시간을 짧게 적어요. (미리보기로 확인해 볼 수 있어요!)</p>
+                  </div>
+                </li>
+                <li class="sheet-guide-step">
+                  <span class="sheet-guide-num">2</span>
+                  <div>
+                    <strong>제출 코드 복사 버튼 누르기</strong>
+                    <p>아래 주황색 <strong>[선생님께 제출 코드 복사]</strong> 버튼을 한 번 눌러요. 화면 아래에 <em>"복사했어요!"</em> 알림이 뜨면 성공이에요.</p>
+                  </div>
+                </li>
+                <li class="sheet-guide-step">
+                  <span class="sheet-guide-num">3</span>
+                  <div>
+                    <strong>선생님께 붙여넣어 보내기</strong>
+                    <p>선생님이 안내한 제출 공간에 <strong>길게 눌러 [붙여넣기]</strong>로 보내세요. 이상한 영어 글자(<code>LD5:...</code>)가 보여도 정상이에요! 지우지 말고 그대로 보내세요.</p>
+                  </div>
+                </li>
+              </ol>
+
               <div class="card-actions" style="margin-top: 12px;">
                 <button id="btn-export-composer-code" class="pill-btn accent" type="button">
                   <span class="material-symbols-rounded">share</span>
                   <span>선생님께 제출 코드 복사 (모둠장)</span>
                 </button>
                 <button id="btn-print-composer-sheet" class="pill-btn primary" type="button">
-                  <span class="material-symbols-rounded">print</span>
-                  <span>연습용 안무 시트 미리보기 · 인쇄</span>
+                  <span class="material-symbols-rounded">visibility</span>
+                  <span>우리 모둠 종이 시트 미리보기</span>
                 </button>
-                <button id="btn-open-import-code" class="pill-btn ghost" type="button">
+              </div>
+
+              <div class="sheet-teacher-row">
+                <span class="sheet-teacher-label">
+                  <span class="material-symbols-rounded">school</span>
+                  <span>선생님 전용 (교사 PC 출력용)</span>
+                </span>
+                <button id="btn-open-import-code" class="pill-btn ghost sm" type="button">
                   <span class="material-symbols-rounded">download</span>
-                  <span>제출 코드 불러오기 (선생님용)</span>
+                  <span>제출 코드 불러오기</span>
                 </button>
               </div>
             </div>
