@@ -124,13 +124,13 @@ window.LINEDANCE_UNIT = {
       zone: "월: 체육관 구역 1 / 목: 건강해짐(교실 2칸 · 양 끝 거울 교대)",
       leader: "12번",
       members: ["12번", "4번", "11번", "14번"],
-      musicTitle: "아메또꼬씨따 (Dame Tu Cosita)",
-      musicUrl: "https://www.youtube.com/watch?v=FzG4uDgje3M",
-      musicSource: "YouTube · Ultra Records (El Chombo)",
-      musicBpm: 110,
-      musicBpmNote: "보통 빠르기 · 기본 스텝을 맞추기 좋은 템포",
+      musicTitle: "My Name Is (D Billions)",
+      musicUrl: "https://www.youtube.com/watch?v=pifBpLAun6U",
+      musicSource: "YouTube · D Billions Kids Songs",
+      musicBpm: 128,
+      musicBpmNote: "빠르고 신나는 템포 · 처음엔 110 BPM으로 천천히 연습 추천",
       formation: "일렬 → V자",
-      defaultSong: "아메또꼬씨따 (Dame Tu Cosita)"
+      defaultSong: "My Name Is (D Billions)"
     },
     {
       id: "group-2",
@@ -138,13 +138,13 @@ window.LINEDANCE_UNIT = {
       zone: "월: 체육관 구역 2 / 목: 건강해짐(교실 2칸 · 양 끝 거울 교대)",
       leader: "19번",
       members: ["19번", "1번", "3번", "18번", "21번"],
-      musicTitle: "강남스타일 (Gangnam Style Dance)",
-      musicUrl: "https://www.youtube.com/watch?v=Zfg1-iKDzx8",
-      musicSource: "YouTube · DJ Raphi",
-      musicBpm: 132,
-      musicBpmNote: "빠르고 신나는 템포 · 처음엔 110 BPM으로 천천히 연습 추천",
+      musicTitle: "소문의 낙원 (AKMU)",
+      musicUrl: "https://www.youtube.com/watch?v=D54StAZFUrc",
+      musicSource: "YouTube · AKMU (악뮤)",
+      musicBpm: 110,
+      musicBpmNote: "보통 빠르기 · 기본 스텝을 맞추기 좋은 템포",
       formation: "V자 (센터 1명)",
-      defaultSong: "강남스타일 (Gangnam Style Dance)"
+      defaultSong: "소문의 낙원 (AKMU)"
     },
     {
       id: "group-3",
@@ -152,13 +152,13 @@ window.LINEDANCE_UNIT = {
       zone: "월: 체육관 구역 3 / 목: 건강해짐(교실 2칸 · 양 끝 거울 교대)",
       leader: "7번",
       members: ["7번", "5번", "6번", "9번"],
-      musicTitle: "예뻤어 (DAY6)",
-      musicUrl: "https://www.youtube.com/watch?v=Ejc__vhP2U8",
-      musicSource: "YouTube · 웅키 (DAY6)",
-      musicBpm: 84,
-      musicBpmNote: "느리고 부드러운 템포 (원곡 더블타임 168 BPM · 춤 카운트 84 BPM)",
+      musicTitle: "Baby (Justin Bieber)",
+      musicUrl: "https://www.youtube.com/watch?v=k5jBF8fATTA",
+      musicSource: "YouTube · Justin Bieber - Baby [Lyrics/가사번역]",
+      musicBpm: 130,
+      musicBpmNote: "빠르고 신나는 템포 · 처음엔 110 BPM으로 천천히 연습 추천",
       formation: "2열 교차",
-      defaultSong: "예뻤어 (DAY6)"
+      defaultSong: "Baby (Justin Bieber)"
     },
     {
       id: "group-4",
@@ -166,13 +166,13 @@ window.LINEDANCE_UNIT = {
       zone: "월: 체육관 구역 4 / 목: 건강해짐(교실 2칸 · 양 끝 거울 교대)",
       leader: "8번",
       members: ["8번", "2번", "15번", "17번"],
-      musicTitle: "음악 선정 전",
-      musicUrl: "",
-      musicSource: "",
-      musicBpm: null,
-      musicBpmNote: "",
+      musicTitle: "To. X (태연)",
+      musicUrl: "https://www.youtube.com/watch?v=Myz6pdW07O0",
+      musicSource: "YouTube · 태연 (TAEYEON) - To. X [가사/Lyrics]",
+      musicBpm: 97,
+      musicBpmNote: "안정적인 보통 빠르기 · 기본 스텝과 대형 이동을 맞추기 좋은 템포",
       formation: "일렬 → 지그재그",
-      defaultSong: ""
+      defaultSong: "To. X (태연)"
     },
     {
       id: "group-5",
@@ -230,10 +230,10 @@ window.LINEDANCE_UNIT = {
     // - 각 모둠은 자기 차례와 발표 직전(준비 차례)·직후(정리 차례) 모둠을 피해 2개 모둠을 공정하게 관찰합니다.
     orderGroupIds: ["group-1", "group-2", "group-3", "group-4", "group-5"],
     order: [
-      { order: 1, groupName: "1모둠 (4명)", song: "아메또꼬씨따 (Dame Tu Cosita)", formation: "일렬 → V자" },
-      { order: 2, groupName: "2모둠 (5명)", song: "강남스타일 (Gangnam Style Dance)", formation: "V자 (센터 1명)" },
-      { order: 3, groupName: "3모둠 (4명)", song: "예뻤어 (DAY6)", formation: "2열 교차" },
-      { order: 4, groupName: "4모둠 (4명)", song: "발표 전 확정", formation: "일렬 → 지그재그" },
+      { order: 1, groupName: "1모둠 (4명)", song: "My Name Is (D Billions)", formation: "일렬 → V자" },
+      { order: 2, groupName: "2모둠 (5명)", song: "소문의 낙원 (AKMU)", formation: "V자 (센터 1명)" },
+      { order: 3, groupName: "3모둠 (4명)", song: "Baby (Justin Bieber)", formation: "2열 교차" },
+      { order: 4, groupName: "4모둠 (4명)", song: "To. X (태연)", formation: "일렬 → 지그재그" },
       { order: 5, groupName: "5모둠 (4명)", song: "첫 눈 (EXO)", formation: "자유 대형" }
     ],
     formations: [
